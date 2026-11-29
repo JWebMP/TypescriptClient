@@ -5,7 +5,7 @@ flowchart TB
     Dev([Developers])
     HostApp([Host JWebMP application])
     Library[[Angular TS Client Library]]
-    Guice([GuicedEE / Guice runtime])
+    Guice([Guiced / Guice runtime])
     Vertx([Vert.x worker pool])
     TSConsumer([Angular TypeScript build chain])
 

@@ -18,7 +18,7 @@ flowchart TB
         TypescriptIndexPageConfigurator]
     end
 
-    Guice[GuicedEE Runtime]
+    Guice[Guiced Runtime]
     Vertx[Vert.x]
     Tests[JUnit fixtures]
 

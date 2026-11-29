@@ -269,7 +269,7 @@ the consumer application.
 ```
 com.jwebmp.core.base.angular.client
  ├── com.jwebmp.client              (JWebMP client library)
- ├── com.guicedee.client             (GuicedEE lifecycle & SPI)
+ ├── com.guicedee.client             (Guiced lifecycle & SPI)
  ├── com.guicedee.guicedinjection    (Guice DI + classpath scanning)
  ├── com.guicedee.jsonrepresentation (Jackson / JSON utilities)
  ├── org.apache.commons.lang3        (StringUtils, etc.)
@@ -296,7 +296,7 @@ mvn test
 
 ## 🔄 CI
 
-GitHub Actions workflow at `.github/workflows/maven-package.yml` (GuicedEE shared workflow).
+GitHub Actions workflow at `.github/workflows/maven-package.yml` (Guiced shared workflow).
 
 Required secrets: `USERNAME`, `USER_TOKEN`, `SONA_USERNAME`, `SONA_PASSWORD`.
 
