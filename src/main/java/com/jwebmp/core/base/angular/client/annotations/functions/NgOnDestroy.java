@@ -9,8 +9,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgOnDestroys.class)
 @Inherited
-public @interface NgOnDestroy
-{
+public @interface NgOnDestroy {
     String value();
 
     int sortOrder() default 100;

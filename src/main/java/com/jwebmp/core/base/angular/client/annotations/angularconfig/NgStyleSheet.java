@@ -9,8 +9,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgStyleSheets.class)
-public @interface NgStyleSheet
-{
+public @interface NgStyleSheet {
     String value();
 
     String[] replaces() default {};
@@ -18,5 +17,4 @@ public @interface NgStyleSheet
     String name() default "";
 
     int sortOrder() default 100;
-
 }

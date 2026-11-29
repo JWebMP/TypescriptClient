@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgBootImportProviders.class)
 @Inherited
-public @interface NgBootImportProvider
-{
+public @interface NgBootImportProvider {
     String value();
 
     boolean overrides() default false;

@@ -9,8 +9,8 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgGlobalComponentImportReferences.class)
 @Inherited
-public @interface NgGlobalComponentImportReference
-{
-	String reference();
-	String value();
+public @interface NgGlobalComponentImportReference {
+    String reference();
+
+    String value();
 }

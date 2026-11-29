@@ -7,5 +7,6 @@ public final class AngularToolchainVersions {
     public static final String ARCHITECT = "0.2202.4";
     public static final String TYPESCRIPT = "~6.0.0";
     public static final String NODE = "^22.22.3 || ^24.15.0 || >=26.0.0";
+
     private AngularToolchainVersions() {}
 }

@@ -17,11 +17,8 @@ import java.util.List;
 @TsDependency(value = "@angular/forms", version = ANGULAR)
 @TsDependency(value = "@angular/animations", version = ANGULAR)
 @TsDependency(value = "@angular/platform-browser", version = ANGULAR)
-
 @TsDependency(value = "uuid", version = "^11.1.0")
-
 @TsDependency(value = "@stomp/stompjs", version = "^7.2.1")
-
 @TsDevDependency(value = "@angular/build", version = BUILD)
 @TsDevDependency(value = "@angular/cli", version = BUILD)
 @TsDevDependency(value = "@angular/compiler-cli", version = ANGULAR)
@@ -42,33 +39,24 @@ import java.util.List;
 @TsDevDependency(value = "typescript", version = TYPESCRIPT)
 @TsDevDependency(value = "typescript-eslint", version = "8.72.1")
 @TsDevDependency(value = "zone.js", version = "~0.15.0")
-
 @NgImportReference(value = "NgModule", reference = "@angular/core")
-
 @NgPolyfill("zone.js")
-
 @NgModule
-public interface INgModule<J extends INgModule<J>>
-        extends IComponent<J>
-{
-    String moduleString = "@NgModule({\n" +
-            "\timports:[%s],\n" +
-            "\tdeclarations:[%s],\n" +
-            "\tproviders: [%s],\n" +
-            "\texports:[%s],\n" +
-            "\tbootstrap:%s,\n" +
-            "\tschemas:[%s]\n" +
-            "})";
+public interface INgModule<J extends INgModule<J>> extends IComponent<J> {
+    String moduleString = "@NgModule({\n" + "\timports:[%s],\n"
+            + "\tdeclarations:[%s],\n"
+            + "\tproviders: [%s],\n"
+            + "\texports:[%s],\n"
+            + "\tbootstrap:%s,\n"
+            + "\tschemas:[%s]\n"
+            + "})";
 
-
-    default List<String> declarations()
-    {
+    default List<String> declarations() {
         return new ArrayList<>();
     }
 
     @Override
-    default List<String> decorators()
-    {
+    default List<String> decorators() {
         List<String> list = IComponent.super.decorators();
         StringBuilder declarations = new StringBuilder();
         StringBuilder providers = new StringBuilder();
@@ -77,124 +65,88 @@ public interface INgModule<J extends INgModule<J>>
         StringBuilder schemas = new StringBuilder();
         StringBuilder entryComponents = new StringBuilder();
 
-        declarations()
-                .forEach(a -> {
-                    declarations.append(a)
-                            .append(",")
-                            .append("\n");
-                });
+        declarations().forEach(a -> {
+            declarations.append(a).append(",").append("\n");
+        });
 
-        if (declarations.length() > 1)
-        {
+        if (declarations.length() > 1) {
             declarations.deleteCharAt(declarations.length() - 2);
         }
 
-        providers()
-                .forEach((key) -> {
-                    providers.append(key)
-                            .append(",")
-                            .append("\n");
-                });
+        providers().forEach((key) -> {
+            providers.append(key).append(",").append("\n");
+        });
 
-        if (providers.length() > 1)
-        {
+        if (providers.length() > 1) {
             providers.deleteCharAt(providers.length() - 2);
         }
 
-
-        exports()
-                .forEach((key) -> {
-                    exports.append(key)
-                            .append(",")
-                            .append("\n");
-                });
-        if (exports.length() > 1)
-        {
+        exports().forEach((key) -> {
+            exports.append(key).append(",").append("\n");
+        });
+        if (exports.length() > 1) {
             exports.deleteCharAt(exports.length() - 2);
         }
 
         bootstrap.append(bootstrap());
 
-        schemas()
-                .forEach((key) -> {
-                    schemas.append(key)
-                            .append(",")
-                            .append("\n");
-                });
-        if (schemas.length() > 1)
-        {
+        schemas().forEach((key) -> {
+            schemas.append(key).append(",").append("\n");
+        });
+        if (schemas.length() > 1) {
             schemas.deleteCharAt(schemas.length() - 2);
         }
 
-
         StringBuilder importNames = new StringBuilder();
 
-        Arrays.stream(moduleImports()
-                        .toArray())
-                .forEach((key) -> {
+        Arrays.stream(moduleImports().toArray()).forEach((key) -> {
+            importNames.append(key).append(",").append("\n");
+        });
 
-                    importNames.append(key)
-                            .append(",")
-                            .append("\n");
-                });
-
-        if (importNames.length() > 1)
-        {
+        if (importNames.length() > 1) {
             importNames.deleteCharAt(importNames.length() - 2);
         }
 
-        Arrays.stream(entryComponents()
-                        .toArray())
-                .forEach((key) -> {
+        Arrays.stream(entryComponents().toArray()).forEach((key) -> {
+            entryComponents.append(key).append(",").append("\n");
+        });
 
-                    entryComponents.append(key)
-                            .append(",")
-                            .append("\n");
-                });
-
-        if (entryComponents.length() > 1)
-        {
+        if (entryComponents.length() > 1) {
             entryComponents.deleteCharAt(entryComponents.length() - 2);
         }
 
-        String componentString = String.format(moduleString, importNames, declarations, providers, exports, bootstrap, schemas);
+        String componentString =
+                String.format(moduleString, importNames, declarations, providers, exports, bootstrap, schemas);
         list.add(componentString);
         return list;
     }
 
-    default List<String> providers()
-    {
+    default List<String> providers() {
         return new ArrayList<>();
     }
 
-    default List<String> bootstrap()
-    {
+    default List<String> bootstrap() {
         return new ArrayList<>();
     }
 
-    default List<String> assets()
-    {
+    default List<String> assets() {
         return new ArrayList<>();
     }
 
-    default List<String> exports()
-    {
+    default List<String> exports() {
         return new ArrayList<>();
     }
 
     @SuppressWarnings("unchecked")
-    default J setApp(INgApp<?> app)
-    {
+    default J setApp(INgApp<?> app) {
         return (J) this;
     }
 
-    default List<String> schemas()
-    {
+    default List<String> schemas() {
         return new ArrayList<>();
     }
 
-    default List<String> entryComponents()
-    {
+    default List<String> entryComponents() {
         return new ArrayList<>();
     }
 }

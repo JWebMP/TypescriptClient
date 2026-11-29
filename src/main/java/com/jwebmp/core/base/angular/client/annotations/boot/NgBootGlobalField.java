@@ -9,11 +9,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgBootGlobalFields.class)
 @Inherited
-public @interface NgBootGlobalField
-{
-	String value();
-	
-	boolean onParent() default false;
-	
-	boolean onSelf() default true;
+public @interface NgBootGlobalField {
+    String value();
+
+    boolean onParent() default false;
+
+    boolean onSelf() default true;
 }

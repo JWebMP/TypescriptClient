@@ -1,6 +1,5 @@
 package com.jwebmp.core.base.angular.client.annotations.components;
 
-
 import com.jwebmp.core.base.angular.client.services.tstypes.any;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgDataType;
 
@@ -16,8 +15,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgOutputs.class)
 @Inherited
-public @interface NgOutput
-{
+public @interface NgOutput {
     String value();
 
     String parentMethodName() default "";

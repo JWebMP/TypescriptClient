@@ -1,6 +1,5 @@
 package com.jwebmp.core.base.angular.client.annotations.boot;
 
-
 import com.jwebmp.core.base.angular.client.annotations.angular.*;
 
 import java.lang.annotation.*;
@@ -13,10 +12,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Repeatable(NgBootProviders.class)
 @Inherited
 @NgProvider
-public @interface NgBootProvider
-{
-	String value();
-	
-	boolean onParent() default false;
-	boolean onSelf() default true;
+public @interface NgBootProvider {
+    String value();
+
+    boolean onParent() default false;
+
+    boolean onSelf() default true;
 }

@@ -12,11 +12,10 @@ import com.jwebmp.core.base.angular.client.services.spi.*;
 
 module com.jwebmp.core.base.angular.client {
     requires transitive com.jwebmp.client;
-    //requires transitive com.jwebmp.core;
-    //requires org.apache.commons.io;
+    // requires transitive com.jwebmp.core;
+    // requires org.apache.commons.io;
 
     requires transitive com.guicedee.guicedinjection;
-
     requires static lombok;
     requires transitive org.apache.commons.io;
     requires transitive jakarta.validation;
@@ -32,19 +31,18 @@ module com.jwebmp.core.base.angular.client {
     exports com.jwebmp.core.base.angular.client.annotations.structures;
     exports com.jwebmp.core.base.angular.client.annotations.routing;
     exports com.jwebmp.core.base.angular.client.annotations.typescript;
-
     exports com.jwebmp.core.base.angular.client;
     exports com.jwebmp.core.base.angular.client.services.spi;
-
     exports com.jwebmp.core.base.angular.client.services;
     exports com.jwebmp.core.base.angular.client.services.interfaces;
     exports com.jwebmp.core.base.angular.client.annotations.boot;
 
-
-    provides IGuiceScanModuleInclusions with AngularTypeScriptClientModuleInclusion;
-
-    provides IGuiceModule with AngularClientModule;
-    provides IGuiceDiscovery with AngularTypeScriptClientDiscovery;
+    provides IGuiceScanModuleInclusions with
+            AngularTypeScriptClientModuleInclusion;
+    provides IGuiceModule with
+            AngularClientModule;
+    provides IGuiceDiscovery with
+            AngularTypeScriptClientDiscovery;
 
     uses OnGetAllConstructorParameters;
     uses OnGetAllConstructorBodies;
@@ -54,13 +52,27 @@ module com.jwebmp.core.base.angular.client {
     uses OnGetAllModuleImports;
     uses com.jwebmp.core.services.IPageConfigurator;
 
-    provides IGuiceConfigurator with GuicedConfig;
-    provides IGuicePostStartup with AngularTypeScriptPostStartup;
+    provides IGuiceConfigurator with
+            GuicedConfig;
+    provides IGuicePostStartup with
+            AngularTypeScriptPostStartup;
 
-    opens com.jwebmp.core.base.angular.client.services.spi to com.google.guice, tools.jackson.databind;
-    opens com.jwebmp.core.base.angular.client to com.google.guice, tools.jackson.databind;
-    opens com.jwebmp.core.base.angular.client.implementations to com.google.guice, tools.jackson.databind;
-    opens com.jwebmp.core.base.angular.client.services to com.google.guice, tools.jackson.databind;
+    opens com.jwebmp.core.base.angular.client.services.spi to
+            com.google.guice,
+            tools.jackson.databind;
+    opens com.jwebmp.core.base.angular.client to
+            com.google.guice,
+            tools.jackson.databind;
+    opens com.jwebmp.core.base.angular.client.implementations to
+            com.google.guice,
+            tools.jackson.databind;
+    opens com.jwebmp.core.base.angular.client.services to
+            com.google.guice,
+            tools.jackson.databind;
+
     exports com.jwebmp.core.base.angular.client.services.tstypes;
-    opens com.jwebmp.core.base.angular.client.services.tstypes to tools.jackson.databind, com.google.guice;
+
+    opens com.jwebmp.core.base.angular.client.services.tstypes to
+            tools.jackson.databind,
+            com.google.guice;
 }

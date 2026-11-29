@@ -8,8 +8,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgDataType
-{
+public @interface NgDataType {
     DataTypeClass value() default DataTypeClass.Interface;
 
     boolean exports() default true;
@@ -20,8 +19,7 @@ public @interface NgDataType
 
     String providedIn() default "root";
 
-    enum DataTypeClass
-    {
+    enum DataTypeClass {
         Class,
         Function,
         Enum,
@@ -30,8 +28,7 @@ public @interface NgDataType
         Const,
         ;
 
-        public String description()
-        {
+        public String description() {
             return name().toLowerCase();
         }
     }

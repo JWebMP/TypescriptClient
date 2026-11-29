@@ -21,43 +21,41 @@ import static org.junit.jupiter.api.Assertions.*;
  * - Syntax: readonly name = computed(() => expression);
  * - Syntax: readonly name = effect(() => { statements });
  */
-class SignalComputedEffectRenderingTest
-{
+class SignalComputedEffectRenderingTest {
     // ═══════════════════════════════════════════════════════════════════════════
     // Rendering format tests
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testComputedRendersAsReadonlyFieldWithComputed()
-    {
+    void testComputedRendersAsReadonlyFieldWithComputed() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
-        config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed(
-                "fullName", "() => this.firstName() + ' ' + this.lastName()"));
+        config.getSignalComputeds()
+                .add(AnnotationUtils.getNgSignalComputed("fullName", "() => this.firstName() + ' ' + this.lastName()"));
 
         String result = config.renderSignalComputeds().toString();
 
         // Must be a readonly field assignment using computed()
-        assertTrue(result.contains("readonly fullName = computed(() => this.firstName() + ' ' + this.lastName());"),
+        assertTrue(
+                result.contains("readonly fullName = computed(() => this.firstName() + ' ' + this.lastName());"),
                 "Computed must render as: readonly <name> = computed(<value>);\nGot: " + result);
     }
 
     @Test
-    void testEffectRendersAsReadonlyFieldWithEffect()
-    {
+    void testEffectRendersAsReadonlyFieldWithEffect() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
-        config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect(
-                "logEffect", "() => { console.log(this.count()); }"));
+        config.getSignalEffects()
+                .add(AnnotationUtils.getNgSignalEffect("logEffect", "() => { console.log(this.count()); }"));
 
         String result = config.renderSignalEffects().toString();
 
         // Must be a readonly field assignment using effect()
-        assertTrue(result.contains("readonly logEffect = effect(() => { console.log(this.count()); });"),
+        assertTrue(
+                result.contains("readonly logEffect = effect(() => { console.log(this.count()); });"),
                 "Effect must render as: readonly <name> = effect(<value>);\nGot: " + result);
     }
 
     @Test
-    void testComputedIsIndentedWithTab()
-    {
+    void testComputedIsIndentedWithTab() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("x", "() => 1"));
 
@@ -66,8 +64,7 @@ class SignalComputedEffectRenderingTest
     }
 
     @Test
-    void testEffectIsIndentedWithTab()
-    {
+    void testEffectIsIndentedWithTab() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("x", "() => {}"));
 
@@ -76,8 +73,7 @@ class SignalComputedEffectRenderingTest
     }
 
     @Test
-    void testComputedEndsWithSemicolonAndNewline()
-    {
+    void testComputedEndsWithSemicolonAndNewline() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("x", "() => 1"));
 
@@ -87,8 +83,7 @@ class SignalComputedEffectRenderingTest
     }
 
     @Test
-    void testEffectEndsWithSemicolonAndNewline()
-    {
+    void testEffectEndsWithSemicolonAndNewline() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("x", "() => {}"));
 
@@ -102,12 +97,12 @@ class SignalComputedEffectRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testRenderOrderSignalThenComputedThenEffect()
-    {
+    void testRenderOrderSignalThenComputedThenEffect() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignals().add(AnnotationUtils.getNgSignal("count", "0", "number"));
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("doubled", "() => this.count() * 2"));
-        config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("logger", "() => { console.log(this.count()); }"));
+        config.getSignalEffects()
+                .add(AnnotationUtils.getNgSignalEffect("logger", "() => { console.log(this.count()); }"));
 
         // Simulate INgComponent.renderFields() order
         StringBuilder sb = new StringBuilder();
@@ -121,15 +116,12 @@ class SignalComputedEffectRenderingTest
         int computedPos = result.indexOf("computed");
         int effectPos = result.indexOf("effect");
 
-        assertTrue(signalPos < computedPos,
-                "Signal must come before computed in output.\nGot: " + result);
-        assertTrue(computedPos < effectPos,
-                "Computed must come before effect in output.\nGot: " + result);
+        assertTrue(signalPos < computedPos, "Signal must come before computed in output.\nGot: " + result);
+        assertTrue(computedPos < effectPos, "Computed must come before effect in output.\nGot: " + result);
     }
 
     @Test
-    void testFullFieldsRenderOrder()
-    {
+    void testFullFieldsRenderOrder() {
         // Simulates the complete INgComponent.renderFields() output
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
 
@@ -140,7 +132,8 @@ class SignalComputedEffectRenderingTest
         // Add computed
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("doubled", "() => this.count() * 2"));
         // Add effect
-        config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("logger", "() => { console.log(this.count()); }"));
+        config.getSignalEffects()
+                .add(AnnotationUtils.getNgSignalEffect("logger", "() => { console.log(this.count()); }"));
 
         // Render in the same order as INgComponent.renderFields()
         StringBuilder sb = new StringBuilder();
@@ -175,8 +168,7 @@ class SignalComputedEffectRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testComputedRequiresComputedImport()
-    {
+    void testComputedRequiresComputedImport() {
         // When signalComputeds are present, ConfigureImportReferences adds:
         // import {computed} from '@angular/core'
         // import {Signal} from '@angular/core'
@@ -191,8 +183,7 @@ class SignalComputedEffectRenderingTest
     }
 
     @Test
-    void testEffectRequiresEffectImport()
-    {
+    void testEffectRequiresEffectImport() {
         // When signalEffects are present, ConfigureImportReferences adds:
         // import {effect} from '@angular/core'
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
@@ -209,34 +200,36 @@ class SignalComputedEffectRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testComputedWithComplexExpression()
-    {
+    void testComputedWithComplexExpression() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
-        config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed(
-                "filteredItems",
-                "() => this.items().filter(i => i.active && i.name.includes(this.search()))"));
+        config.getSignalComputeds()
+                .add(AnnotationUtils.getNgSignalComputed(
+                        "filteredItems", "() => this.items().filter(i => i.active && i.name.includes(this.search()))"));
 
         String result = config.renderSignalComputeds().toString();
-        assertTrue(result.contains("readonly filteredItems = computed(() => this.items().filter(i => i.active && i.name.includes(this.search())));"),
+        assertTrue(
+                result.contains(
+                        "readonly filteredItems = computed(() => this.items().filter(i => i.active && i.name.includes(this.search())));"),
                 "Complex computed expression. Got: " + result);
     }
 
     @Test
-    void testEffectWithMultilineBody()
-    {
+    void testEffectWithMultilineBody() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
-        config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect(
-                "persistEffect",
-                "() => { const val = this.state(); localStorage.setItem('state', JSON.stringify(val)); }"));
+        config.getSignalEffects()
+                .add(AnnotationUtils.getNgSignalEffect(
+                        "persistEffect",
+                        "() => { const val = this.state(); localStorage.setItem('state', JSON.stringify(val)); }"));
 
         String result = config.renderSignalEffects().toString();
-        assertTrue(result.contains("readonly persistEffect = effect(() => { const val = this.state(); localStorage.setItem('state', JSON.stringify(val)); });"),
+        assertTrue(
+                result.contains(
+                        "readonly persistEffect = effect(() => { const val = this.state(); localStorage.setItem('state', JSON.stringify(val)); });"),
                 "Complex effect body. Got: " + result);
     }
 
     @Test
-    void testMultipleComputedsRenderInOrder()
-    {
+    void testMultipleComputedsRenderInOrder() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("first", "() => 1"));
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("second", "() => 2"));
@@ -248,13 +241,13 @@ class SignalComputedEffectRenderingTest
         int secondPos = result.indexOf("second");
         int thirdPos = result.indexOf("third");
 
-        assertTrue(firstPos < secondPos && secondPos < thirdPos,
+        assertTrue(
+                firstPos < secondPos && secondPos < thirdPos,
                 "Multiple computeds must render in insertion order. Got: " + result);
     }
 
     @Test
-    void testMultipleEffectsRenderInOrder()
-    {
+    void testMultipleEffectsRenderInOrder() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("eff1", "() => { a(); }"));
         config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("eff2", "() => { b(); }"));
@@ -268,8 +261,7 @@ class SignalComputedEffectRenderingTest
     }
 
     @Test
-    void testComputedAndEffectDoNotDuplicateWithSameReferenceName()
-    {
+    void testComputedAndEffectDoNotDuplicateWithSameReferenceName() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         // LinkedHashSet should deduplicate by equals/hashCode (based on referenceName)
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("dup", "() => 1"));
@@ -279,8 +271,9 @@ class SignalComputedEffectRenderingTest
         int firstOccurrence = result.indexOf("readonly dup");
         int secondOccurrence = result.indexOf("readonly dup", firstOccurrence + 1);
 
-        assertEquals(-1, secondOccurrence,
+        assertEquals(
+                -1,
+                secondOccurrence,
                 "Duplicate computeds with same referenceName should be deduplicated. Got: " + result);
     }
 }
-

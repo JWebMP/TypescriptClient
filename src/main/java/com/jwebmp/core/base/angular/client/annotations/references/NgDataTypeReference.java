@@ -11,8 +11,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgDataTypeReferences.class)
-public @interface NgDataTypeReference
-{
+public @interface NgDataTypeReference {
     /**
      * The boot module to call from the angular app
      *

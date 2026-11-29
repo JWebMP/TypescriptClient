@@ -4,6 +4,4 @@ import com.jwebmp.core.base.angular.client.annotations.references.NgIgnoreImport
 import com.jwebmp.core.base.angular.client.services.interfaces.*;
 
 @NgIgnoreImportReference
-public class any implements INgDataType<any>
-{
-}
+public class any implements INgDataType<any> {}

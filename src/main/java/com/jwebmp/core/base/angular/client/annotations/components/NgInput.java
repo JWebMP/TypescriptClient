@@ -1,6 +1,5 @@
 package com.jwebmp.core.base.angular.client.annotations.components;
 
-
 import com.jwebmp.core.base.angular.client.services.tstypes.any;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgDataType;
 
@@ -16,8 +15,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgInputs.class)
 @Inherited
-public @interface NgInput
-{
+public @interface NgInput {
     String value();
 
     Class<? extends INgDataType<?>> type() default any.class;

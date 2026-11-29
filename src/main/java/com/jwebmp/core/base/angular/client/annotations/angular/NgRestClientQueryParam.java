@@ -23,8 +23,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgRestClientQueryParams.class)
-public @interface NgRestClientQueryParam
-{
+public @interface NgRestClientQueryParam {
     /**
      * The query parameter name.
      *
@@ -39,4 +38,3 @@ public @interface NgRestClientQueryParam
      */
     String value();
 }
-

@@ -9,11 +9,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgAssets.class)
 @Inherited
-public @interface NgAsset
-{
-	String value();
-	
-	String[] replaces() default {};
-	
-	String name() default "";
+public @interface NgAsset {
+    String value();
+
+    String[] replaces() default {};
+
+    String name() default "";
 }

@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgComponentReferences.class)
 @Inherited
-public @interface NgComponentReference
-{
+public @interface NgComponentReference {
     Class<?> value();
 
     boolean provides() default false;

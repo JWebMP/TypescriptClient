@@ -11,29 +11,26 @@ import java.util.Arrays;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
 @NgDataType
-public final class DynamicData implements INgDataType<DynamicData>, IJsonRepresentation<DynamicData>
-{
-    
+public final class DynamicData implements INgDataType<DynamicData>, IJsonRepresentation<DynamicData> {
+
     private List<Object> out = new ArrayList<>();
 
-    public DynamicData addData(INgDataType<?>... out)
-    {
+    public DynamicData addData(INgDataType<?>... out) {
         this.out.addAll(Arrays.asList(out));
         return this;
     }
 
-    public DynamicData addData(Object out)
-    {
+    public DynamicData addData(Object out) {
         this.out.addAll(Arrays.asList(out));
         return this;
     }
 
-    public List<Object> getOut()
-    {
+    public List<Object> getOut() {
         return out;
     }
 }

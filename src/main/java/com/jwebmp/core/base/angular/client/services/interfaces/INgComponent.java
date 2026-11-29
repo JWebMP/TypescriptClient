@@ -62,13 +62,13 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
             return list;
         }
         NgComponent ngComponent = IGuiceContext.get(AnnotationHelper.class)
-                                               .getAnnotationFromClass(getClass(), NgComponent.class).get(0);
+                .getAnnotationFromClass(getClass(), NgComponent.class)
+                .get(0);
         if (!Strings.isNullOrEmpty(getClass().getAnnotation(NgComponent.class).providedIn())) {
-            list.add("@Injectable ({" + "  providedIn:" + (ngComponent.providedIn()
-                                                                      .startsWith("!") ? "" : "'") + ngComponent.providedIn() + (ngComponent
-                    .providedIn().startsWith("!") ? "" : "'") + "})");
+            list.add("@Injectable ({" + "  providedIn:"
+                    + (ngComponent.providedIn().startsWith("!") ? "" : "'") + ngComponent.providedIn()
+                    + (ngComponent.providedIn().startsWith("!") ? "" : "'") + "})");
             me().addConfiguration(AnnotationUtils.getNgImportReference("Injectable", "@angular/core"));
-
         }
 
         StringBuilder selector = new StringBuilder();
@@ -90,7 +90,11 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
         StringBuilder templateUrls = new StringBuilder();
         templateUrls.append("./").append(getTsFilename(getClass())).append(".html");
 
-        styleUrls.append("'./").append(getTsFilename(getClass())).append(".scss").append("',\n");
+        styleUrls
+                .append("'./")
+                .append(getTsFilename(getClass()))
+                .append(".scss")
+                .append("',\n");
         for (String styleUrl : styleUrls()) {
             styleUrls.append("'").append(styleUrl).append("',\n");
         }
@@ -106,8 +110,8 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
         }
 
         if (me().asBase().getProperties().containsKey("AngularConfiguration")) {
-            ComponentConfiguration config = (ComponentConfiguration<?>) me().asBase().getProperties()
-                                                                         .get("AngularConfiguration");
+            ComponentConfiguration config =
+                    (ComponentConfiguration<?>) me().asBase().getProperties().get("AngularConfiguration");
             providers.append(config.renderImportProviders());
             for (String p : providers()) {
                 if (providers.indexOf(p) == -1) {
@@ -148,31 +152,33 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
 
         String componentString;
         if (!standalone) {
-            componentString = String.format(INgComponent.componentString,
-                                            selector,
-                                            templateUrls,
-                                            styles,
-                                            styleUrls,
-                                            "", //viewProviders
-                                            "", //Animations
-                                            providers, //Directive Providers,
-                                            strategy.angularName(),
-                                            hosts //hosts entry
-            );
+            componentString = String.format(
+                    INgComponent.componentString,
+                    selector,
+                    templateUrls,
+                    styles,
+                    styleUrls,
+                    "", // viewProviders
+                    "", // Animations
+                    providers, // Directive Providers,
+                    strategy.angularName(),
+                    hosts // hosts entry
+                    );
         } else {
-            componentString = String.format(INgComponent.componentStandaloneString,
-                                            selector,
-                                            templateUrls,
-                                            styles,
-                                            styleUrls,
-                                            "", //viewProviders
-                                            "", //Animations
-                                            providers, //Directive Providers,
-                                            "", //schemas
-                                            strategy.angularName(),
-                                            hosts, //hosts entry
-                                            importsModules,
-                                            standalone);
+            componentString = String.format(
+                    INgComponent.componentStandaloneString,
+                    selector,
+                    templateUrls,
+                    styles,
+                    styleUrls,
+                    "", // viewProviders
+                    "", // Animations
+                    providers, // Directive Providers,
+                    "", // schemas
+                    strategy.angularName(),
+                    hosts, // hosts entry
+                    importsModules,
+                    standalone);
         }
 
         list.add(componentString);
@@ -242,8 +248,7 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
         var me = me();
         if (me.asBase().getProperties().containsKey("AngularConfiguration")) {
             StringBuilder sb = new StringBuilder();
-            var config = (ComponentConfiguration<?>) me.asBase().getProperties()
-                                                                       .get("AngularConfiguration");
+            var config = (ComponentConfiguration<?>) me.asBase().getProperties().get("AngularConfiguration");
             sb.append(config.renderOnInit());
             sb.append(config.renderAfterViewInit());
             sb.append(config.renderAfterContentInit());
@@ -265,8 +270,7 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
     default StringBuilder renderFields() {
         var me = me();
         if (me.asBase().getProperties().containsKey("AngularConfiguration")) {
-            var config = (ComponentConfiguration<?>) me.asBase().getProperties()
-                                                                       .get("AngularConfiguration");
+            var config = (ComponentConfiguration<?>) me.asBase().getProperties().get("AngularConfiguration");
             StringBuilder sb = new StringBuilder();
             sb.append(config.renderInjects());
             sb.append(config.renderModels());
@@ -285,8 +289,7 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
     default StringBuilder renderConstructorBody() {
         var me = me();
         if (me.asBase().getProperties().containsKey("AngularConfiguration")) {
-            var config = (ComponentConfiguration<?>) me.asBase().getProperties()
-                                                                       .get("AngularConfiguration");
+            var config = (ComponentConfiguration<?>) me.asBase().getProperties().get("AngularConfiguration");
             return config.renderConstructorBodies();
         }
         return new StringBuilder();
@@ -296,8 +299,7 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
     default StringBuilder renderConstructorParameters() {
         var me = me();
         if (me.asBase().getProperties().containsKey("AngularConfiguration")) {
-            var config = (ComponentConfiguration<?>) me.asBase().getProperties()
-                                                                       .get("AngularConfiguration");
+            var config = (ComponentConfiguration<?>) me.asBase().getProperties().get("AngularConfiguration");
             return config.renderConstructorParameters();
         }
         return new StringBuilder();
@@ -307,8 +309,7 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
     default StringBuilder renderInterfaces() {
         var me = me();
         if (me.asBase().getProperties().containsKey("AngularConfiguration")) {
-            var config = (ComponentConfiguration<?>) me.asBase().getProperties()
-                                                                       .get("AngularConfiguration");
+            var config = (ComponentConfiguration<?>) me.asBase().getProperties().get("AngularConfiguration");
             return config.renderInterfaces();
         }
         return new StringBuilder();
@@ -333,7 +334,6 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
         return new StringBuilder();
     }
 
-
     default List<String> afterViewInit() {
         return new ArrayList<>();
     }
@@ -346,13 +346,11 @@ public interface INgComponent<J extends INgComponent<J> & IComponentHierarchyBas
         return new ArrayList<>();
     }
 
-    //***********************************************************
+    // ***********************************************************
     // The default stuff
-    //***********************************************************
+    // ***********************************************************
 
     default List<String> afterContentInit() {
         return new ArrayList<>();
     }
-
-
 }

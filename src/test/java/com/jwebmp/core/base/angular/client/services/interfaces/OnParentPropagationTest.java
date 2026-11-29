@@ -10,34 +10,43 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class OnParentPropagationTest
-{
+class OnParentPropagationTest {
 
-    @NgSignal(value = "'initialValue'", referenceName = "parentSignal", type = "string", onParent = true, onSelf = false)
-    @NgSignalComputed(value = "() => this.parentSignal().toUpperCase()", referenceName = "parentComputed", onParent = true, onSelf = false)
-    @NgSignalEffect(value = "() => { console.log(this.parentSignal()); }", referenceName = "parentEffect", onParent = true, onSelf = false)
-    static class ChildProvider
-    {
-    }
+    @NgSignal(
+            value = "'initialValue'",
+            referenceName = "parentSignal",
+            type = "string",
+            onParent = true,
+            onSelf = false)
+    @NgSignalComputed(
+            value = "() => this.parentSignal().toUpperCase()",
+            referenceName = "parentComputed",
+            onParent = true,
+            onSelf = false)
+    @NgSignalEffect(
+            value = "() => { console.log(this.parentSignal()); }",
+            referenceName = "parentEffect",
+            onParent = true,
+            onSelf = false)
+    static class ChildProvider {}
 
     @NgSignal(value = "'selfValue'", referenceName = "selfSignal", type = "string")
     @NgSignalComputed(value = "() => this.selfSignal().length", referenceName = "selfComputed")
     @NgSignalEffect(value = "() => { console.log(this.selfSignal()); }", referenceName = "selfEffect")
     @NgComponentReference(ChildProvider.class)
-    static class ParentComponent
-    {
-    }
+    static class ParentComponent {}
 
     @NgSignal(value = "'both'", referenceName = "bothSignal", type = "string", onParent = true, onSelf = true)
     @NgSignalComputed(value = "() => this.bothSignal()", referenceName = "bothComputed", onParent = true, onSelf = true)
-    @NgSignalEffect(value = "() => { console.log('both'); }", referenceName = "bothEffect", onParent = true, onSelf = true)
-    static class BothComponent
-    {
-    }
+    @NgSignalEffect(
+            value = "() => { console.log('both'); }",
+            referenceName = "bothEffect",
+            onParent = true,
+            onSelf = true)
+    static class BothComponent {}
 
     @Test
-    void testNgSignalOnSelfDefaultsTrue()
-    {
+    void testNgSignalOnSelfDefaultsTrue() {
         NgSignal[] signals = ParentComponent.class.getAnnotationsByType(NgSignal.class);
         assertEquals(1, signals.length);
         assertTrue(signals[0].onSelf());
@@ -45,8 +54,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testNgSignalOnParentOnly()
-    {
+    void testNgSignalOnParentOnly() {
         NgSignal[] signals = ChildProvider.class.getAnnotationsByType(NgSignal.class);
         assertEquals(1, signals.length);
         assertTrue(signals[0].onParent());
@@ -54,8 +62,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testNgSignalComputedOnSelfDefaultsTrue()
-    {
+    void testNgSignalComputedOnSelfDefaultsTrue() {
         NgSignalComputed[] annotations = ParentComponent.class.getAnnotationsByType(NgSignalComputed.class);
         assertEquals(1, annotations.length);
         assertTrue(annotations[0].onSelf());
@@ -63,8 +70,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testNgSignalComputedOnParentOnly()
-    {
+    void testNgSignalComputedOnParentOnly() {
         NgSignalComputed[] annotations = ChildProvider.class.getAnnotationsByType(NgSignalComputed.class);
         assertEquals(1, annotations.length);
         assertTrue(annotations[0].onParent());
@@ -72,8 +78,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testNgSignalEffectOnSelfDefaultsTrue()
-    {
+    void testNgSignalEffectOnSelfDefaultsTrue() {
         NgSignalEffect[] annotations = ParentComponent.class.getAnnotationsByType(NgSignalEffect.class);
         assertEquals(1, annotations.length);
         assertTrue(annotations[0].onSelf());
@@ -81,8 +86,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testNgSignalEffectOnParentOnly()
-    {
+    void testNgSignalEffectOnParentOnly() {
         NgSignalEffect[] annotations = ChildProvider.class.getAnnotationsByType(NgSignalEffect.class);
         assertEquals(1, annotations.length);
         assertTrue(annotations[0].onParent());
@@ -90,8 +94,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testBothOnParentAndOnSelf()
-    {
+    void testBothOnParentAndOnSelf() {
         NgSignal[] signals = BothComponent.class.getAnnotationsByType(NgSignal.class);
         NgSignalComputed[] computeds = BothComponent.class.getAnnotationsByType(NgSignalComputed.class);
         NgSignalEffect[] effects = BothComponent.class.getAnnotationsByType(NgSignalEffect.class);
@@ -105,16 +108,13 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testParentPropagationFiltering()
-    {
+    void testParentPropagationFiltering() {
         NgSignalComputed[] childAnnotations = ChildProvider.class.getAnnotationsByType(NgSignalComputed.class);
         NgSignalComputed[] parentAnnotations = ParentComponent.class.getAnnotationsByType(NgSignalComputed.class);
 
         List<NgSignalComputed> selfComputeds = new ArrayList<>();
-        for (NgSignalComputed a : parentAnnotations)
-        {
-            if (a.onSelf())
-            {
+        for (NgSignalComputed a : parentAnnotations) {
+            if (a.onSelf()) {
                 selfComputeds.add(a);
             }
         }
@@ -122,10 +122,8 @@ class OnParentPropagationTest
         assertEquals("selfComputed", selfComputeds.get(0).referenceName());
 
         List<NgSignalComputed> parentComputeds = new ArrayList<>();
-        for (NgSignalComputed a : childAnnotations)
-        {
-            if (a.onParent())
-            {
+        for (NgSignalComputed a : childAnnotations) {
+            if (a.onParent()) {
                 parentComputeds.add(a);
             }
         }
@@ -134,16 +132,13 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testParentPropagationFilteringForEffects()
-    {
+    void testParentPropagationFilteringForEffects() {
         NgSignalEffect[] childAnnotations = ChildProvider.class.getAnnotationsByType(NgSignalEffect.class);
         NgSignalEffect[] parentAnnotations = ParentComponent.class.getAnnotationsByType(NgSignalEffect.class);
 
         List<NgSignalEffect> selfEffects = new ArrayList<>();
-        for (NgSignalEffect a : parentAnnotations)
-        {
-            if (a.onSelf())
-            {
+        for (NgSignalEffect a : parentAnnotations) {
+            if (a.onSelf()) {
                 selfEffects.add(a);
             }
         }
@@ -151,10 +146,8 @@ class OnParentPropagationTest
         assertEquals("selfEffect", selfEffects.get(0).referenceName());
 
         List<NgSignalEffect> parentEffects = new ArrayList<>();
-        for (NgSignalEffect a : childAnnotations)
-        {
-            if (a.onParent())
-            {
+        for (NgSignalEffect a : childAnnotations) {
+            if (a.onParent()) {
                 parentEffects.add(a);
             }
         }
@@ -163,8 +156,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testMyNgSignalComputedFactory()
-    {
+    void testMyNgSignalComputedFactory() {
         var computed = AnnotationUtils.getNgSignalComputed("myRef", "() => 42");
         assertEquals("myRef", computed.referenceName());
         assertEquals("() => 42", computed.value());
@@ -174,8 +166,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testMyNgSignalEffectFactory()
-    {
+    void testMyNgSignalEffectFactory() {
         var effect = AnnotationUtils.getNgSignalEffect("myEffect", "() => { }");
         assertEquals("myEffect", effect.referenceName());
         assertEquals("() => { }", effect.value());
@@ -185,8 +176,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testMyNgSignalComputedEquality()
-    {
+    void testMyNgSignalComputedEquality() {
         var a = AnnotationUtils.getNgSignalComputed("ref1", "() => 1");
         var b = AnnotationUtils.getNgSignalComputed("ref1", "() => 1");
         var c = AnnotationUtils.getNgSignalComputed("ref2", "() => 1");
@@ -197,8 +187,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testMyNgSignalEffectEquality()
-    {
+    void testMyNgSignalEffectEquality() {
         var a = AnnotationUtils.getNgSignalEffect("eff1", "() => {}");
         var b = AnnotationUtils.getNgSignalEffect("eff1", "() => {}");
         var c = AnnotationUtils.getNgSignalEffect("eff2", "() => {}");
@@ -209,8 +198,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testRenderSignals()
-    {
+    void testRenderSignals() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignals().add(AnnotationUtils.getNgSignal("mySignal", "'hello'", "string"));
         StringBuilder output = config.renderSignals();
@@ -218,18 +206,18 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testRenderSignalComputeds()
-    {
+    void testRenderSignalComputeds() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
-        config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("upperName", "() => this.name().toUpperCase()"));
+        config.getSignalComputeds()
+                .add(AnnotationUtils.getNgSignalComputed("upperName", "() => this.name().toUpperCase()"));
         StringBuilder output = config.renderSignalComputeds();
         String result = output.toString();
-        assertTrue(result.contains("readonly upperName = computed(() => this.name().toUpperCase());"), "Got: " + result);
+        assertTrue(
+                result.contains("readonly upperName = computed(() => this.name().toUpperCase());"), "Got: " + result);
     }
 
     @Test
-    void testRenderSignalEffects()
-    {
+    void testRenderSignalEffects() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("logEffect", "() => { console.log('hi'); }"));
         StringBuilder output = config.renderSignalEffects();
@@ -238,22 +226,19 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testRenderSignalComputedsEmpty()
-    {
+    void testRenderSignalComputedsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderSignalComputeds().length());
     }
 
     @Test
-    void testRenderSignalEffectsEmpty()
-    {
+    void testRenderSignalEffectsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderSignalEffects().length());
     }
 
     @Test
-    void testRenderMultipleSignalComputeds()
-    {
+    void testRenderMultipleSignalComputeds() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("comp1", "() => 1"));
         config.getSignalComputeds().add(AnnotationUtils.getNgSignalComputed("comp2", "() => 2"));
@@ -263,8 +248,7 @@ class OnParentPropagationTest
     }
 
     @Test
-    void testRenderMultipleSignalEffects()
-    {
+    void testRenderMultipleSignalEffects() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("eff1", "() => {}"));
         config.getSignalEffects().add(AnnotationUtils.getNgSignalEffect("eff2", "() => { x(); }"));
@@ -273,6 +257,3 @@ class OnParentPropagationTest
         assertTrue(result.contains("readonly eff2 = effect(() => { x(); });"));
     }
 }
-
-
-

@@ -11,81 +11,64 @@ import com.jwebmp.core.base.angular.client.services.interfaces.ImportsStatements
 
 import java.util.List;
 
-public class DataServiceReferences extends AbstractReferences<DataServiceConfiguration<?>>
-{
-    private static final ThreadLocal<DataServiceConfiguration> DataServiceConfigurations = ThreadLocal.withInitial(DataServiceConfiguration::new);
+public class DataServiceReferences extends AbstractReferences<DataServiceConfiguration<?>> {
+    private static final ThreadLocal<DataServiceConfiguration> DataServiceConfigurations =
+            ThreadLocal.withInitial(DataServiceConfiguration::new);
 
-    public void onDirectiveConfigure(INgDataService<?> dataService, IComponent<?> component)
-    {
-        if (dataService == null && component instanceof INgDataService cDs)
-        {
+    public void onDirectiveConfigure(INgDataService<?> dataService, IComponent<?> component) {
+        if (dataService == null && component instanceof INgDataService cDs) {
             DataServiceConfigurations.get().setRootComponent(cDs);
         }
         boolean checkForParent = false;
-        if (dataService != null)
-        {
+        if (dataService != null) {
             checkForParent = true;
         }
         processClass(component.getClass(), checkForParent);
-        if (!checkForParent)
-        {
+        if (!checkForParent) {
             unwrapMethods(component, checkForParent);
         }
 
-        if (dataService == null && component instanceof INgDataService cDs)
-        {
+        if (dataService == null && component instanceof INgDataService cDs) {
             var refs = AnnotationUtils.getAnnotation(component.getClass(), NgComponentReference.class);
-            for (NgComponentReference ref : refs)
-            {
+            for (NgComponentReference ref : refs) {
                 var refObject = IGuiceContext.get(ref.value());
-                List<NgImportReference> importStatements = new ImportsStatementsComponent()
-                {
-                }.putRelativeLinkInMap(component.getClass(), ref);
-                for (NgImportReference importStatement : importStatements)
-                {
+                List<NgImportReference> importStatements =
+                        new ImportsStatementsComponent() {}.putRelativeLinkInMap(component.getClass(), ref);
+                for (NgImportReference importStatement : importStatements) {
                     getConfiguration().getImportReferences().add(importStatement);
                 }
                 onDirectiveConfigure(cDs, (IComponent<?>) refObject);
             }
             var dataRefs = AnnotationUtils.getAnnotation(component.getClass(), NgDataTypeReference.class);
-            for (NgDataTypeReference ref : dataRefs)
-            {
+            for (NgDataTypeReference ref : dataRefs) {
                 var refObject = IGuiceContext.get(ref.value());
-                List<NgImportReference> importStatements = new ImportsStatementsComponent()
-                {
-                }.putRelativeLinkInMap(component.getClass(), ref);
-                for (NgImportReference importStatement : importStatements)
-                {
+                List<NgImportReference> importStatements =
+                        new ImportsStatementsComponent() {}.putRelativeLinkInMap(component.getClass(), ref);
+                for (NgImportReference importStatement : importStatements) {
                     getConfiguration().getImportReferences().add(importStatement);
                 }
                 onDirectiveConfigure(cDs, (IComponent<?>) refObject);
             }
-
         }
 
-        if (dataService == null)
-        {
+        if (dataService == null) {
             DataServiceConfigurations.get().splitComponentReferences();
         }
     }
 
-    public DataServiceConfiguration<?> getConfiguration()
-    {
+    public DataServiceConfiguration<?> getConfiguration() {
         return DataServiceConfigurations.get();
     }
 
-    public static DataServiceConfiguration getDataServiceConfigurations(INgDataService<?> dataService)
-    {
-        if (DataServiceConfigurations.get().getRootComponent() == null)
-        {
+    public static DataServiceConfiguration getDataServiceConfigurations(INgDataService<?> dataService) {
+        if (DataServiceConfigurations.get().getRootComponent() == null) {
             DataServiceConfigurations.get().setRootComponent(dataService);
             new DataServiceReferences().onDirectiveConfigure(null, dataService);
         }
         return DataServiceConfigurations.get();
     }
 
-    public static void clearThread()
-    {
+    public static void clearThread() {
         DataServiceConfigurations.remove();
     }
 }

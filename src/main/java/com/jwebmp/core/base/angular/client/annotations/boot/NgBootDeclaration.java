@@ -9,10 +9,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgBootDeclarations.class)
 @Inherited
-public @interface NgBootDeclaration
-{
-	String value();
-	
-	boolean onParent() default false;
-	boolean onSelf() default true;
+public @interface NgBootDeclaration {
+    String value();
+
+    boolean onParent() default false;
+
+    boolean onSelf() default true;
 }

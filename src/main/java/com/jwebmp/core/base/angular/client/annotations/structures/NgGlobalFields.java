@@ -10,8 +10,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgGlobalFields
-{
+public @interface NgGlobalFields {
     /**
      * The string name of the dev dependency for the given ng app
      *

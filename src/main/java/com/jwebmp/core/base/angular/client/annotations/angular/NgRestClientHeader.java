@@ -23,8 +23,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgRestClientHeaders.class)
-public @interface NgRestClientHeader
-{
+public @interface NgRestClientHeader {
     /**
      * The header name (e.g. {@code "Content-Type"}, {@code "Accept"}).
      *
@@ -39,4 +38,3 @@ public @interface NgRestClientHeader
      */
     String value();
 }
-

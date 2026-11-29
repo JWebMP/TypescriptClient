@@ -9,19 +9,18 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(TsDevDependencies.class)
-public @interface TsDevDependency
-{
-	/**
-	 * The string name of the dev dependency for the given ng app
-	 *
-	 * @return
-	 */
-	String value();
-	
-	/**
-	 * The version of the plugin (without any ~)
-	 *
-	 * @return
-	 */
-	String version();
+public @interface TsDevDependency {
+    /**
+     * The string name of the dev dependency for the given ng app
+     *
+     * @return
+     */
+    String value();
+
+    /**
+     * The version of the plugin (without any ~)
+     *
+     * @return
+     */
+    String version();
 }

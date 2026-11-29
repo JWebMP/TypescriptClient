@@ -18,15 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * They render in a specific order inside renderMethods():
  * onInit -> afterViewInit -> afterContentInit -> afterViewChecked -> afterContentChecked -> methods -> onDestroy
  */
-class LifecycleRenderingTest
-{
+class LifecycleRenderingTest {
     // ═══════════════════════════════════════════════════════════════════════════
     // ngOnInit
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testOnInitRendersMethodSignature()
-    {
+    void testOnInitRendersMethodSignature() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("this.loadData();"));
         String result = config.renderOnInit().toString();
@@ -35,8 +33,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testOnInitRendersBody()
-    {
+    void testOnInitRendersBody() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("this.loadData();"));
         String result = config.renderOnInit().toString();
@@ -45,8 +42,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testOnInitRendersWithBraces()
-    {
+    void testOnInitRendersWithBraces() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("x();"));
         String result = config.renderOnInit().toString();
@@ -56,8 +52,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testOnInitMultipleBodies()
-    {
+    void testOnInitMultipleBodies() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("this.initA();"));
         config.getOnInit().add(AnnotationUtils.getNgOnInit("this.initB();"));
@@ -66,13 +61,12 @@ class LifecycleRenderingTest
         assertTrue(result.contains("this.initA();"), "Must contain first body");
         assertTrue(result.contains("this.initB();"), "Must contain second body");
         // Should only have ONE ngOnInit method containing both bodies
-        assertEquals(1, countOccurrences(result, "ngOnInit()"),
-                "Multiple bodies should merge into one ngOnInit method");
+        assertEquals(
+                1, countOccurrences(result, "ngOnInit()"), "Multiple bodies should merge into one ngOnInit method");
     }
 
     @Test
-    void testOnInitEmptyReturnsEmpty()
-    {
+    void testOnInitEmptyReturnsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderOnInit().length());
     }
@@ -82,8 +76,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testOnDestroyRendersMethodSignature()
-    {
+    void testOnDestroyRendersMethodSignature() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnDestroy().add(AnnotationUtils.getNgOnDestroy("this.subscription.unsubscribe();"));
         String result = config.renderOnDestroy().toString();
@@ -92,8 +85,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testOnDestroyRendersBody()
-    {
+    void testOnDestroyRendersBody() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnDestroy().add(AnnotationUtils.getNgOnDestroy("this.subscription.unsubscribe();"));
         String result = config.renderOnDestroy().toString();
@@ -102,8 +94,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testOnDestroyEmptyReturnsEmpty()
-    {
+    void testOnDestroyEmptyReturnsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderOnDestroy().length());
     }
@@ -113,8 +104,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testAfterViewInitRendersMethodSignature()
-    {
+    void testAfterViewInitRendersMethodSignature() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterViewInit().add(AnnotationUtils.getNgAfterViewInit("this.chart.render();"));
         String result = config.renderAfterViewInit().toString();
@@ -123,8 +113,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterViewInitRendersBody()
-    {
+    void testAfterViewInitRendersBody() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterViewInit().add(AnnotationUtils.getNgAfterViewInit("this.chart.render();"));
         String result = config.renderAfterViewInit().toString();
@@ -133,8 +122,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterViewInitEmptyReturnsEmpty()
-    {
+    void testAfterViewInitEmptyReturnsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderAfterViewInit().length());
     }
@@ -144,8 +132,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testAfterViewCheckedRendersMethodSignature()
-    {
+    void testAfterViewCheckedRendersMethodSignature() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterViewChecked().add(AnnotationUtils.getNgAfterViewChecked("this.cdr.detectChanges();"));
         String result = config.renderAfterViewChecked().toString();
@@ -154,8 +141,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterViewCheckedRendersBody()
-    {
+    void testAfterViewCheckedRendersBody() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterViewChecked().add(AnnotationUtils.getNgAfterViewChecked("this.cdr.detectChanges();"));
         String result = config.renderAfterViewChecked().toString();
@@ -164,8 +150,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterViewCheckedEmptyReturnsEmpty()
-    {
+    void testAfterViewCheckedEmptyReturnsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderAfterViewChecked().length());
     }
@@ -175,8 +160,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testAfterContentInitRendersMethodSignature()
-    {
+    void testAfterContentInitRendersMethodSignature() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterContentInit().add(AnnotationUtils.getNgAfterContentInit("this.contentReady = true;"));
         String result = config.renderAfterContentInit().toString();
@@ -185,8 +169,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterContentInitRendersBody()
-    {
+    void testAfterContentInitRendersBody() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterContentInit().add(AnnotationUtils.getNgAfterContentInit("this.contentReady = true;"));
         String result = config.renderAfterContentInit().toString();
@@ -195,8 +178,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterContentInitEmptyReturnsEmpty()
-    {
+    void testAfterContentInitEmptyReturnsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderAfterContentInit().length());
     }
@@ -206,8 +188,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testAfterContentCheckedRendersMethodSignature()
-    {
+    void testAfterContentCheckedRendersMethodSignature() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterContentChecked().add(AnnotationUtils.getNgAfterContentChecked("this.validate();"));
         String result = config.renderAfterContentChecked().toString();
@@ -216,8 +197,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterContentCheckedRendersBody()
-    {
+    void testAfterContentCheckedRendersBody() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getAfterContentChecked().add(AnnotationUtils.getNgAfterContentChecked("this.validate();"));
         String result = config.renderAfterContentChecked().toString();
@@ -226,8 +206,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testAfterContentCheckedEmptyReturnsEmpty()
-    {
+    void testAfterContentCheckedEmptyReturnsEmpty() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         assertEquals(0, config.renderAfterContentChecked().length());
     }
@@ -237,8 +216,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testLifecycleMethodRenderOrder()
-    {
+    void testLifecycleMethodRenderOrder() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("init();"));
         config.getAfterViewInit().add(AnnotationUtils.getNgAfterViewInit("afterViewInit();"));
@@ -276,8 +254,11 @@ class LifecycleRenderingTest
         // ngOnInit first, ngOnDestroy last
         assertTrue(onInitPos < afterViewInitPos, "ngOnInit should come before ngAfterViewInit");
         assertTrue(afterViewInitPos < afterContentInitPos, "ngAfterViewInit should come before ngAfterContentInit");
-        assertTrue(afterContentInitPos < afterViewCheckedPos, "ngAfterContentInit should come before ngAfterViewChecked");
-        assertTrue(afterViewCheckedPos < afterContentCheckedPos, "ngAfterViewChecked should come before ngAfterContentChecked");
+        assertTrue(
+                afterContentInitPos < afterViewCheckedPos, "ngAfterContentInit should come before ngAfterViewChecked");
+        assertTrue(
+                afterViewCheckedPos < afterContentCheckedPos,
+                "ngAfterViewChecked should come before ngAfterContentChecked");
         assertTrue(afterContentCheckedPos < onDestroyPos, "ngAfterContentChecked should come before ngOnDestroy");
     }
 
@@ -286,8 +267,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testLifecycleMethodIndentation()
-    {
+    void testLifecycleMethodIndentation() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("this.start();"));
         String result = config.renderOnInit().toString();
@@ -301,8 +281,7 @@ class LifecycleRenderingTest
     }
 
     @Test
-    void testLifecycleMethodStructure()
-    {
+    void testLifecycleMethodStructure() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("doSomething();"));
         String result = config.renderOnInit().toString();
@@ -320,8 +299,7 @@ class LifecycleRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testLifecycleBodyIsTrimmed()
-    {
+    void testLifecycleBodyIsTrimmed() {
         ComponentConfiguration<?> config = new ComponentConfiguration<>();
         config.getOnInit().add(AnnotationUtils.getNgOnInit("  this.start();  "));
         String result = config.renderOnInit().toString();
@@ -334,16 +312,13 @@ class LifecycleRenderingTest
     // Utility
     // ═══════════════════════════════════════════════════════════════════════════
 
-    private int countOccurrences(String text, String substring)
-    {
+    private int countOccurrences(String text, String substring) {
         int count = 0;
         int idx = 0;
-        while ((idx = text.indexOf(substring, idx)) != -1)
-        {
+        while ((idx = text.indexOf(substring, idx)) != -1) {
             count++;
             idx += substring.length();
         }
         return count;
     }
 }
-

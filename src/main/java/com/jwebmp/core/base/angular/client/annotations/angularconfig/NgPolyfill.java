@@ -9,7 +9,6 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgPolyfills.class)
 @Inherited
-public @interface NgPolyfill
-{
-	String value();
+public @interface NgPolyfill {
+    String value();
 }

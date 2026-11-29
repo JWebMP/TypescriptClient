@@ -1,6 +1,5 @@
 package com.jwebmp.core.base.angular.client.annotations.components;
 
-
 import com.jwebmp.core.base.angular.client.services.*;
 import com.jwebmp.core.base.angular.client.services.interfaces.*;
 
@@ -13,9 +12,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgComponentTagAttributes.class)
 @Inherited
-public @interface NgComponentTagAttribute
-{
-	String key();
-	String value();
-	int sortOrder() default 100;
+public @interface NgComponentTagAttribute {
+    String key();
+
+    String value();
+
+    int sortOrder() default 100;
 }

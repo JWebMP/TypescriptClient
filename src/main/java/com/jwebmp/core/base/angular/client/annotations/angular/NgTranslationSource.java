@@ -7,8 +7,7 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Repeatable(NgTranslationSources.class)
-public @interface NgTranslationSource
-{
+public @interface NgTranslationSource {
     String namespace();
     /** Classpath directory containing language.json files, merged during generation. */
     String resource() default "";

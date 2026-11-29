@@ -10,12 +10,11 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgInputs
-{
-	/**
-	 * The string name of the dev dependency for the given ng app
-	 *
-	 * @return
-	 */
-	NgInput[] value();
+public @interface NgInputs {
+    /**
+     * The string name of the dev dependency for the given ng app
+     *
+     * @return
+     */
+    NgInput[] value();
 }

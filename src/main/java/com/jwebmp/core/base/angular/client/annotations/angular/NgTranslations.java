@@ -6,9 +6,9 @@ import java.lang.annotation.*;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
-public @interface NgTranslations
-{
+public @interface NgTranslations {
     String defaultLanguage() default "en";
+
     String[] supportedLanguages() default {};
     /** Selected library namespaces; empty includes all discovered namespaces. */
     String[] namespaces() default {};

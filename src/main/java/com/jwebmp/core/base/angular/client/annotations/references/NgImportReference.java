@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgImportReferences.class)
 @Inherited
-public @interface NgImportReference
-{
+public @interface NgImportReference {
     String reference();
 
     String value();

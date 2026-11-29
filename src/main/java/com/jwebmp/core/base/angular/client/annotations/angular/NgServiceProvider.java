@@ -10,8 +10,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgServiceProvider
-{
+public @interface NgServiceProvider {
     Class<? extends INgDataService<?>> value();
 
     Class<? extends INgDataType<?>> dataType();

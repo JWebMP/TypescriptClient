@@ -14,9 +14,10 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgProvider;
 
 import java.util.List;
 
-
-@NgImportReference(value = "Client, IMessage, IFrame, StompSubscription, ReconnectionTimeMode, TickerStrategy", reference = "@stomp/stompjs")
-//@NgImportReference(value = "!SockJS", reference = "sockjs-client")
+@NgImportReference(
+        value = "Client, IMessage, IFrame, StompSubscription, ReconnectionTimeMode, TickerStrategy",
+        reference = "@stomp/stompjs")
+// @NgImportReference(value = "!SockJS", reference = "sockjs-client")
 @NgImportReference(value = "ElementRef", reference = "@angular/core")
 @NgImportReference(value = "Location", reference = "@angular/common")
 @NgBootEntryComponent()
@@ -28,7 +29,6 @@ import java.util.List;
 @NgImportReference(value = "Observable", reference = "rxjs")
 @NgImportReference(value = "timer", reference = "rxjs")
 @NgImportReference(value = "takeUntil", reference = "rxjs/operators")
-
 @NgField("""
         private stompClient?: Client;
           private readonly eventBusUrl: string = '/eventbus'; // Update as needed
@@ -37,22 +37,21 @@ import java.util.List;
           private disconnected = false;
           private serverConnectionId: string | null = null;
           private secureSubscriptions = new Set<StompSubscription>();
-        
+
           private registeredListeners = new Set<string>();
           private totalExpectedListeners = 0;
           private listenerReady$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
           private connectionState$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-        
+
           private pendingListeners: string[] = [];
           private stompSubscriptions: Map<string, StompSubscription> = new Map();
-        
+
           private destroy$ = new Subject<void>();
           private messageSubjects: Map<string, Map<string, Subject<any>>> = new Map();
           private messageQueue: Array<{ action: string; data: object; eventType: string; event?: any; component?: ElementRef<any> }> = [];
           private guid: string
           private currentContextId?: string | null;
         """)
-
 @NgConstructorBody("""
         \t
           this.connectionState$
@@ -72,10 +71,9 @@ import java.util.List;
                       this.stompSubscriptions.clear();
                   }
               });
-        
+
         """)
-@NgConstructorBody("this.guid = this.generateGUID();\n" +
-        "    this.contextIdService.setContextId(this.guid)")
+@NgConstructorBody("this.guid = this.generateGUID();\n" + "    this.contextIdService.setContextId(this.guid)")
 @NgConstructorBody("this.initializeEventBus();")
 @NgConstructorBody("""
         // Track contextId changes and ensure private subscriptions are bound correctly
@@ -128,8 +126,6 @@ import java.util.List;
                     });
             });
         """)
-
-
 @NgConstructorParameter("private routeLocation: Location")
 @NgConstructorParameter("private router: Router")
 @NgConstructorParameter("private route: ActivatedRoute")
@@ -140,14 +136,13 @@ import java.util.List;
 @NgOnDestroy("""
         this.disconnect();
         """)
-
 @NgMethod("""
         \tprivate processPendingListeners(): void {
                   if (!this.stompClient?.connected) {
                       console.warn('[EventBusService] STOMP client not connected yet!');
                       return;
                   }
-        
+
                   //console.log('[EventBusService] Processing queued listeners...');
                   while (this.pendingListeners.length > 0) {
                       const address = this.pendingListeners.shift()!;
@@ -155,7 +150,7 @@ import java.util.List;
                           continue;
                       }
                       const addressKey = this.addressSubscriptionKey(address);
-        
+
                       if (!this.stompSubscriptions.has(addressKey)) {
                           // Subscribe once per address and fan out to all local handlers
                           const subscription = this.stompClient.subscribe(`/toStomp/${address}`, (message) => {
@@ -167,20 +162,19 @@ import java.util.List;
                                   console.error(`[EventBusService] Error parsing message on address "${address}":`, error);
                               }
                           });
-        
+
                           // Store the subscription for later unsubscribe
                           this.stompSubscriptions.set(addressKey, subscription);
                           //console.log(`[EventBusService] Listener registered for address: "${address}"`);
                       }
-        
+
                       // Ensure private subscriptions for both GUID and current ContextId
                       this.ensurePrivateSubscriptions(address);
                   }
               }
         """)
-
 @NgMethod("""
-        
+
             /**
              * Ensure that private subscriptions exist for both the generated GUID and the current ContextId.
              */
@@ -216,24 +210,22 @@ import java.util.List;
                 });
             }
         """)
-
 @NgMethod("""
         \tprivate queueListener(address: string): void {
                   // Check if the listener is already queued
                   const isAlreadyQueued = this.pendingListeners.includes(address);
-        
+
                   if (!isAlreadyQueued) {
                       //console.log(`[EventBusService] Queuing listener for address: "${address}"`);
                       this.pendingListeners.push(address);
                   }
-        
+
                   // The connection callback drains the queue after each successful handshake.
                   if (this.connectionState$.value && this.stompClient?.connected) {
                       this.processPendingListeners();
                   }
               }
         """)
-
 @NgMethod("""
           /**
            * One STOMP client owns retries and the timeout for every connection attempt.
@@ -315,8 +307,8 @@ import java.util.List;
                   }
               };
           }
-        
-        
+
+
           /**
              * Normalize an input address to ensure it's always a string.
              * @param address The address to normalize (can be string, array, or array-like string).
@@ -327,7 +319,7 @@ import java.util.List;
                     // If it's an array, use the first element
                     return address[0];
                 }
-        
+
                 if (typeof address === 'string') {
                     try {
                         // Check if it's a stringified array (e.g., "['SessionLinesListWebUpdates']")
@@ -340,7 +332,7 @@ import java.util.List;
                         // If parsing fails, assume it's already a valid string
                     }
                 }
-        
+
                 // Fallback: return address as-is
                 return address;
             }
@@ -375,21 +367,21 @@ import java.util.List;
                      if (!this.messageSubjects.has(address)) {
                          this.messageSubjects.set(address, new Map());
                      }
-        
+
                      const handlers = this.messageSubjects.get(address)!;
                      if (!handlers.has(handlerId)) {
                          handlers.set(handlerId, new Subject<any>());
                      }
-        
+
                      const listenerSubject = handlers.get(handlerId)!;
-        
+
                      // Add the listener to the pending queue
                      this.queueListener(address);
-        
+
                      return listenerSubject.asObservable();
                  }
-        
-        
+
+
                  /**
                   * Generate a unique identifier for handlers.
                   * @returns A random string ID.
@@ -397,7 +389,7 @@ import java.util.List;
                  private generateUniqueId(): string {
                      return Math.random().toString(36).substr(2, 9); // Example: "k39uflv7a"
                  }
-        
+
           /**
            * Send a message to a specific address over the EventBus.
            * @param address Address to send the message to.
@@ -405,7 +397,7 @@ import java.util.List;
            */
           send(action: string, data: object, eventType: string, event?: any, component?: ElementRef<any>): void {
                   const message = { action, data, eventType, event, component };
-        
+
                   if (this.disconnected) {
                       return;
                   }
@@ -415,11 +407,11 @@ import java.util.List;
                       this.enqueueMessage(message);
                       return;
                   }
-        
+
                   // Connection is ready, send the message
                   this.sendMessageNow(message);
               }
-        
+
               private sendMessageNow(message: { action: string; data: object; eventType: string; event?: any; component?: ElementRef<any> }) {
                   if (!this.stompClient?.connected) {
                       this.enqueueMessage(message);
@@ -440,28 +432,28 @@ import java.util.List;
                   news.data.datetime = new Date().getUTCDate();
                   news.data.eventType = message.eventType;
                   news.data.attributes = {};
-        
+
                     if (message.component?.nativeElement?.attributes) {
                         const attributes = message.component.nativeElement.attributes;
-        
+
                         // Convert attributes into a plain object
                         for (let i = 0; i < attributes.length; i++) {
                             const attr = attributes[i];
                             news.data.attributes[attr.name] = attr.value;
                         }
                     }
-        
+
                   news.data.headers = {};
                   news.data.headers.useragent = navigator.userAgent;
                   news.data.headers.cookieEnabled = navigator.cookieEnabled;
                   news.data.headers.appName = navigator.appName;
                   news.data.headers.appVersion = navigator.appVersion;
                   news.data.headers.language = navigator.language;
-        
+
                   if (message.event) {
                       news.event = JSON.stringify(message.event);
                   }
-        
+
                   if (this.stompClient?.connected) {
                       this.stompClient.publish({
                           destination: '/toBus/incoming',
@@ -473,7 +465,7 @@ import java.util.List;
                       console.error('[EventBus] STOMP client is not connected.');
                   }
               }
-        
+
               private enqueueMessage(message: { action: string; data: object; eventType: string; event?: any; component?: ElementRef<any> }): void {
                   if (this.messageQueue.length >= 256) throw new Error('Event bus offline queue capacity reached');
                   this.messageQueue.push(message);
@@ -487,7 +479,7 @@ import java.util.List;
                       }
                   }
               }
-        
+
           /**
            * Register a listener and mark it as ready.
            */
@@ -495,7 +487,7 @@ import java.util.List;
             this.registeredListeners.add(address);
             this.checkAllListenersReady();
           }
-        
+
           /**
            * Check if all necessary listeners (directives) are ready.
            */
@@ -508,7 +500,7 @@ import java.util.List;
               console.log('[EventBus] All listeners registered.');
             }
           }
-        
+
           /**
            * Wait until all listeners are marked as ready.
            */
@@ -519,7 +511,7 @@ import java.util.List;
               });
             });
           }
-        
+
           /**
            * Disconnect the service and clean up resources.
            */
@@ -537,9 +529,8 @@ import java.util.List;
               this.destroy$.next();
               this.destroy$.complete();
           }
-        
-        """)
 
+        """)
 @NgMethod("""
         \t
             getParametersObject() : object {
@@ -551,7 +542,6 @@ import java.util.List;
                 }
             }
         """)
-
 @NgMethod("""
         \t
             processResult(response: any) {
@@ -561,7 +551,7 @@ import java.util.List;
                         //debugger;
                         return;
                     }
-        
+
                     if (response.localStorage) {
                         Object.keys(response.localStorage).forEach(prop => {
                             window.localStorage.setItem(prop, response.localStorage[prop]);
@@ -640,16 +630,16 @@ import java.util.List;
                */
               unregisterListener(address: string, handlerId: string): void {
                   const normalizedAddress = this.normalizeAddress(address);
-        
+
                   if (this.messageSubjects.has(normalizedAddress)) {
                       const listeners = this.messageSubjects.get(normalizedAddress);
-        
+
                       if (listeners!.has(handlerId)) {
                           // Remove this specific handler
                           listeners!.get(handlerId)!.complete(); // Notify subscribers of closure
                           listeners!.delete(handlerId);
                           //console.log(`[EventBusService] Unregistered handler ID "${handlerId}" for address: "${normalizedAddress}"`);
-        
+
                           // If no listeners remain for this address, clean up
                           if (listeners!.size === 0) {
                               this.messageSubjects.delete(normalizedAddress);
@@ -688,7 +678,6 @@ import java.util.List;
                       console.warn(`[EventBusService] No listeners found for address: "${normalizedAddress}"`);
                   }
               }""")
-
 @NgMethod("""
         \t
             /**
@@ -708,9 +697,8 @@ import java.util.List;
                 }
             }
         """)
-
 @NgMethod("""
-        
+
           /**
            * Method to generate a GUID.
            */
@@ -722,31 +710,25 @@ import java.util.List;
             });
           }
         """)
-
 @NgProvider(singleton = true)
 @NgInject(value = "EventBusService", referenceName = "eventBusService", onParent = true, onSelf = false)
-public class EventBusService<J extends EventBusService<J>> implements INgProvider<J>
-{
+public class EventBusService<J extends EventBusService<J>> implements INgProvider<J> {
 
     @Override
-    public List<String> onDestroy()
-    {
+    public List<String> onDestroy() {
         var s = INgProvider.super.onDestroy();
         s.add("""
                 console.log('Cleaning up EventBusService...');
                     this.disconnect();
-                
+
                 """);
         return s;
     }
 
     @Override
-    public List<String> decorators()
-    {
+    public List<String> decorators() {
         List<String> out = INgProvider.super.decorators();
-        out.add("@Injectable({\n" +
-                "  providedIn: 'root'\n" +
-                "})");
+        out.add("@Injectable({\n" + "  providedIn: 'root'\n" + "})");
         return out;
     }
 }

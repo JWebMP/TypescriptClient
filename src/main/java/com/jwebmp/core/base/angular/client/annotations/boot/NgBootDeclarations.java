@@ -8,12 +8,11 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgBootDeclarations
-{
-	/**
-	 * The string name of the dev dependency for the given ng app
-	 *
-	 * @return
-	 */
-	NgBootDeclaration[] value();
+public @interface NgBootDeclarations {
+    /**
+     * The string name of the dev dependency for the given ng app
+     *
+     * @return
+     */
+    NgBootDeclaration[] value();
 }

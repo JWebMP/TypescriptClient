@@ -11,8 +11,6 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgRestClientHeaders
-{
+public @interface NgRestClientHeaders {
     NgRestClientHeader[] value();
 }
-

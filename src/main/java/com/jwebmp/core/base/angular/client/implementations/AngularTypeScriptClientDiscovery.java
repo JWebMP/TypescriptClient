@@ -21,11 +21,9 @@ import com.jwebmp.core.base.angular.client.services.tstypes.bool;
 import java.util.List;
 
 /** Angular annotation metadata declared by the TypeScript client module. */
-public final class AngularTypeScriptClientDiscovery implements IGuiceDiscovery<AngularTypeScriptClientDiscovery>
-{
+public final class AngularTypeScriptClientDiscovery implements IGuiceDiscovery<AngularTypeScriptClientDiscovery> {
     @Override
-    public List<Class<?>> classes()
-    {
+    public List<Class<?>> classes() {
         return List.of(
                 DynamicData.class,
                 ContextIdService.class,

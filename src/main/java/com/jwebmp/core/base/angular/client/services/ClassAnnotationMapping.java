@@ -16,32 +16,26 @@ import java.util.Map;
 @Setter
 @ToString
 @Log
-public class ClassAnnotationMapping
-{
+public class ClassAnnotationMapping {
     private Class<?> classKey;
     private List<Annotation> annotations = new ArrayList<>();
     private Map<Class<? extends Annotation>, List<Annotation>> lookup = new HashMap<>();
 
     @SneakyThrows
-    public void addLookup(Class<? extends Annotation> key, Annotation lookup)
-    {
-        if (!this.lookup.containsKey(key))
-        {
+    public void addLookup(Class<? extends Annotation> key, Annotation lookup) {
+        if (!this.lookup.containsKey(key)) {
             this.lookup.put(key, new ArrayList<>());
         }
         List<Annotation> annotationsLists = this.lookup.get(key);
         annotationsLists.add(lookup);
     }
 
-    public void mergeInto(ClassAnnotationMapping mapping)
-    {
+    public void mergeInto(ClassAnnotationMapping mapping) {
         mapping.annotations.addAll(this.annotations);
         this.lookup.forEach((m, a) -> {
-            for (Annotation annotation : a)
-            {
+            for (Annotation annotation : a) {
                 mapping.addLookup(m, annotation);
             }
         });
     }
-
 }

@@ -14,7 +14,11 @@ import java.util.List;
 @NgImportReference(value = "getLocaleId", reference = "@angular/common")
 @NgImportReference(value = "TranslocoService", reference = "@jsverse/transloco")
 @NgImportReference(value = "firstValueFrom, timeout", reference = "rxjs")
-@NgImportReference(value = "TranslocoPipe, TranslocoDirective", reference = "@jsverse/transloco", onSelf = false, onParent = true)
+@NgImportReference(
+        value = "TranslocoPipe, TranslocoDirective",
+        reference = "@jsverse/transloco",
+        onSelf = false,
+        onParent = true)
 @NgImportModule(value = "TranslocoPipe", onSelf = false, onParent = true)
 @NgImportModule(value = "TranslocoDirective", onSelf = false, onParent = true)
 @NgComponentReference(LocaleService.class)
@@ -231,11 +235,9 @@ import java.util.List;
             return result;
         }
         """)
-public class TranslationService implements INgProvider<TranslationService>
-{
+public class TranslationService implements INgProvider<TranslationService> {
     @Override
-    public List<String> decorators()
-    {
+    public List<String> decorators() {
         return List.of("@Injectable({providedIn: 'root'})");
     }
 }

@@ -14,8 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Tests that NgBoot* annotations render correctly into the boot TypeScript output
  * (app.config.ts, boot component constructor, global fields, etc.)
  */
-class BootAnnotationRenderingTest
-{
+class BootAnnotationRenderingTest {
     // ═══════════════════════════════════════════════════════════════════════════
     // Test fixture classes with Boot annotations
     // ═══════════════════════════════════════════════════════════════════════════
@@ -26,33 +25,26 @@ class BootAnnotationRenderingTest
     @NgBootConstructorBody(value = "ModuleRegistry.registerModules([AllCommunityModule]);")
     @NgBootConstructorParameter(value = "private router: Router")
     @NgBootGlobalField(value = "gridReady: boolean = false;")
-    static class BootAnnotatedClass
-    {
-    }
+    static class BootAnnotatedClass {}
 
     @NgBootImportReference(value = "SideEffectLib", reference = "side-effect-lib", sideEffect = true)
     @NgBootImportReference(value = "DefaultExport", reference = "default-lib", direct = true)
     @NgBootImportReference(value = "PlainImport", reference = "plain-lib", wrapValueInBraces = false)
     @NgBootImportReference(value = "GlobalClipboard", reference = "clipboard", assignToGlobal = true)
-    static class BootSideEffectClass
-    {
-    }
+    static class BootSideEffectClass {}
 
     @NgBootImportReference(value = "ParentBootRef", reference = "@parent/lib", onParent = true, onSelf = false)
     @NgBootConstructorBody(value = "console.log('parent boot body');", onParent = true, onSelf = false)
     @NgBootConstructorParameter(value = "private parentService: ParentService", onParent = true, onSelf = false)
     @NgBootGlobalField(value = "parentGlobal: string = 'propagated';", onParent = true, onSelf = false)
-    static class BootOnParentClass
-    {
-    }
+    static class BootOnParentClass {}
 
     // ═══════════════════════════════════════════════════════════════════════════
     // NgBootImportReference rendering tests
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testBootImportReferenceRendering()
-    {
+    void testBootImportReferenceRendering() {
         NgBootImportReference[] refs = BootAnnotatedClass.class.getAnnotationsByType(NgBootImportReference.class);
         StringBuilder sb = renderBootImportReferences(refs);
         String result = sb.toString();
@@ -62,8 +54,7 @@ class BootAnnotationRenderingTest
     }
 
     @Test
-    void testBootImportReferenceSideEffect()
-    {
+    void testBootImportReferenceSideEffect() {
         NgBootImportReference[] refs = BootSideEffectClass.class.getAnnotationsByType(NgBootImportReference.class);
         StringBuilder sb = renderBootImportReferences(refs);
         String result = sb.toString();
@@ -72,8 +63,7 @@ class BootAnnotationRenderingTest
     }
 
     @Test
-    void testBootImportReferenceDirect()
-    {
+    void testBootImportReferenceDirect() {
         NgBootImportReference[] refs = BootSideEffectClass.class.getAnnotationsByType(NgBootImportReference.class);
         StringBuilder sb = renderBootImportReferences(refs);
         String result = sb.toString();
@@ -82,8 +72,7 @@ class BootAnnotationRenderingTest
     }
 
     @Test
-    void testBootImportReferenceNoBraces()
-    {
+    void testBootImportReferenceNoBraces() {
         NgBootImportReference[] refs = BootSideEffectClass.class.getAnnotationsByType(NgBootImportReference.class);
         StringBuilder sb = renderBootImportReferences(refs);
         String result = sb.toString();
@@ -92,13 +81,14 @@ class BootAnnotationRenderingTest
     }
 
     @Test
-    void testBootImportReferenceAssignToGlobal()
-    {
+    void testBootImportReferenceAssignToGlobal() {
         NgBootImportReference[] refs = BootSideEffectClass.class.getAnnotationsByType(NgBootImportReference.class);
         StringBuilder sb = renderBootImportReferences(refs);
         String result = sb.toString();
 
-        assertTrue(result.contains("(globalThis as any).GlobalClipboard = GlobalClipboard;"), "Global assignment. Got:\n" + result);
+        assertTrue(
+                result.contains("(globalThis as any).GlobalClipboard = GlobalClipboard;"),
+                "Global assignment. Got:\n" + result);
     }
 
     // ═══════════════════════════════════════════════════════════════════════════
@@ -106,8 +96,7 @@ class BootAnnotationRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testBootImportProviderRendering()
-    {
+    void testBootImportProviderRendering() {
         NgBootImportProvider[] providers = BootAnnotatedClass.class.getAnnotationsByType(NgBootImportProvider.class);
         StringBuilder sb = renderBootImportProviders(providers);
         String result = sb.toString();
@@ -120,13 +109,14 @@ class BootAnnotationRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testBootConstructorBodyRendering()
-    {
+    void testBootConstructorBodyRendering() {
         NgBootConstructorBody[] bodies = BootAnnotatedClass.class.getAnnotationsByType(NgBootConstructorBody.class);
         StringBuilder sb = renderBootConstructorBodies(bodies);
         String result = sb.toString();
 
-        assertTrue(result.contains("ModuleRegistry.registerModules([AllCommunityModule]);"), "Body rendering. Got:\n" + result);
+        assertTrue(
+                result.contains("ModuleRegistry.registerModules([AllCommunityModule]);"),
+                "Body rendering. Got:\n" + result);
     }
 
     // ═══════════════════════════════════════════════════════════════════════════
@@ -134,9 +124,9 @@ class BootAnnotationRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testBootConstructorParameterRendering()
-    {
-        NgBootConstructorParameter[] params = BootAnnotatedClass.class.getAnnotationsByType(NgBootConstructorParameter.class);
+    void testBootConstructorParameterRendering() {
+        NgBootConstructorParameter[] params =
+                BootAnnotatedClass.class.getAnnotationsByType(NgBootConstructorParameter.class);
         StringBuilder sb = renderBootConstructorParameters(params);
         String result = sb.toString();
 
@@ -148,8 +138,7 @@ class BootAnnotationRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testBootGlobalFieldRendering()
-    {
+    void testBootGlobalFieldRendering() {
         NgBootGlobalField[] fields = BootAnnotatedClass.class.getAnnotationsByType(NgBootGlobalField.class);
         StringBuilder sb = renderBootGlobalFields(fields);
         String result = sb.toString();
@@ -162,8 +151,7 @@ class BootAnnotationRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testBootImportReferenceOnParentFiltering()
-    {
+    void testBootImportReferenceOnParentFiltering() {
         NgBootImportReference[] refs = BootOnParentClass.class.getAnnotationsByType(NgBootImportReference.class);
 
         // onSelf=false means it should NOT render on self
@@ -177,14 +165,12 @@ class BootAnnotationRenderingTest
     }
 
     @Test
-    void testBootConstructorBodyOnParentFiltering()
-    {
+    void testBootConstructorBodyOnParentFiltering() {
         NgBootConstructorBody[] bodies = BootOnParentClass.class.getAnnotationsByType(NgBootConstructorBody.class);
 
         List<NgBootConstructorBody> selfBodies = new ArrayList<>();
         List<NgBootConstructorBody> parentBodies = new ArrayList<>();
-        for (NgBootConstructorBody b : bodies)
-        {
+        for (NgBootConstructorBody b : bodies) {
             if (b.onSelf()) selfBodies.add(b);
             if (b.onParent()) parentBodies.add(b);
         }
@@ -195,14 +181,13 @@ class BootAnnotationRenderingTest
     }
 
     @Test
-    void testBootConstructorParameterOnParentFiltering()
-    {
-        NgBootConstructorParameter[] params = BootOnParentClass.class.getAnnotationsByType(NgBootConstructorParameter.class);
+    void testBootConstructorParameterOnParentFiltering() {
+        NgBootConstructorParameter[] params =
+                BootOnParentClass.class.getAnnotationsByType(NgBootConstructorParameter.class);
 
         List<NgBootConstructorParameter> selfParams = new ArrayList<>();
         List<NgBootConstructorParameter> parentParams = new ArrayList<>();
-        for (NgBootConstructorParameter p : params)
-        {
+        for (NgBootConstructorParameter p : params) {
             if (p.onSelf()) selfParams.add(p);
             if (p.onParent()) parentParams.add(p);
         }
@@ -213,14 +198,12 @@ class BootAnnotationRenderingTest
     }
 
     @Test
-    void testBootGlobalFieldOnParentFiltering()
-    {
+    void testBootGlobalFieldOnParentFiltering() {
         NgBootGlobalField[] fields = BootOnParentClass.class.getAnnotationsByType(NgBootGlobalField.class);
 
         List<NgBootGlobalField> selfFields = new ArrayList<>();
         List<NgBootGlobalField> parentFields = new ArrayList<>();
-        for (NgBootGlobalField f : fields)
-        {
+        for (NgBootGlobalField f : fields) {
             if (f.onSelf()) selfFields.add(f);
             if (f.onParent()) parentFields.add(f);
         }
@@ -237,29 +220,21 @@ class BootAnnotationRenderingTest
     /**
      * Mimics the import rendering logic from AngularAppSetup.processAppConfigFile
      */
-    private StringBuilder renderBootImportReferences(NgBootImportReference[] refs)
-    {
+    private StringBuilder renderBootImportReferences(NgBootImportReference[] refs) {
         Set<String> imports = new LinkedHashSet<>();
         List<String> globalAssignments = new ArrayList<>();
 
-        for (NgBootImportReference ref : refs)
-        {
+        for (NgBootImportReference ref : refs) {
             String importString;
-            if (ref.sideEffect())
-            {
+            if (ref.sideEffect()) {
                 importString = "import '" + ref.reference() + "'";
-            }
-            else if (ref.direct() || !ref.wrapValueInBraces())
-            {
+            } else if (ref.direct() || !ref.wrapValueInBraces()) {
                 importString = "import " + ref.value() + " from '" + ref.reference() + "'";
-            }
-            else
-            {
+            } else {
                 importString = "import {" + ref.value() + "} from '" + ref.reference() + "'";
             }
             imports.add(importString);
-            if (ref.assignToGlobal() && !ref.sideEffect())
-            {
+            if (ref.assignToGlobal() && !ref.sideEffect()) {
                 globalAssignments.add("(globalThis as any)." + ref.value() + " = " + ref.value() + ";");
             }
         }
@@ -270,73 +245,57 @@ class BootAnnotationRenderingTest
         return sb;
     }
 
-    private StringBuilder renderBootImportProviders(NgBootImportProvider[] providers)
-    {
+    private StringBuilder renderBootImportProviders(NgBootImportProvider[] providers) {
         StringBuilder sb = new StringBuilder();
-        for (NgBootImportProvider provider : providers)
-        {
+        for (NgBootImportProvider provider : providers) {
             sb.append(provider.value()).append(",\n");
         }
         return sb;
     }
 
-    private StringBuilder renderBootConstructorBodies(NgBootConstructorBody[] bodies)
-    {
+    private StringBuilder renderBootConstructorBodies(NgBootConstructorBody[] bodies) {
         StringBuilder sb = new StringBuilder();
-        for (NgBootConstructorBody body : bodies)
-        {
-            if (body.onSelf())
-            {
+        for (NgBootConstructorBody body : bodies) {
+            if (body.onSelf()) {
                 sb.append("\t\t").append(body.value()).append("\n");
             }
         }
         return sb;
     }
 
-    private StringBuilder renderBootConstructorParameters(NgBootConstructorParameter[] params)
-    {
+    private StringBuilder renderBootConstructorParameters(NgBootConstructorParameter[] params) {
         StringBuilder sb = new StringBuilder();
-        for (NgBootConstructorParameter param : params)
-        {
-            if (param.onSelf())
-            {
+        for (NgBootConstructorParameter param : params) {
+            if (param.onSelf()) {
                 sb.append(param.value()).append(", ");
             }
         }
         return sb;
     }
 
-    private StringBuilder renderBootGlobalFields(NgBootGlobalField[] fields)
-    {
+    private StringBuilder renderBootGlobalFields(NgBootGlobalField[] fields) {
         StringBuilder sb = new StringBuilder();
-        for (NgBootGlobalField field : fields)
-        {
-            if (field.onSelf())
-            {
+        for (NgBootGlobalField field : fields) {
+            if (field.onSelf()) {
                 sb.append("\t").append(field.value()).append("\n");
             }
         }
         return sb;
     }
 
-    private List<NgBootImportReference> filterSelf(NgBootImportReference[] refs)
-    {
+    private List<NgBootImportReference> filterSelf(NgBootImportReference[] refs) {
         List<NgBootImportReference> out = new ArrayList<>();
-        for (NgBootImportReference r : refs)
-        {
+        for (NgBootImportReference r : refs) {
             if (r.onSelf()) out.add(r);
         }
         return out;
     }
 
-    private List<NgBootImportReference> filterParent(NgBootImportReference[] refs)
-    {
+    private List<NgBootImportReference> filterParent(NgBootImportReference[] refs) {
         List<NgBootImportReference> out = new ArrayList<>();
-        for (NgBootImportReference r : refs)
-        {
+        for (NgBootImportReference r : refs) {
             if (r.onParent()) out.add(r);
         }
         return out;
     }
 }
-

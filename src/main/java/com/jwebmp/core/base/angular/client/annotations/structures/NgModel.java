@@ -15,8 +15,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgModels.class)
 @Inherited
-public @interface NgModel
-{
+public @interface NgModel {
     String value();
 
     String referenceName();

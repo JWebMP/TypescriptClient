@@ -9,13 +9,12 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgBootConstructorBodys.class)
 @Inherited
-public @interface NgBootConstructorBody
-{
-	String value();
-	
-	boolean onParent() default false;
-	
-	boolean onSelf() default true;
-	
-	int sortOrder() default 100;
+public @interface NgBootConstructorBody {
+    String value();
+
+    boolean onParent() default false;
+
+    boolean onSelf() default true;
+
+    int sortOrder() default 100;
 }

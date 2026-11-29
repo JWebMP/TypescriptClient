@@ -10,8 +10,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgInjects
-{
+public @interface NgInjects {
     /**
      * The string name of the dev dependency for the given ng app
      *

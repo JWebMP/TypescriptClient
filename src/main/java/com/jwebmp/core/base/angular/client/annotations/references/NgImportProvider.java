@@ -9,11 +9,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgImportProviders.class)
 @Inherited
-public @interface NgImportProvider
-{
-	String value();
-	
-	boolean onParent() default false;
-	
-	boolean onSelf() default true;
+public @interface NgImportProvider {
+    String value();
+
+    boolean onParent() default false;
+
+    boolean onSelf() default true;
 }

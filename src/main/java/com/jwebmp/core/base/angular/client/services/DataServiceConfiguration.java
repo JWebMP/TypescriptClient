@@ -20,15 +20,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Getter
-public class DataServiceConfiguration<T extends INgDataService<T>> extends AbstractNgConfiguration<T>
-{
+public class DataServiceConfiguration<T extends INgDataService<T>> extends AbstractNgConfiguration<T> {
     private T rootComponent;
 
-
-    public DataServiceConfiguration<T> setRootComponent(T rootComponent)
-    {
+    public DataServiceConfiguration<T> setRootComponent(T rootComponent) {
         this.rootComponent = (T) rootComponent;
         return this;
     }
-
 }

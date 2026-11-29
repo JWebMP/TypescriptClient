@@ -11,33 +11,35 @@ import java.util.List;
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getNgComponentReference;
 
 @Getter
-public class ServiceProviderConfiguration<T extends INgServiceProvider<T>> extends AbstractNgConfiguration<T>
-{
+public class ServiceProviderConfiguration<T extends INgServiceProvider<T>> extends AbstractNgConfiguration<T> {
     private T rootComponent;
 
-
-    public ServiceProviderConfiguration<T> setRootComponent(T rootComponent, NgServiceProvider annotation)
-    {
+    public ServiceProviderConfiguration<T> setRootComponent(T rootComponent, NgServiceProvider annotation) {
         this.rootComponent = (T) rootComponent;
 
         getImportReferences().add(AnnotationUtils.getNgImportReference("inject", "@angular/core"));
         NgComponentReference reference = getNgComponentReference(annotation.value());
-        var s = new ImportsStatementsComponent()
-        {
-        };
+        var s = new ImportsStatementsComponent() {};
         List<NgImportReference> o = s.putRelativeLinkInMap(rootComponent.getClass(), reference);
-        for (NgImportReference ngImportReference : o)
-        {
-            getImportReferences().add(AnnotationUtils.getNgImportReference(ngImportReference.value(), ngImportReference.reference(), ngImportReference.direct(), ngImportReference.wrapValueInBraces()));
+        for (NgImportReference ngImportReference : o) {
+            getImportReferences()
+                    .add(AnnotationUtils.getNgImportReference(
+                            ngImportReference.value(),
+                            ngImportReference.reference(),
+                            ngImportReference.direct(),
+                            ngImportReference.wrapValueInBraces()));
         }
 
         NgComponentReference reference2 = getNgComponentReference(annotation.dataType());
         List<NgImportReference> o2 = s.putRelativeLinkInMap(rootComponent.getClass(), reference2);
-        for (NgImportReference ngImportReference : o2)
-        {
-            getImportReferences().add(AnnotationUtils.getNgImportReference(ngImportReference.value(), ngImportReference.reference(), ngImportReference.direct(), ngImportReference.wrapValueInBraces()));
+        for (NgImportReference ngImportReference : o2) {
+            getImportReferences()
+                    .add(AnnotationUtils.getNgImportReference(
+                            ngImportReference.value(),
+                            ngImportReference.reference(),
+                            ngImportReference.direct(),
+                            ngImportReference.wrapValueInBraces()));
         }
         return this;
     }
-
 }

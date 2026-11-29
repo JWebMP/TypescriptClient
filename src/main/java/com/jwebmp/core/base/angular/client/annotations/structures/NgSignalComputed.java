@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgSignalComputeds.class)
 @Inherited
-public @interface NgSignalComputed
-{
+public @interface NgSignalComputed {
     String value();
 
     String referenceName();

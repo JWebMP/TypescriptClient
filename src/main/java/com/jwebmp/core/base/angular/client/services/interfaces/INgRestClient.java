@@ -37,8 +37,10 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportReference(value = "DestroyRef", reference = "@angular/core")
 @NgImportReference(value = "HttpClient", reference = "@angular/common/http")
 @NgImportReference(value = "HttpHeaders", reference = "@angular/common/http")
-@NgImportReference(value = "Subscription, Subject, Observable, of, shareReplay, timer, switchMap, tap, retry, delay, timeout, catchError, EMPTY, finalize, takeUntil", reference = "rxjs")
-
+@NgImportReference(
+        value =
+                "Subscription, Subject, Observable, of, shareReplay, timer, switchMap, tap, retry, delay, timeout, catchError, EMPTY, finalize, takeUntil",
+        reference = "rxjs")
 @NgImportReference(value = "OnDestroy", reference = "@angular/core")
 public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J> {
 
@@ -82,7 +84,8 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         fields.add("private readonly destroyRef = inject(DestroyRef);");
 
         // Result signal
-        fields.add("readonly data: WritableSignal<" + signalType + "> = signal<" + signalType + ">(" + defaultVal + ");");
+        fields.add(
+                "readonly data: WritableSignal<" + signalType + "> = signal<" + signalType + ">(" + defaultVal + ");");
 
         // State signals
         fields.add("readonly loading: WritableSignal<boolean> = signal<boolean>(false);");
@@ -155,9 +158,9 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         methods.add(buildExecuteMethod(rc, signalType));
 
         // ── executeWithBody() – for POST/PUT/PATCH ─────────────────────
-        if (rc.method() == NgRestClient.HttpMethod.POST ||
-                rc.method() == NgRestClient.HttpMethod.PUT ||
-                rc.method() == NgRestClient.HttpMethod.PATCH) {
+        if (rc.method() == NgRestClient.HttpMethod.POST
+                || rc.method() == NgRestClient.HttpMethod.PUT
+                || rc.method() == NgRestClient.HttpMethod.PATCH) {
             methods.add(buildExecuteWithBodyMethod(rc, signalType));
         }
 
@@ -246,7 +249,11 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         sb.append("            this.error.set(err);\n");
         sb.append("            this.loading.set(false);\n");
         sb.append("            this.success.set(false);\n");
-        sb.append("            console.error(`[RestClient] Error on ").append(rc.method()).append(" ").append(rc.url()).append(":`, err);\n");
+        sb.append("            console.error(`[RestClient] Error on ")
+                .append(rc.method())
+                .append(" ")
+                .append(rc.url())
+                .append(":`, err);\n");
         sb.append("        }\n");
         sb.append("    });\n");
         sb.append("}");
@@ -255,7 +262,8 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
 
     private String buildExecuteWithBodyMethod(NgRestClient rc, String signalType) {
         StringBuilder sb = new StringBuilder();
-        sb.append("executeWithBody(body: any, params?: Record<string, string>, extraHeaders?: Record<string, string>): void {\n");
+        sb.append(
+                "executeWithBody(body: any, params?: Record<string, string>, extraHeaders?: Record<string, string>): void {\n");
 
         if (rc.deduplication()) {
             sb.append("    if (this.inflightRequest$) {\n");
@@ -285,7 +293,11 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         sb.append("            this.error.set(err);\n");
         sb.append("            this.loading.set(false);\n");
         sb.append("            this.success.set(false);\n");
-        sb.append("            console.error(`[RestClient] Error on ").append(rc.method()).append(" ").append(rc.url()).append(":`, err);\n");
+        sb.append("            console.error(`[RestClient] Error on ")
+                .append(rc.method())
+                .append(" ")
+                .append(rc.url())
+                .append(":`, err);\n");
         sb.append("        }\n");
         sb.append("    });\n");
         sb.append("}");
@@ -294,9 +306,9 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
 
     private String buildHttpRequestMethod(NgRestClient rc, String signalType) {
         StringBuilder sb = new StringBuilder();
-        boolean hasBody = rc.method() == NgRestClient.HttpMethod.POST ||
-                rc.method() == NgRestClient.HttpMethod.PUT ||
-                rc.method() == NgRestClient.HttpMethod.PATCH;
+        boolean hasBody = rc.method() == NgRestClient.HttpMethod.POST
+                || rc.method() == NgRestClient.HttpMethod.PUT
+                || rc.method() == NgRestClient.HttpMethod.PATCH;
 
         sb.append("private buildHttpRequest$(params?: Record<string, string>");
         if (hasBody) {
@@ -313,7 +325,11 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         if (defaultParams.length > 0) {
             sb.append("    const defaultParams: Record<string, string> = {\n");
             for (NgRestClientQueryParam qp : defaultParams) {
-                sb.append("        '").append(escapeTs(qp.name())).append("': '").append(escapeTs(qp.value())).append("',\n");
+                sb.append("        '")
+                        .append(escapeTs(qp.name()))
+                        .append("': '")
+                        .append(escapeTs(qp.value()))
+                        .append("',\n");
             }
             sb.append("    };\n");
             sb.append("    const mergedParams = { ...defaultParams, ...params };\n");
@@ -355,26 +371,35 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
 
         // Per-attempt timeout (applied before retry so each attempt is bounded independently)
         if (rc.timeoutMs() > 0) {
-            sb.append("    request$ = request$.pipe(timeout(").append(rc.timeoutMs()).append("));\n");
+            sb.append("    request$ = request$.pipe(timeout(")
+                    .append(rc.timeoutMs())
+                    .append("));\n");
         }
 
         // Retry
         if (rc.retryCount() > 0) {
             if (rc.retryBackoff()) {
                 // Exponential backoff: delay grows as base * 2^(attempt-1), optionally capped.
-                sb.append("    request$ = request$.pipe(retry({ count: ").append(rc.retryCount())
+                sb.append("    request$ = request$.pipe(retry({ count: ")
+                        .append(rc.retryCount())
                         .append(", delay: (error: any, retryCount: number) => {\n");
-                sb.append("        const backoffMs = ").append(rc.retryDelayMs())
+                sb.append("        const backoffMs = ")
+                        .append(rc.retryDelayMs())
                         .append(" * Math.pow(2, retryCount - 1);\n");
                 if (rc.retryMaxDelayMs() > 0) {
-                    sb.append("        return timer(Math.min(backoffMs, ").append(rc.retryMaxDelayMs()).append("));\n");
+                    sb.append("        return timer(Math.min(backoffMs, ")
+                            .append(rc.retryMaxDelayMs())
+                            .append("));\n");
                 } else {
                     sb.append("        return timer(backoffMs);\n");
                 }
                 sb.append("    } }));\n");
             } else {
-                sb.append("    request$ = request$.pipe(retry({ count: ").append(rc.retryCount())
-                        .append(", delay: ").append(rc.retryDelayMs()).append(" }));\n");
+                sb.append("    request$ = request$.pipe(retry({ count: ")
+                        .append(rc.retryCount())
+                        .append(", delay: ")
+                        .append(rc.retryDelayMs())
+                        .append(" }));\n");
             }
         }
 
@@ -394,8 +419,10 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         // Static headers from @NgRestClientHeader annotations
         for (NgRestClientHeader h : staticHeaders) {
             sb.append("    headers = headers.set('")
-                    .append(escapeTs(h.name())).append("', '")
-                    .append(escapeTs(h.value())).append("');\n");
+                    .append(escapeTs(h.name()))
+                    .append("', '")
+                    .append(escapeTs(h.value()))
+                    .append("');\n");
         }
 
         // Authentication
@@ -448,7 +475,8 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
 
         if (rc.deepMerge()) {
             sb.append("    const current = this.data();\n");
-            sb.append("    if (current !== undefined && current !== null && response !== undefined && response !== null) {\n");
+            sb.append(
+                    "    if (current !== undefined && current !== null && response !== undefined && response !== null) {\n");
             sb.append("        const merged = this.deepMergeInto(current, response);\n");
             sb.append("        if (merged) {\n");
             sb.append("            this.data.set({...current});\n");
@@ -475,7 +503,7 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                 private deepMergeInto(target: any, source: any): boolean {
                     if (target === source) return false;
                     if (source === null || source === undefined) return false;
-                
+
                     const isObject = (v: any) => v !== null && typeof v === 'object';
                     if (!isObject(source) || Array.isArray(source)) {
                         if (Array.isArray(source)) {
@@ -483,15 +511,15 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                         }
                         return target !== source;
                     }
-                
+
                     if (!isObject(target) || Array.isArray(target)) return true;
-                
+
                     let changed = false;
                     for (const key of Object.keys(source)) {
                         const sVal = source[key];
                         const tHas = Object.prototype.hasOwnProperty.call(target, key);
                         const tVal = tHas ? target[key] : undefined;
-                
+
                         if (Array.isArray(sVal)) {
                             const didChange = this.mergeArraysInPlace(tVal, sVal);
                             if (didChange) {
@@ -511,14 +539,14 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                             changed = true;
                         }
                     }
-                
+
                     for (const key of Object.keys(target)) {
                         if (!Object.prototype.hasOwnProperty.call(source, key)) {
                             delete target[key];
                             changed = true;
                         }
                     }
-                
+
                     return changed;
                 }""";
     }
@@ -528,14 +556,14 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                 private mergeArraysInPlace(targetArr: any, sourceArr: any[]): boolean {
                     if (!Array.isArray(sourceArr)) return false;
                     if (!Array.isArray(targetArr)) return true;
-                
+
                     const itemsAreObjectsWithId =
                         sourceArr.length > 0 &&
                         typeof sourceArr[0] === 'object' &&
                         sourceArr[0] !== null &&
                         !Array.isArray(sourceArr[0]) &&
                         'id' in sourceArr[0];
-                
+
                     if (!itemsAreObjectsWithId) {
                         if (targetArr.length !== sourceArr.length) {
                             targetArr.length = 0;
@@ -551,7 +579,7 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                         }
                         return changed;
                     }
-                
+
                     const indexById = new Map<any, number>();
                     for (let i = 0; i < targetArr.length; i++) {
                         const item = targetArr[i];
@@ -559,16 +587,16 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                             if (!indexById.has(item.id)) indexById.set(item.id, i);
                         }
                     }
-                
+
                     let changed = false;
                     const seenIds = new Set<any>();
-                
+
                     for (const srcItem of sourceArr) {
                         if (!srcItem || typeof srcItem !== 'object' || Array.isArray(srcItem) || !('id' in srcItem)) continue;
                         const id = (srcItem as any).id;
                         if (seenIds.has(id)) continue;
                         seenIds.add(id);
-                
+
                         if (!indexById.has(id)) {
                             targetArr.push(srcItem);
                             changed = true;
@@ -584,7 +612,7 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                             }
                         }
                     }
-                
+
                     for (let i = targetArr.length - 1; i >= 0; i--) {
                         const it = targetArr[i];
                         if (it && typeof it === 'object' && !Array.isArray(it) && 'id' in it) {
@@ -594,7 +622,7 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
                             }
                         }
                     }
-                
+
                     return changed;
                 }""";
     }
@@ -667,7 +695,6 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         return sb.toString();
     }
 
-
     // ── Import resolution ──────────────────────────────────────────────
 
     @Override
@@ -678,7 +705,8 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         // Import response data type if it's not 'any'
         if (rc.responseType() != INgDataType.class) {
             @SuppressWarnings("unchecked")
-            Class<? extends IComponent<?>> responseClass = (Class<? extends IComponent<?>>) (Class<?>) rc.responseType();
+            Class<? extends IComponent<?>> responseClass =
+                    (Class<? extends IComponent<?>>) (Class<?>) rc.responseType();
             NgComponentReference ref = AnnotationUtils.getNgComponentReference(responseClass);
             out.addAll(putRelativeLinkInMap(getClass(), ref));
         }
@@ -692,7 +720,3 @@ public interface INgRestClient<J extends INgRestClient<J>> extends IComponent<J>
         return "";
     }
 }
-
-
-
-

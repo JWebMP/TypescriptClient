@@ -12,7 +12,4 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgBootEntryComponents.class)
 @Inherited
-public @interface NgBootEntryComponent
-{
-
-}
+public @interface NgBootEntryComponent {}

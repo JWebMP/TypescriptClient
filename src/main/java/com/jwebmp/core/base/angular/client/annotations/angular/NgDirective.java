@@ -10,8 +10,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgDirective
-{
+public @interface NgDirective {
     String value();
 
     String[] inputs() default {};

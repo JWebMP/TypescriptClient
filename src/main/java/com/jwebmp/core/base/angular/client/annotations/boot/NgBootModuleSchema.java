@@ -9,7 +9,6 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgBootModuleSchemas.class)
 @Inherited
-public @interface NgBootModuleSchema
-{
-	String value();
+public @interface NgBootModuleSchema {
+    String value();
 }

@@ -14,8 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Tests for the INgRestClient interface to ensure TypeScript generation
  * produces correct output for various annotation configurations.
  */
-public class INgRestClientTest
-{
+public class INgRestClientTest {
 
     // ── Test fixtures ──────────────────────────────────────────────────
 
@@ -23,9 +22,7 @@ public class INgRestClientTest
      * Minimal GET client – defaults for everything except url.
      */
     @NgRestClient(value = "simpleGetRestClient", url = "/api/users")
-    static class SimpleGetClient implements INgRestClient<SimpleGetClient>
-    {
-    }
+    static class SimpleGetClient implements INgRestClient<SimpleGetClient> {}
 
     /**
      * POST client with body support, caching, retry, and deduplication.
@@ -40,11 +37,8 @@ public class INgRestClientTest
             cacheTtlMs = 45_000,
             deduplication = true,
             retryCount = 3,
-            retryDelayMs = 2_000
-    )
-    static class PostOrderClient implements INgRestClient<PostOrderClient>
-    {
-    }
+            retryDelayMs = 2_000)
+    static class PostOrderClient implements INgRestClient<PostOrderClient> {}
 
     /**
      * GET client with polling, deep merge, and array response.
@@ -58,11 +52,8 @@ public class INgRestClientTest
             pollingIntervalMs = 10_000,
             deepMerge = true,
             deduplication = false,
-            fetchOnCreate = true
-    )
-    static class PollingNotificationsClient implements INgRestClient<PollingNotificationsClient>
-    {
-    }
+            fetchOnCreate = true)
+    static class PollingNotificationsClient implements INgRestClient<PollingNotificationsClient> {}
 
     /**
      * PUT client – non-singleton, no dedup, no cache.
@@ -72,11 +63,8 @@ public class INgRestClientTest
             url = "/api/profiles/{id}",
             method = NgRestClient.HttpMethod.PUT,
             singleton = false,
-            deduplication = false
-    )
-    static class PutProfileClient implements INgRestClient<PutProfileClient>
-    {
-    }
+            deduplication = false)
+    static class PutProfileClient implements INgRestClient<PutProfileClient> {}
 
     /**
      * DELETE client – minimal config.
@@ -85,11 +73,8 @@ public class INgRestClientTest
             value = "deleteItemRestClient",
             url = "/api/items/{id}",
             method = NgRestClient.HttpMethod.DELETE,
-            singleton = true
-    )
-    static class DeleteItemClient implements INgRestClient<DeleteItemClient>
-    {
-    }
+            singleton = true)
+    static class DeleteItemClient implements INgRestClient<DeleteItemClient> {}
 
     /**
      * PATCH client with all features enabled.
@@ -107,11 +92,8 @@ public class INgRestClientTest
             deduplication = true,
             deepMerge = true,
             retryCount = 5,
-            retryDelayMs = 500
-    )
-    static class PatchSettingsClient implements INgRestClient<PatchSettingsClient>
-    {
-    }
+            retryDelayMs = 500)
+    static class PatchSettingsClient implements INgRestClient<PatchSettingsClient> {}
 
     /**
      * GET client with static headers.
@@ -119,9 +101,7 @@ public class INgRestClientTest
     @NgRestClient(value = "headersRestClient", url = "/api/data")
     @NgRestClientHeader(name = "Accept", value = "application/json")
     @NgRestClientHeader(name = "X-Custom-Header", value = "my-value")
-    static class HeadersClient implements INgRestClient<HeadersClient>
-    {
-    }
+    static class HeadersClient implements INgRestClient<HeadersClient> {}
 
     /**
      * GET client with Bearer auth.
@@ -130,11 +110,8 @@ public class INgRestClientTest
             value = "bearerAuthRestClient",
             url = "/api/protected",
             authType = NgRestClient.AuthType.BEARER,
-            authTokenField = "localStorage.getItem('access_token')"
-    )
-    static class BearerAuthClient implements INgRestClient<BearerAuthClient>
-    {
-    }
+            authTokenField = "localStorage.getItem('access_token')")
+    static class BearerAuthClient implements INgRestClient<BearerAuthClient> {}
 
     /**
      * GET client with Basic auth.
@@ -143,11 +120,8 @@ public class INgRestClientTest
             value = "basicAuthRestClient",
             url = "/api/basic",
             authType = NgRestClient.AuthType.BASIC,
-            authTokenField = "btoa('user:pass')"
-    )
-    static class BasicAuthClient implements INgRestClient<BasicAuthClient>
-    {
-    }
+            authTokenField = "btoa('user:pass')")
+    static class BasicAuthClient implements INgRestClient<BasicAuthClient> {}
 
     /**
      * GET client with Custom auth header.
@@ -157,23 +131,14 @@ public class INgRestClientTest
             url = "/api/custom-auth",
             authType = NgRestClient.AuthType.CUSTOM,
             authTokenField = "this.apiKey",
-            authHeaderName = "X-API-Key"
-    )
-    static class CustomAuthClient implements INgRestClient<CustomAuthClient>
-    {
-    }
+            authHeaderName = "X-API-Key")
+    static class CustomAuthClient implements INgRestClient<CustomAuthClient> {}
 
     /**
      * GET client with no auth (explicit).
      */
-    @NgRestClient(
-            value = "noAuthRestClient",
-            url = "/api/public",
-            authType = NgRestClient.AuthType.NONE
-    )
-    static class NoAuthClient implements INgRestClient<NoAuthClient>
-    {
-    }
+    @NgRestClient(value = "noAuthRestClient", url = "/api/public", authType = NgRestClient.AuthType.NONE)
+    static class NoAuthClient implements INgRestClient<NoAuthClient> {}
 
     /**
      * GET client with default query params.
@@ -181,9 +146,7 @@ public class INgRestClientTest
     @NgRestClient(value = "queryParamsRestClient", url = "/api/search")
     @NgRestClientQueryParam(name = "format", value = "json")
     @NgRestClientQueryParam(name = "version", value = "2")
-    static class QueryParamsClient implements INgRestClient<QueryParamsClient>
-    {
-    }
+    static class QueryParamsClient implements INgRestClient<QueryParamsClient> {}
 
     /**
      * POST client with headers + auth + query params combined.
@@ -193,25 +156,16 @@ public class INgRestClientTest
             url = "/api/combined",
             method = NgRestClient.HttpMethod.POST,
             authType = NgRestClient.AuthType.BEARER,
-            authTokenField = "this.authService.token()"
-    )
+            authTokenField = "this.authService.token()")
     @NgRestClientHeader(name = "Content-Type", value = "application/json")
     @NgRestClientQueryParam(name = "tenant", value = "default")
-    static class CombinedClient implements INgRestClient<CombinedClient>
-    {
-    }
+    static class CombinedClient implements INgRestClient<CombinedClient> {}
 
     /**
      * GET client with a per-attempt request timeout.
      */
-    @NgRestClient(
-            value = "timeoutRestClient",
-            url = "/api/slow",
-            timeoutMs = 5_000
-    )
-    static class TimeoutClient implements INgRestClient<TimeoutClient>
-    {
-    }
+    @NgRestClient(value = "timeoutRestClient", url = "/api/slow", timeoutMs = 5_000)
+    static class TimeoutClient implements INgRestClient<TimeoutClient> {}
 
     /**
      * GET client with retry + exponential backoff, capped at a max delay.
@@ -222,11 +176,8 @@ public class INgRestClientTest
             retryCount = 4,
             retryDelayMs = 250,
             retryBackoff = true,
-            retryMaxDelayMs = 5_000
-    )
-    static class BackoffClient implements INgRestClient<BackoffClient>
-    {
-    }
+            retryMaxDelayMs = 5_000)
+    static class BackoffClient implements INgRestClient<BackoffClient> {}
 
     /**
      * GET client with retry + exponential backoff (uncapped) and a per-attempt timeout.
@@ -237,29 +188,21 @@ public class INgRestClientTest
             retryCount = 3,
             retryDelayMs = 1_000,
             retryBackoff = true,
-            timeoutMs = 8_000
-    )
-    static class ResilientClient implements INgRestClient<ResilientClient>
-    {
-    }
+            timeoutMs = 8_000)
+    static class ResilientClient implements INgRestClient<ResilientClient> {}
 
     @NgRestClient(value = "sessionLinesRestClient", url = "/api/session-lines")
-    static class SessionLinesRestClient implements INgRestClient<SessionLinesRestClient>
-    {
-    }
+    static class SessionLinesRestClient implements INgRestClient<SessionLinesRestClient> {}
 
     @NgRestClient(value = "linesListRestClient", url = "/api/lines")
-    static class LinesListService implements INgRestClient<LinesListService>
-    {
-    }
+    static class LinesListService implements INgRestClient<LinesListService> {}
 
     // ═══════════════════════════════════════════════════════════════════
     // ANNOTATION ACCESSOR
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testAnnotationAccessor()
-    {
+    void testAnnotationAccessor() {
         SimpleGetClient client = new SimpleGetClient();
         NgRestClient annotation = client.getAnnotation();
         assertNotNull(annotation, "Annotation should be retrievable");
@@ -273,20 +216,20 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testDecorators_Singleton()
-    {
+    void testDecorators_Singleton() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> decorators = client.decorators();
-        assertTrue(decorators.stream().anyMatch(d -> d.contains("providedIn: 'root'")),
+        assertTrue(
+                decorators.stream().anyMatch(d -> d.contains("providedIn: 'root'")),
                 "Singleton should produce providedIn: 'root'");
     }
 
     @Test
-    void testDecorators_NonSingleton()
-    {
+    void testDecorators_NonSingleton() {
         PutProfileClient client = new PutProfileClient();
         List<String> decorators = client.decorators();
-        assertTrue(decorators.stream().anyMatch(d -> d.contains("providedIn: 'any'")),
+        assertTrue(
+                decorators.stream().anyMatch(d -> d.contains("providedIn: 'any'")),
                 "Non-singleton should produce providedIn: 'any'");
     }
 
@@ -295,16 +238,14 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testInterfaces_IncludesOnDestroy()
-    {
+    void testInterfaces_IncludesOnDestroy() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> interfaces = client.interfaces();
         assertTrue(interfaces.contains("OnDestroy"), "Should implement OnDestroy");
     }
 
     @Test
-    void testRestClientReferenceField_UsesRequiredNgRestClientValue()
-    {
+    void testRestClientReferenceField_UsesRequiredNgRestClientValue() {
         NgField field = AnnotationUtils.getNgRestClientField(SessionLinesRestClient.class, true, false);
 
         assertEquals("readonly sessionLinesRestClient = inject(SessionLinesRestClient);", field.value());
@@ -313,8 +254,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testRestClientReferenceField_UsesRequiredNgRestClientValueExactly()
-    {
+    void testRestClientReferenceField_UsesRequiredNgRestClientValueExactly() {
         NgField field = AnnotationUtils.getNgRestClientField(LinesListService.class, true, false);
 
         assertEquals("readonly linesListRestClient = inject(LinesListService);", field.value());
@@ -327,8 +267,7 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testFields_SimpleGet_ContainsCoreFields()
-    {
+    void testFields_SimpleGet_ContainsCoreFields() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -344,19 +283,18 @@ public class INgRestClientTest
     }
 
     @Test
-    void testFields_SimpleGet_HasDeduplication()
-    {
+    void testFields_SimpleGet_HasDeduplication() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
 
         // deduplication defaults to true
-        assertTrue(joined.contains("inflightRequest$"), "Should have inflight request field (dedup enabled by default)");
+        assertTrue(
+                joined.contains("inflightRequest$"), "Should have inflight request field (dedup enabled by default)");
     }
 
     @Test
-    void testFields_SimpleGet_NoCaching()
-    {
+    void testFields_SimpleGet_NoCaching() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -366,8 +304,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testFields_SimpleGet_PollingFieldsAlwaysPresent()
-    {
+    void testFields_SimpleGet_PollingFieldsAlwaysPresent() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -381,8 +318,7 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testFields_PostOrder_HasCachingFields()
-    {
+    void testFields_PostOrder_HasCachingFields() {
         PostOrderClient client = new PostOrderClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -396,8 +332,7 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testFields_Polling_HasPollingFields()
-    {
+    void testFields_Polling_HasPollingFields() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -407,8 +342,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testFields_ArrayResponse_CorrectSignalType()
-    {
+    void testFields_ArrayResponse_CorrectSignalType() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -420,8 +354,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testFields_Polling_NoDeduplication()
-    {
+    void testFields_Polling_NoDeduplication() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -434,8 +367,7 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testConstructorBody_AlwaysHasDestroyRefCleanup()
-    {
+    void testConstructorBody_AlwaysHasDestroyRefCleanup() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> body = client.constructorBody();
         String joined = String.join("\n", body);
@@ -446,8 +378,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testConstructorBody_NoFetchOnCreate_WhenDisabled()
-    {
+    void testConstructorBody_NoFetchOnCreate_WhenDisabled() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> body = client.constructorBody();
         String joined = String.join("\n", body);
@@ -456,8 +387,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testConstructorBody_FetchOnCreate_WhenEnabled()
-    {
+    void testConstructorBody_FetchOnCreate_WhenEnabled() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> body = client.constructorBody();
         String joined = String.join("\n", body);
@@ -466,8 +396,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testConstructorBody_StartPolling_WhenEnabled()
-    {
+    void testConstructorBody_StartPolling_WhenEnabled() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> body = client.constructorBody();
         String joined = String.join("\n", body);
@@ -476,8 +405,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testConstructorBody_NoPolling_WhenDisabled()
-    {
+    void testConstructorBody_NoPolling_WhenDisabled() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> body = client.constructorBody();
         String joined = String.join("\n", body);
@@ -490,135 +418,108 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_SimpleGet_HasExecute()
-    {
+    void testMethods_SimpleGet_HasExecute() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("execute(params?: Record<string, string>, extraHeaders?: Record<string, string>): void"),
+        assertTrue(
+                joined.contains(
+                        "execute(params?: Record<string, string>, extraHeaders?: Record<string, string>): void"),
                 "Should have execute method with params and extraHeaders");
     }
 
     @Test
-    void testMethods_SimpleGet_NoExecuteWithBody()
-    {
+    void testMethods_SimpleGet_NoExecuteWithBody() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertFalse(joined.contains("executeWithBody"),
-                "GET client should NOT have executeWithBody");
+        assertFalse(joined.contains("executeWithBody"), "GET client should NOT have executeWithBody");
     }
 
     @Test
-    void testMethods_SimpleGet_HasBuildHttpRequest()
-    {
+    void testMethods_SimpleGet_HasBuildHttpRequest() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("buildHttpRequest$"),
-                "Should have buildHttpRequest$ method");
-        assertTrue(joined.contains("this.http.get<"),
-                "GET client should use http.get");
+        assertTrue(joined.contains("buildHttpRequest$"), "Should have buildHttpRequest$ method");
+        assertTrue(joined.contains("this.http.get<"), "GET client should use http.get");
     }
 
     @Test
-    void testMethods_SimpleGet_HasHandleResponse()
-    {
+    void testMethods_SimpleGet_HasHandleResponse() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("handleResponse"),
-                "Should have handleResponse method");
-        assertTrue(joined.contains("this.data.set(response)"),
-                "handleResponse should set data signal");
-        assertTrue(joined.contains("this.loading.set(false)"),
-                "handleResponse should set loading to false");
-        assertTrue(joined.contains("this.success.set(true)"),
-                "handleResponse should set success to true");
+        assertTrue(joined.contains("handleResponse"), "Should have handleResponse method");
+        assertTrue(joined.contains("this.data.set(response)"), "handleResponse should set data signal");
+        assertTrue(joined.contains("this.loading.set(false)"), "handleResponse should set loading to false");
+        assertTrue(joined.contains("this.success.set(true)"), "handleResponse should set success to true");
     }
 
     @Test
-    void testMethods_SimpleGet_HasReset()
-    {
+    void testMethods_SimpleGet_HasReset() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("reset(): void"),
-                "Should have reset method");
-        assertTrue(joined.contains("this.data.set(undefined)"),
-                "reset should set data to undefined for non-array");
+        assertTrue(joined.contains("reset(): void"), "Should have reset method");
+        assertTrue(joined.contains("this.data.set(undefined)"), "reset should set data to undefined for non-array");
     }
 
     @Test
-    void testMethods_SimpleGet_HasNgOnDestroy()
-    {
+    void testMethods_SimpleGet_HasNgOnDestroy() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("ngOnDestroy(): void"),
-                "Should have ngOnDestroy method");
-        assertTrue(joined.contains("this.destroy$.next()"),
-                "ngOnDestroy should call destroy$.next()");
-        assertTrue(joined.contains("this.destroy$.complete()"),
-                "ngOnDestroy should call destroy$.complete()");
+        assertTrue(joined.contains("ngOnDestroy(): void"), "Should have ngOnDestroy method");
+        assertTrue(joined.contains("this.destroy$.next()"), "ngOnDestroy should call destroy$.next()");
+        assertTrue(joined.contains("this.destroy$.complete()"), "ngOnDestroy should call destroy$.complete()");
     }
 
     @Test
-    void testMethods_SimpleGet_NoDeepMergeMethods()
-    {
+    void testMethods_SimpleGet_NoDeepMergeMethods() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertFalse(joined.contains("deepMergeInto"),
-                "Should NOT have deepMerge methods when deepMerge disabled");
-        assertFalse(joined.contains("mergeArraysInPlace"),
-                "Should NOT have mergeArraysInPlace when deepMerge disabled");
+        assertFalse(joined.contains("deepMergeInto"), "Should NOT have deepMerge methods when deepMerge disabled");
+        assertFalse(
+                joined.contains("mergeArraysInPlace"), "Should NOT have mergeArraysInPlace when deepMerge disabled");
     }
 
     @Test
-    void testMethods_SimpleGet_NoCacheMethods()
-    {
+    void testMethods_SimpleGet_NoCacheMethods() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertFalse(joined.contains("isCacheValid"),
-                "Should NOT have isCacheValid when caching disabled");
-        assertFalse(joined.contains("invalidateCache"),
-                "Should NOT have invalidateCache when caching disabled");
+        assertFalse(joined.contains("isCacheValid"), "Should NOT have isCacheValid when caching disabled");
+        assertFalse(joined.contains("invalidateCache"), "Should NOT have invalidateCache when caching disabled");
     }
 
     @Test
-    void testMethods_SimpleGet_PollingMethodsAlwaysPresent()
-    {
+    void testMethods_SimpleGet_PollingMethodsAlwaysPresent() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("startPolling"),
-                "Should always have startPolling for on-demand polling");
-        assertTrue(joined.contains("stopPolling"),
-                "Should always have stopPolling for on-demand polling");
+        assertTrue(joined.contains("startPolling"), "Should always have startPolling for on-demand polling");
+        assertTrue(joined.contains("stopPolling"), "Should always have stopPolling for on-demand polling");
     }
 
     @Test
-    void testMethods_SimpleGet_HasDeduplication()
-    {
+    void testMethods_SimpleGet_HasDeduplication() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("inflightRequest$"),
-                "Execute should check inflight when dedup enabled");
-        assertTrue(joined.contains("shareReplay(1)"),
-                "Should use shareReplay for dedup");
+        assertTrue(joined.contains("inflightRequest$"), "Execute should check inflight when dedup enabled");
+        assertTrue(joined.contains("shareReplay(1)"), "Should use shareReplay for dedup");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -626,75 +527,70 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Post_HasExecuteWithBody()
-    {
+    void testMethods_Post_HasExecuteWithBody() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("executeWithBody(body: any, params?: Record<string, string>, extraHeaders?: Record<string, string>): void"),
+        assertTrue(
+                joined.contains(
+                        "executeWithBody(body: any, params?: Record<string, string>, extraHeaders?: Record<string, string>): void"),
                 "POST client should have executeWithBody method");
     }
 
     @Test
-    void testMethods_Post_UsesHttpPost()
-    {
+    void testMethods_Post_UsesHttpPost() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("this.http.post<"),
-                "POST client should use http.post");
+        assertTrue(joined.contains("this.http.post<"), "POST client should use http.post");
     }
 
     @Test
-    void testMethods_Post_HasRetry()
-    {
+    void testMethods_Post_HasRetry() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("retry({ count: 3, delay: 2000 })"),
-                "Should have retry with correct count and delay");
+        assertTrue(
+                joined.contains("retry({ count: 3, delay: 2000 })"), "Should have retry with correct count and delay");
     }
 
     @Test
-    void testMethods_Post_HasCacheMethods()
-    {
+    void testMethods_Post_HasCacheMethods() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("isCacheValid"),
-                "Should have isCacheValid when caching enabled");
-        assertTrue(joined.contains("invalidateCache"),
-                "Should have invalidateCache when caching enabled");
+        assertTrue(joined.contains("isCacheValid"), "Should have isCacheValid when caching enabled");
+        assertTrue(joined.contains("invalidateCache"), "Should have invalidateCache when caching enabled");
     }
 
     @Test
-    void testMethods_Post_ExecuteChecksCacheFirst()
-    {
+    void testMethods_Post_ExecuteChecksCacheFirst() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
         // The execute method should contain cache check
         String executeMethod = methods.stream()
-                                      .filter(m -> m.startsWith("execute(params"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(executeMethod.contains("this.isCacheValid()"),
+                .filter(m -> m.startsWith("execute(params"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                executeMethod.contains("this.isCacheValid()"),
                 "execute() should check cache validity when caching enabled");
     }
 
     @Test
-    void testMethods_Post_HandleResponse_SetsCacheTimestamp()
-    {
+    void testMethods_Post_HandleResponse_SetsCacheTimestamp() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("this.cacheTimestamp = Date.now()"),
+        assertTrue(
+                joined.contains("this.cacheTimestamp = Date.now()"),
                 "handleResponse should set cacheTimestamp when caching enabled");
     }
 
@@ -703,83 +599,75 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Polling_HasPollingMethods()
-    {
+    void testMethods_Polling_HasPollingMethods() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("startPolling(intervalMs?: number): void"),
-                "Should have startPolling method");
-        assertTrue(joined.contains("stopPolling(): void"),
-                "Should have stopPolling method");
-        assertTrue(joined.contains("timer(0, this.pollingIntervalMs)"),
-                "startPolling should use timer");
+        assertTrue(joined.contains("startPolling(intervalMs?: number): void"), "Should have startPolling method");
+        assertTrue(joined.contains("stopPolling(): void"), "Should have stopPolling method");
+        assertTrue(joined.contains("timer(0, this.pollingIntervalMs)"), "startPolling should use timer");
     }
 
     @Test
-    void testMethods_Polling_NgOnDestroy_StopsPolling()
-    {
+    void testMethods_Polling_NgOnDestroy_StopsPolling() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> methods = client.methods();
 
         String destroyMethod = methods.stream()
-                                      .filter(m -> m.contains("ngOnDestroy"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(destroyMethod.contains("this.stopPolling()"),
-                "ngOnDestroy should stop polling when polling enabled");
+                .filter(m -> m.contains("ngOnDestroy"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                destroyMethod.contains("this.stopPolling()"), "ngOnDestroy should stop polling when polling enabled");
     }
 
     @Test
-    void testMethods_DeepMerge_HasMergeMethods()
-    {
+    void testMethods_DeepMerge_HasMergeMethods() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("deepMergeInto(target: any, source: any): boolean"),
+        assertTrue(
+                joined.contains("deepMergeInto(target: any, source: any): boolean"),
                 "Should have deepMergeInto when deepMerge enabled");
-        assertTrue(joined.contains("mergeArraysInPlace(targetArr: any, sourceArr: any[]): boolean"),
+        assertTrue(
+                joined.contains("mergeArraysInPlace(targetArr: any, sourceArr: any[]): boolean"),
                 "Should have mergeArraysInPlace when deepMerge enabled");
     }
 
     @Test
-    void testMethods_DeepMerge_HandleResponseUsesMerge()
-    {
+    void testMethods_DeepMerge_HandleResponseUsesMerge() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("this.deepMergeInto(current, response)"),
+        assertTrue(
+                joined.contains("this.deepMergeInto(current, response)"),
                 "handleResponse should use deepMergeInto when deepMerge enabled");
     }
 
     @Test
-    void testMethods_ArrayResponse_ResetUsesEmptyArray()
-    {
+    void testMethods_ArrayResponse_ResetUsesEmptyArray() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("this.data.set([] as any)"),
-                "reset should set data to [] for array response");
+        assertTrue(joined.contains("this.data.set([] as any)"), "reset should set data to [] for array response");
     }
 
     @Test
-    void testMethods_NoDedup_NoInflightCheck()
-    {
+    void testMethods_NoDedup_NoInflightCheck() {
         PollingNotificationsClient client = new PollingNotificationsClient();
         List<String> methods = client.methods();
 
         String executeMethod = methods.stream()
-                                      .filter(m -> m.startsWith("execute(params"))
-                                      .findFirst()
-                                      .orElse("");
-        assertFalse(executeMethod.contains("inflightRequest$"),
-                "execute() should NOT check inflight when dedup disabled");
-        assertFalse(executeMethod.contains("shareReplay"),
-                "Should NOT use shareReplay when dedup disabled");
+                .filter(m -> m.startsWith("execute(params"))
+                .findFirst()
+                .orElse("");
+        assertFalse(
+                executeMethod.contains("inflightRequest$"), "execute() should NOT check inflight when dedup disabled");
+        assertFalse(executeMethod.contains("shareReplay"), "Should NOT use shareReplay when dedup disabled");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -787,31 +675,27 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Put_HasExecuteWithBody()
-    {
+    void testMethods_Put_HasExecuteWithBody() {
         PutProfileClient client = new PutProfileClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("executeWithBody"),
-                "PUT client should have executeWithBody");
-        assertTrue(joined.contains("this.http.put<"),
-                "PUT client should use http.put");
+        assertTrue(joined.contains("executeWithBody"), "PUT client should have executeWithBody");
+        assertTrue(joined.contains("this.http.put<"), "PUT client should use http.put");
     }
 
     @Test
-    void testMethods_Put_BuildHttpRequest_AcceptsBody()
-    {
+    void testMethods_Put_BuildHttpRequest_AcceptsBody() {
         PutProfileClient client = new PutProfileClient();
         List<String> methods = client.methods();
 
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
-        assertFalse(buildMethod.isEmpty(),
-                "buildHttpRequest method definition should exist for PUT client");
-        assertTrue(buildMethod.contains("body"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertFalse(buildMethod.isEmpty(), "buildHttpRequest method definition should exist for PUT client");
+        assertTrue(
+                buildMethod.contains("body"),
                 "buildHttpRequest for PUT should reference body. Content:\n" + buildMethod);
     }
 
@@ -820,41 +704,34 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Delete_UsesHttpDelete()
-    {
+    void testMethods_Delete_UsesHttpDelete() {
         DeleteItemClient client = new DeleteItemClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("this.http.delete<"),
-                "DELETE client should use http.delete");
+        assertTrue(joined.contains("this.http.delete<"), "DELETE client should use http.delete");
     }
 
     @Test
-    void testMethods_Delete_NoExecuteWithBody()
-    {
+    void testMethods_Delete_NoExecuteWithBody() {
         DeleteItemClient client = new DeleteItemClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertFalse(joined.contains("executeWithBody"),
-                "DELETE client should NOT have executeWithBody");
+        assertFalse(joined.contains("executeWithBody"), "DELETE client should NOT have executeWithBody");
     }
 
     @Test
-    void testMethods_Delete_BuildHttpRequest_NoBodyParam()
-    {
+    void testMethods_Delete_BuildHttpRequest_NoBodyParam() {
         DeleteItemClient client = new DeleteItemClient();
         List<String> methods = client.methods();
 
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
-        assertFalse(buildMethod.isEmpty(),
-                "buildHttpRequest method definition should exist for DELETE client");
-        assertFalse(buildMethod.contains("body"),
-                "buildHttpRequest for DELETE should NOT reference body");
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertFalse(buildMethod.isEmpty(), "buildHttpRequest method definition should exist for DELETE client");
+        assertFalse(buildMethod.contains("body"), "buildHttpRequest for DELETE should NOT reference body");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -862,8 +739,7 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_PatchAllFeatures_HasAllMethods()
-    {
+    void testMethods_PatchAllFeatures_HasAllMethods() {
         PatchSettingsClient client = new PatchSettingsClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
@@ -895,8 +771,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testFields_PatchAllFeatures_HasAllFields()
-    {
+    void testFields_PatchAllFeatures_HasAllFields() {
         PatchSettingsClient client = new PatchSettingsClient();
         List<String> fields = client.fields();
         String joined = String.join("\n", fields);
@@ -917,8 +792,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testConstructorBody_PatchAllFeatures_HasAll()
-    {
+    void testConstructorBody_PatchAllFeatures_HasAll() {
         PatchSettingsClient client = new PatchSettingsClient();
         List<String> body = client.constructorBody();
         String joined = String.join("\n", body);
@@ -933,10 +807,11 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testRenderOnDestroyMethod_ReturnsEmpty()
-    {
+    void testRenderOnDestroyMethod_ReturnsEmpty() {
         SimpleGetClient client = new SimpleGetClient();
-        assertEquals("", client.renderOnDestroyMethod(),
+        assertEquals(
+                "",
+                client.renderOnDestroyMethod(),
                 "renderOnDestroyMethod should return empty (ngOnDestroy is rendered via methods())");
     }
 
@@ -945,24 +820,24 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Execute_ErrorLogIncludesMethodAndUrl()
-    {
+    void testMethods_Execute_ErrorLogIncludesMethodAndUrl() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("[RestClient] Error on POST /api/orders:"),
+        assertTrue(
+                joined.contains("[RestClient] Error on POST /api/orders:"),
                 "Error log should include HTTP method and URL");
     }
 
     @Test
-    void testMethods_Execute_ErrorLogIncludesMethodAndUrl_Get()
-    {
+    void testMethods_Execute_ErrorLogIncludesMethodAndUrl_Get() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("[RestClient] Error on GET /api/users:"),
+        assertTrue(
+                joined.contains("[RestClient] Error on GET /api/users:"),
                 "Error log should include HTTP method and URL");
     }
 
@@ -971,29 +846,26 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_BuildHttpRequest_HandlesQueryParams()
-    {
+    void testMethods_BuildHttpRequest_HandlesQueryParams() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         // Find the buildHttpRequest method definition (not invocations in other methods)
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
 
-        assertFalse(buildMethod.isEmpty(),
-                "buildHttpRequest method definition should exist in methods list");
+        assertFalse(buildMethod.isEmpty(), "buildHttpRequest method definition should exist in methods list");
 
         // The method should handle query params
-        assertTrue(buildMethod.contains("let url = this.endpointUrl"),
+        assertTrue(
+                buildMethod.contains("let url = this.endpointUrl"),
                 "Should reference endpointUrl. Content:\n" + buildMethod);
-        assertTrue(buildMethod.contains("mergedParams"),
-                "Should use mergedParams. Content:\n" + buildMethod);
-        assertTrue(buildMethod.contains("queryString"),
-                "Should build queryString. Content:\n" + buildMethod);
-        assertTrue(buildMethod.contains("this.http.get<"),
-                "Should use http.get for GET client. Content:\n" + buildMethod);
+        assertTrue(buildMethod.contains("mergedParams"), "Should use mergedParams. Content:\n" + buildMethod);
+        assertTrue(buildMethod.contains("queryString"), "Should build queryString. Content:\n" + buildMethod);
+        assertTrue(
+                buildMethod.contains("this.http.get<"), "Should use http.get for GET client. Content:\n" + buildMethod);
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1001,45 +873,42 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Reset_ClearsDedup()
-    {
+    void testMethods_Reset_ClearsDedup() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         String resetMethod = methods.stream()
-                                    .filter(m -> m.contains("reset(): void"))
-                                    .findFirst()
-                                    .orElse("");
-        assertTrue(resetMethod.contains("this.inflightRequest$ = null"),
+                .filter(m -> m.contains("reset(): void"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                resetMethod.contains("this.inflightRequest$ = null"),
                 "reset should clear inflight request when dedup enabled");
     }
 
     @Test
-    void testMethods_Reset_ClearsCache()
-    {
+    void testMethods_Reset_ClearsCache() {
         PostOrderClient client = new PostOrderClient();
         List<String> methods = client.methods();
 
         String resetMethod = methods.stream()
-                                    .filter(m -> m.contains("reset(): void"))
-                                    .findFirst()
-                                    .orElse("");
-        assertTrue(resetMethod.contains("this.invalidateCache()"),
-                "reset should invalidate cache when caching enabled");
+                .filter(m -> m.contains("reset(): void"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                resetMethod.contains("this.invalidateCache()"), "reset should invalidate cache when caching enabled");
     }
 
     @Test
-    void testMethods_Reset_NoCacheCleanup_WhenDisabled()
-    {
+    void testMethods_Reset_NoCacheCleanup_WhenDisabled() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         String resetMethod = methods.stream()
-                                    .filter(m -> m.contains("reset(): void"))
-                                    .findFirst()
-                                    .orElse("");
-        assertFalse(resetMethod.contains("invalidateCache"),
-                "reset should NOT invalidate cache when caching disabled");
+                .filter(m -> m.contains("reset(): void"))
+                .findFirst()
+                .orElse("");
+        assertFalse(resetMethod.contains("invalidateCache"), "reset should NOT invalidate cache when caching disabled");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1047,17 +916,15 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_NoRetry_WhenCountIsZero()
-    {
+    void testMethods_NoRetry_WhenCountIsZero() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
-        assertFalse(buildMethod.contains("retry("),
-                "Should NOT have retry operator when retryCount is 0");
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertFalse(buildMethod.contains("retry("), "Should NOT have retry operator when retryCount is 0");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1065,27 +932,26 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Timeout_AppliesTimeoutOperator()
-    {
+    void testMethods_Timeout_AppliesTimeoutOperator() {
         TimeoutClient client = new TimeoutClient();
         String buildMethod = client.methods().stream()
-                                   .filter(m -> m.startsWith("private buildHttpRequest"))
-                                   .findFirst()
-                                   .orElse("");
-        assertTrue(buildMethod.contains("timeout(5000)"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("timeout(5000)"),
                 "Should apply timeout operator with configured timeoutMs. Content:\n" + buildMethod);
     }
 
     @Test
-    void testMethods_NoTimeout_WhenZero()
-    {
+    void testMethods_NoTimeout_WhenZero() {
         SimpleGetClient client = new SimpleGetClient();
         String buildMethod = client.methods().stream()
-                                   .filter(m -> m.startsWith("private buildHttpRequest"))
-                                   .findFirst()
-                                   .orElse("");
-        assertFalse(buildMethod.contains("timeout("),
-                "Should NOT apply timeout operator when timeoutMs is 0 (default)");
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertFalse(
+                buildMethod.contains("timeout("), "Should NOT apply timeout operator when timeoutMs is 0 (default)");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1093,74 +959,75 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Backoff_UsesDelayFunctionWithTimer()
-    {
+    void testMethods_Backoff_UsesDelayFunctionWithTimer() {
         BackoffClient client = new BackoffClient();
         String buildMethod = client.methods().stream()
-                                   .filter(m -> m.startsWith("private buildHttpRequest"))
-                                   .findFirst()
-                                   .orElse("");
-        assertTrue(buildMethod.contains("retry({ count: 4, delay: (error: any, retryCount: number) =>"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("retry({ count: 4, delay: (error: any, retryCount: number) =>"),
                 "Backoff should emit a delay function. Content:\n" + buildMethod);
-        assertTrue(buildMethod.contains("250 * Math.pow(2, retryCount - 1)"),
+        assertTrue(
+                buildMethod.contains("250 * Math.pow(2, retryCount - 1)"),
                 "Backoff should compute exponential delay from base retryDelayMs. Content:\n" + buildMethod);
     }
 
     @Test
-    void testMethods_Backoff_CapsAtMaxDelay()
-    {
+    void testMethods_Backoff_CapsAtMaxDelay() {
         BackoffClient client = new BackoffClient();
         String buildMethod = client.methods().stream()
-                                   .filter(m -> m.startsWith("private buildHttpRequest"))
-                                   .findFirst()
-                                   .orElse("");
-        assertTrue(buildMethod.contains("timer(Math.min(backoffMs, 5000))"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("timer(Math.min(backoffMs, 5000))"),
                 "Backoff should cap delay at retryMaxDelayMs. Content:\n" + buildMethod);
     }
 
     @Test
-    void testMethods_Backoff_NoCap_WhenMaxDelayZero()
-    {
+    void testMethods_Backoff_NoCap_WhenMaxDelayZero() {
         ResilientClient client = new ResilientClient();
         String buildMethod = client.methods().stream()
-                                   .filter(m -> m.startsWith("private buildHttpRequest"))
-                                   .findFirst()
-                                   .orElse("");
-        assertTrue(buildMethod.contains("return timer(backoffMs);"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("return timer(backoffMs);"),
                 "Backoff should not cap delay when retryMaxDelayMs is 0. Content:\n" + buildMethod);
-        assertFalse(buildMethod.contains("Math.min"),
-                "Backoff should not use Math.min when retryMaxDelayMs is 0");
+        assertFalse(buildMethod.contains("Math.min"), "Backoff should not use Math.min when retryMaxDelayMs is 0");
     }
 
     @Test
-    void testMethods_Resilient_CombinesTimeoutAndBackoff()
-    {
+    void testMethods_Resilient_CombinesTimeoutAndBackoff() {
         ResilientClient client = new ResilientClient();
         String buildMethod = client.methods().stream()
-                                   .filter(m -> m.startsWith("private buildHttpRequest"))
-                                   .findFirst()
-                                   .orElse("");
-        assertTrue(buildMethod.contains("timeout(8000)"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("timeout(8000)"),
                 "Resilient client should apply timeout. Content:\n" + buildMethod);
-        assertTrue(buildMethod.contains("1000 * Math.pow(2, retryCount - 1)"),
+        assertTrue(
+                buildMethod.contains("1000 * Math.pow(2, retryCount - 1)"),
                 "Resilient client should apply exponential backoff. Content:\n" + buildMethod);
         // Timeout must be applied before retry so each attempt is bounded
-        assertTrue(buildMethod.indexOf("timeout(8000)") < buildMethod.indexOf("retry({"),
+        assertTrue(
+                buildMethod.indexOf("timeout(8000)") < buildMethod.indexOf("retry({"),
                 "Timeout should be applied before retry. Content:\n" + buildMethod);
     }
 
     @Test
-    void testMethods_FixedDelay_WhenBackoffDisabled()
-    {
+    void testMethods_FixedDelay_WhenBackoffDisabled() {
         PostOrderClient client = new PostOrderClient();
         String buildMethod = client.methods().stream()
-                                   .filter(m -> m.startsWith("private buildHttpRequest"))
-                                   .findFirst()
-                                   .orElse("");
-        assertTrue(buildMethod.contains("retry({ count: 3, delay: 2000 })"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("retry({ count: 3, delay: 2000 })"),
                 "Without backoff, retry should use a fixed numeric delay. Content:\n" + buildMethod);
-        assertFalse(buildMethod.contains("Math.pow"),
-                "Fixed-delay retry should NOT compute an exponential backoff");
+        assertFalse(buildMethod.contains("Math.pow"), "Fixed-delay retry should NOT compute an exponential backoff");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1168,74 +1035,74 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Headers_HasBuildHeadersMethod()
-    {
+    void testMethods_Headers_HasBuildHeadersMethod() {
         HeadersClient client = new HeadersClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("private buildHeaders(extraHeaders?: Record<string, string>): HttpHeaders"),
+        assertTrue(
+                joined.contains("private buildHeaders(extraHeaders?: Record<string, string>): HttpHeaders"),
                 "Should have buildHeaders method");
     }
 
     @Test
-    void testMethods_Headers_SetsStaticHeaders()
-    {
+    void testMethods_Headers_SetsStaticHeaders() {
         HeadersClient client = new HeadersClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(headersMethod.contains("headers.set('Accept', 'application/json')"),
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                headersMethod.contains("headers.set('Accept', 'application/json')"),
                 "Should set Accept header. Content:\n" + headersMethod);
-        assertTrue(headersMethod.contains("headers.set('X-Custom-Header', 'my-value')"),
+        assertTrue(
+                headersMethod.contains("headers.set('X-Custom-Header', 'my-value')"),
                 "Should set X-Custom-Header. Content:\n" + headersMethod);
     }
 
     @Test
-    void testMethods_Headers_SupportsExtraHeadersOverride()
-    {
+    void testMethods_Headers_SupportsExtraHeadersOverride() {
         HeadersClient client = new HeadersClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(headersMethod.contains("if (extraHeaders)"),
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                headersMethod.contains("if (extraHeaders)"),
                 "buildHeaders should support runtime extra headers override");
-        assertTrue(headersMethod.contains("Object.entries(extraHeaders)"),
-                "Should iterate over extra headers entries");
+        assertTrue(headersMethod.contains("Object.entries(extraHeaders)"), "Should iterate over extra headers entries");
     }
 
     @Test
-    void testMethods_NoHeaders_StillHasBuildHeaders()
-    {
+    void testMethods_NoHeaders_StillHasBuildHeaders() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
         String joined = String.join("\n", methods);
 
-        assertTrue(joined.contains("buildHeaders"),
+        assertTrue(
+                joined.contains("buildHeaders"),
                 "Even with no static headers, buildHeaders should exist (for extraHeaders support)");
     }
 
     @Test
-    void testMethods_NoHeaders_DoesNotSetStaticHeaders()
-    {
+    void testMethods_NoHeaders_DoesNotSetStaticHeaders() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
         // Count occurrences of headers.set - should only be inside the extraHeaders block
         int setCallsBeforeExtraHeaders = headersMethod.indexOf("if (extraHeaders)");
         String beforeExtraHeaders = headersMethod.substring(0, Math.max(0, setCallsBeforeExtraHeaders));
         // Only the `new HttpHeaders()` line should be before extraHeaders; no static set() calls
-        assertFalse(beforeExtraHeaders.contains("headers.set('"),
+        assertFalse(
+                beforeExtraHeaders.contains("headers.set('"),
                 "Should NOT have any static header set() calls when no @NgRestClientHeader");
     }
 
@@ -1244,19 +1111,18 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_BuildHttpRequest_PassesHeadersToHttpCall()
-    {
+    void testMethods_BuildHttpRequest_PassesHeadersToHttpCall() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
-        assertTrue(buildMethod.contains("this.buildHeaders(extraHeaders)"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("this.buildHeaders(extraHeaders)"),
                 "buildHttpRequest$ should call buildHeaders with extraHeaders");
-        assertTrue(buildMethod.contains("{ headers }"),
-                "HTTP call should pass headers option");
+        assertTrue(buildMethod.contains("{ headers }"), "HTTP call should pass headers option");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1264,33 +1130,32 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_BearerAuth_SetsAuthorizationHeader()
-    {
+    void testMethods_BearerAuth_SetsAuthorizationHeader() {
         BearerAuthClient client = new BearerAuthClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(headersMethod.contains("localStorage.getItem('access_token')"),
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                headersMethod.contains("localStorage.getItem('access_token')"),
                 "Should read token from configured authTokenField. Content:\n" + headersMethod);
-        assertTrue(headersMethod.contains("'Authorization', 'Bearer ' + authToken"),
+        assertTrue(
+                headersMethod.contains("'Authorization', 'Bearer ' + authToken"),
                 "Should set Authorization header with Bearer prefix. Content:\n" + headersMethod);
     }
 
     @Test
-    void testMethods_BearerAuth_ChecksTokenBeforeSetting()
-    {
+    void testMethods_BearerAuth_ChecksTokenBeforeSetting() {
         BearerAuthClient client = new BearerAuthClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(headersMethod.contains("if (authToken)"),
-                "Should guard auth header with null check");
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertTrue(headersMethod.contains("if (authToken)"), "Should guard auth header with null check");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1298,18 +1163,17 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_BasicAuth_SetsAuthorizationHeader()
-    {
+    void testMethods_BasicAuth_SetsAuthorizationHeader() {
         BasicAuthClient client = new BasicAuthClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(headersMethod.contains("btoa('user:pass')"),
-                "Should read token from configured authTokenField");
-        assertTrue(headersMethod.contains("'Authorization', 'Basic ' + authToken"),
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertTrue(headersMethod.contains("btoa('user:pass')"), "Should read token from configured authTokenField");
+        assertTrue(
+                headersMethod.contains("'Authorization', 'Basic ' + authToken"),
                 "Should set Authorization header with Basic prefix");
     }
 
@@ -1318,18 +1182,17 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_CustomAuth_SetsCustomHeader()
-    {
+    void testMethods_CustomAuth_SetsCustomHeader() {
         CustomAuthClient client = new CustomAuthClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertTrue(headersMethod.contains("this.apiKey"),
-                "Should read token from configured authTokenField");
-        assertTrue(headersMethod.contains("headers.set('X-API-Key', authToken)"),
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertTrue(headersMethod.contains("this.apiKey"), "Should read token from configured authTokenField");
+        assertTrue(
+                headersMethod.contains("headers.set('X-API-Key', authToken)"),
                 "Should set custom header name with token value");
     }
 
@@ -1338,33 +1201,29 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_NoAuth_DoesNotSetAuthHeader()
-    {
+    void testMethods_NoAuth_DoesNotSetAuthHeader() {
         NoAuthClient client = new NoAuthClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertFalse(headersMethod.contains("authToken"),
-                "Should NOT have any auth token logic when authType is NONE");
-        assertFalse(headersMethod.contains("Authorization"),
-                "Should NOT reference Authorization when authType is NONE");
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertFalse(headersMethod.contains("authToken"), "Should NOT have any auth token logic when authType is NONE");
+        assertFalse(
+                headersMethod.contains("Authorization"), "Should NOT reference Authorization when authType is NONE");
     }
 
     @Test
-    void testMethods_DefaultAuth_IsNone()
-    {
+    void testMethods_DefaultAuth_IsNone() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
-        assertFalse(headersMethod.contains("authToken"),
-                "Default auth type should be NONE – no auth token logic");
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
+        assertFalse(headersMethod.contains("authToken"), "Default auth type should be NONE – no auth token logic");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1372,36 +1231,38 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_DefaultQueryParams_MergesIntoRequest()
-    {
+    void testMethods_DefaultQueryParams_MergesIntoRequest() {
         QueryParamsClient client = new QueryParamsClient();
         List<String> methods = client.methods();
 
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
-        assertTrue(buildMethod.contains("'format': 'json'"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertTrue(
+                buildMethod.contains("'format': 'json'"),
                 "Should include default query param 'format'. Content:\n" + buildMethod);
-        assertTrue(buildMethod.contains("'version': '2'"),
+        assertTrue(
+                buildMethod.contains("'version': '2'"),
                 "Should include default query param 'version'. Content:\n" + buildMethod);
-        assertTrue(buildMethod.contains("{ ...defaultParams, ...params }"),
+        assertTrue(
+                buildMethod.contains("{ ...defaultParams, ...params }"),
                 "Should merge default params with runtime params (runtime wins)");
     }
 
     @Test
-    void testMethods_NoDefaultQueryParams_NoMerge()
-    {
+    void testMethods_NoDefaultQueryParams_NoMerge() {
         SimpleGetClient client = new SimpleGetClient();
         List<String> methods = client.methods();
 
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
-        assertFalse(buildMethod.contains("defaultParams"),
-                "Should NOT have defaultParams when no @NgRestClientQueryParam");
-        assertTrue(buildMethod.contains("const mergedParams = params"),
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
+        assertFalse(
+                buildMethod.contains("defaultParams"), "Should NOT have defaultParams when no @NgRestClientQueryParam");
+        assertTrue(
+                buildMethod.contains("const mergedParams = params"),
                 "Should pass params through directly when no defaults");
     }
 
@@ -1410,56 +1271,49 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testMethods_Combined_HasAllFeatures()
-    {
+    void testMethods_Combined_HasAllFeatures() {
         CombinedClient client = new CombinedClient();
         List<String> methods = client.methods();
 
         String headersMethod = methods.stream()
-                                      .filter(m -> m.startsWith("private buildHeaders"))
-                                      .findFirst()
-                                      .orElse("");
+                .filter(m -> m.startsWith("private buildHeaders"))
+                .findFirst()
+                .orElse("");
 
         // Static header
-        assertTrue(headersMethod.contains("headers.set('Content-Type', 'application/json')"),
+        assertTrue(
+                headersMethod.contains("headers.set('Content-Type', 'application/json')"),
                 "Should set Content-Type header");
 
         // Bearer auth
-        assertTrue(headersMethod.contains("this.authService.token()"),
-                "Should read token from injected service");
-        assertTrue(headersMethod.contains("'Authorization', 'Bearer ' + authToken"),
-                "Should set Bearer auth header");
+        assertTrue(headersMethod.contains("this.authService.token()"), "Should read token from injected service");
+        assertTrue(headersMethod.contains("'Authorization', 'Bearer ' + authToken"), "Should set Bearer auth header");
 
         // Extra headers support
-        assertTrue(headersMethod.contains("if (extraHeaders)"),
-                "Should support runtime extra headers");
+        assertTrue(headersMethod.contains("if (extraHeaders)"), "Should support runtime extra headers");
 
         String buildMethod = methods.stream()
-                                    .filter(m -> m.startsWith("private buildHttpRequest"))
-                                    .findFirst()
-                                    .orElse("");
+                .filter(m -> m.startsWith("private buildHttpRequest"))
+                .findFirst()
+                .orElse("");
 
         // Default query params
-        assertTrue(buildMethod.contains("'tenant': 'default'"),
-                "Should include default query param 'tenant'");
+        assertTrue(buildMethod.contains("'tenant': 'default'"), "Should include default query param 'tenant'");
 
         // POST body
-        assertTrue(buildMethod.contains("body"),
-                "POST client should support body");
+        assertTrue(buildMethod.contains("body"), "POST client should support body");
     }
 
     @Test
-    void testMethods_Combined_ExecuteWithBodyPassesExtraHeaders()
-    {
+    void testMethods_Combined_ExecuteWithBodyPassesExtraHeaders() {
         CombinedClient client = new CombinedClient();
         List<String> methods = client.methods();
 
         String executeWithBody = methods.stream()
-                                        .filter(m -> m.startsWith("executeWithBody"))
-                                        .findFirst()
-                                        .orElse("");
-        assertTrue(executeWithBody.contains("extraHeaders"),
-                "executeWithBody should accept extraHeaders parameter");
+                .filter(m -> m.startsWith("executeWithBody"))
+                .findFirst()
+                .orElse("");
+        assertTrue(executeWithBody.contains("extraHeaders"), "executeWithBody should accept extraHeaders parameter");
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -1467,8 +1321,7 @@ public class INgRestClientTest
     // ═══════════════════════════════════════════════════════════════════
 
     @Test
-    void testPerEndpoint_DifferentUrls()
-    {
+    void testPerEndpoint_DifferentUrls() {
         SimpleGetClient getClient = new SimpleGetClient();
         PostOrderClient postClient = new PostOrderClient();
 
@@ -1483,8 +1336,7 @@ public class INgRestClientTest
     }
 
     @Test
-    void testPerEndpoint_DifferentHttpMethods()
-    {
+    void testPerEndpoint_DifferentHttpMethods() {
         SimpleGetClient getClient = new SimpleGetClient();
         PostOrderClient postClient = new PostOrderClient();
         PutProfileClient putClient = new PutProfileClient();
@@ -1501,4 +1353,3 @@ public class INgRestClientTest
         assertTrue(deleteMethods.contains("this.http.delete<"), "DELETE should use http.delete");
     }
 }
-

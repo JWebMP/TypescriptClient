@@ -9,8 +9,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgBootImportReferences.class)
 @Inherited
-public @interface NgBootImportReference
-{
+public @interface NgBootImportReference {
     String reference();
 
     String value();

@@ -29,8 +29,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgRestClients.class)
-public @interface NgRestClient
-{
+public @interface NgRestClient {
     /**
      * The URL / path of the REST endpoint (relative or absolute).
      *
@@ -238,8 +237,7 @@ public @interface NgRestClient
     /**
      * HTTP method enum for the REST client.
      */
-    enum HttpMethod
-    {
+    enum HttpMethod {
         GET,
         POST,
         PUT,
@@ -250,8 +248,7 @@ public @interface NgRestClient
     /**
      * Authentication type enum for the REST client.
      */
-    enum AuthType
-    {
+    enum AuthType {
         /**
          * No authentication header.
          */
@@ -271,5 +268,3 @@ public @interface NgRestClient
         CUSTOM
     }
 }
-
-

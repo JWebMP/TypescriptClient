@@ -16,8 +16,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Target(TYPE)
 @Retention(RUNTIME)
 @Inherited
-public @interface NgLocale
-{
+public @interface NgLocale {
     /** Unicode locale identifier, for example {@code en-ZA}. */
     String value();
 

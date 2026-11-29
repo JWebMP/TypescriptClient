@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgImportModules.class)
 @Inherited
-public @interface NgImportModule
-{
+public @interface NgImportModule {
     String value();
 
     boolean onParent() default false;

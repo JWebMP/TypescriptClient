@@ -27,40 +27,33 @@ import static org.junit.jupiter.api.Assertions.*;
  * - onParent/onSelf propagation on referenced data types
  * - Annotation rendering on data type classes
  */
-class NgDataTypeRenderingTest
-{
+class NgDataTypeRenderingTest {
     // ═══════════════════════════════════════════════════════════════════════════
     // Test data types with various DataTypeClass settings
     // ═══════════════════════════════════════════════════════════════════════════
 
     @NgDataType(NgDataType.DataTypeClass.Class)
-    static class ClassDataType implements INgDataType<ClassDataType>
-    {
+    static class ClassDataType implements INgDataType<ClassDataType> {
         private String name;
         private Integer age;
     }
 
     @NgDataType(NgDataType.DataTypeClass.Interface)
-    static class InterfaceDataType implements INgDataType<InterfaceDataType>
-    {
+    static class InterfaceDataType implements INgDataType<InterfaceDataType> {
         private String title;
         private boolean active;
     }
 
     @NgDataType(value = NgDataType.DataTypeClass.Function, returnType = "Observable<any>", name = "fetchData")
-    static class FunctionDataType implements INgDataType<FunctionDataType>
-    {
-    }
+    static class FunctionDataType implements INgDataType<FunctionDataType> {}
 
     @NgDataType(value = NgDataType.DataTypeClass.Class, injectable = true)
-    static class InjectableClassDataType implements INgDataType<InjectableClassDataType>
-    {
+    static class InjectableClassDataType implements INgDataType<InjectableClassDataType> {
         private String value;
     }
 
     @NgDataType(value = NgDataType.DataTypeClass.Class, injectable = true, providedIn = "any")
-    static class AnyScopedInjectableClassDataType implements INgDataType<AnyScopedInjectableClassDataType>
-    {
+    static class AnyScopedInjectableClassDataType implements INgDataType<AnyScopedInjectableClassDataType> {
         private String value;
     }
 
@@ -69,8 +62,7 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @NgDataType(NgDataType.DataTypeClass.Class)
-    static class AllFieldTypesDataType implements INgDataType<AllFieldTypesDataType>
-    {
+    static class AllFieldTypesDataType implements INgDataType<AllFieldTypesDataType> {
         private String stringField;
         private int intField;
         private Integer integerField;
@@ -101,8 +93,16 @@ class NgDataTypeRenderingTest
     @NgField(value = "selfField: number = 0;", onParent = false, onSelf = true)
     @NgGlobalField(value = "const DATA_CONST = 'value';", onParent = true, onSelf = false)
     @NgSignal(value = "'init'", type = "string", referenceName = "dataSignal", onParent = true, onSelf = false)
-    @NgSignalComputed(value = "() => this.dataSignal().length", referenceName = "dataLength", onParent = true, onSelf = false)
-    @NgSignalEffect(value = "() => { console.log(this.dataSignal()); }", referenceName = "dataLog", onParent = true, onSelf = false)
+    @NgSignalComputed(
+            value = "() => this.dataSignal().length",
+            referenceName = "dataLength",
+            onParent = true,
+            onSelf = false)
+    @NgSignalEffect(
+            value = "() => { console.log(this.dataSignal()); }",
+            referenceName = "dataLog",
+            onParent = true,
+            onSelf = false)
     @NgMethod(value = "parentMethod(): void { }", onParent = true, onSelf = false)
     @NgMethod(value = "selfMethod(): string { return ''; }", onParent = false, onSelf = true)
     @NgInterface(value = "OnInit", onParent = true, onSelf = false)
@@ -117,8 +117,7 @@ class NgDataTypeRenderingTest
     @NgAfterViewChecked(value = "this.detectChanges();", onParent = true, onSelf = false)
     @NgAfterContentInit(value = "this.contentReady();", onParent = true, onSelf = false)
     @NgAfterContentChecked(value = "this.validateContent();", onParent = true, onSelf = false)
-    static class OnParentDataType implements INgDataType<OnParentDataType>
-    {
+    static class OnParentDataType implements INgDataType<OnParentDataType> {
         private String value;
     }
 
@@ -127,32 +126,27 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @NgComponentReference(OnParentDataType.class)
-    static class ConsumerOfDataType
-    {
-    }
+    static class ConsumerOfDataType {}
 
     // ═══════════════════════════════════════════════════════════════════════════
     // NgDataType annotation attribute tests
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testDataTypeClassAnnotation()
-    {
+    void testDataTypeClassAnnotation() {
         NgDataType ann = ClassDataType.class.getAnnotation(NgDataType.class);
         assertNotNull(ann);
         assertEquals(NgDataType.DataTypeClass.Class, ann.value());
     }
 
     @Test
-    void testDataTypeInterfaceAnnotation()
-    {
+    void testDataTypeInterfaceAnnotation() {
         NgDataType ann = InterfaceDataType.class.getAnnotation(NgDataType.class);
         assertEquals(NgDataType.DataTypeClass.Interface, ann.value());
     }
 
     @Test
-    void testDataTypeFunctionAnnotation()
-    {
+    void testDataTypeFunctionAnnotation() {
         NgDataType ann = FunctionDataType.class.getAnnotation(NgDataType.class);
         assertEquals(NgDataType.DataTypeClass.Function, ann.value());
         assertEquals("Observable<any>", ann.returnType());
@@ -160,8 +154,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testDataTypeClassDescription()
-    {
+    void testDataTypeClassDescription() {
         assertEquals("class", NgDataType.DataTypeClass.Class.description());
         assertEquals("interface", NgDataType.DataTypeClass.Interface.description());
         assertEquals("function", NgDataType.DataTypeClass.Function.description());
@@ -175,8 +168,7 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testStringFieldRendersAsString() throws NoSuchFieldException
-    {
+    void testStringFieldRendersAsString() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("stringField");
         String type = dt.typeField(String.class, field);
@@ -184,8 +176,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testIntFieldRendersAsNumber() throws NoSuchFieldException
-    {
+    void testIntFieldRendersAsNumber() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("intField");
         String type = dt.typeField(int.class, field);
@@ -193,8 +184,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testIntegerFieldRendersAsNumber() throws NoSuchFieldException
-    {
+    void testIntegerFieldRendersAsNumber() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("integerField");
         String type = dt.typeField(Integer.class, field);
@@ -202,8 +192,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testDoubleFieldRendersAsNumber() throws NoSuchFieldException
-    {
+    void testDoubleFieldRendersAsNumber() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("doubleField");
         String type = dt.typeField(double.class, field);
@@ -211,8 +200,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testBooleanFieldRendersAsBoolean() throws NoSuchFieldException
-    {
+    void testBooleanFieldRendersAsBoolean() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("boolField");
         String type = dt.typeField(boolean.class, field);
@@ -220,8 +208,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testBooleanObjFieldRendersAsBoolean() throws NoSuchFieldException
-    {
+    void testBooleanObjFieldRendersAsBoolean() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("boolObjField");
         String type = dt.typeField(Boolean.class, field);
@@ -229,8 +216,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testLongFieldRendersAsNumber() throws NoSuchFieldException
-    {
+    void testLongFieldRendersAsNumber() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("longField");
         String type = dt.typeField(long.class, field);
@@ -238,8 +224,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testBigDecimalFieldRendersAsNumber() throws NoSuchFieldException
-    {
+    void testBigDecimalFieldRendersAsNumber() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("decimalField");
         String type = dt.typeField(BigDecimal.class, field);
@@ -247,8 +232,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testLocalDateTimeFieldRendersAsDate() throws NoSuchFieldException
-    {
+    void testLocalDateTimeFieldRendersAsDate() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("dateTimeField");
         String type = dt.typeField(LocalDateTime.class, field);
@@ -256,8 +240,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testLocalDateFieldRendersAsDate() throws NoSuchFieldException
-    {
+    void testLocalDateFieldRendersAsDate() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("dateField");
         String type = dt.typeField(LocalDate.class, field);
@@ -265,8 +248,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOffsetDateTimeFieldRendersAsDate() throws NoSuchFieldException
-    {
+    void testOffsetDateTimeFieldRendersAsDate() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("offsetField");
         String type = dt.typeField(OffsetDateTime.class, field);
@@ -274,8 +256,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testUUIDFieldRendersAsString() throws NoSuchFieldException
-    {
+    void testUUIDFieldRendersAsString() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("uuidField");
         String type = dt.typeField(UUID.class, field);
@@ -283,8 +264,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testListFieldRendersAsArray() throws NoSuchFieldException
-    {
+    void testListFieldRendersAsArray() throws NoSuchFieldException {
         var dt = new AllFieldTypesDataType();
         var field = AllFieldTypesDataType.class.getDeclaredField("stringList");
         String type = dt.typeField(List.class, field);
@@ -296,13 +276,11 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testOnParentImportReferences()
-    {
+    void testOnParentImportReferences() {
         NgImportReference[] refs = OnParentDataType.class.getAnnotationsByType(NgImportReference.class);
         List<NgImportReference> parentRefs = new ArrayList<>();
         List<NgImportReference> selfRefs = new ArrayList<>();
-        for (NgImportReference r : refs)
-        {
+        for (NgImportReference r : refs) {
             if (r.onParent()) parentRefs.add(r);
             if (r.onSelf()) selfRefs.add(r);
         }
@@ -313,13 +291,11 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentFields()
-    {
+    void testOnParentFields() {
         NgField[] fields = OnParentDataType.class.getAnnotationsByType(NgField.class);
         List<NgField> parentFields = new ArrayList<>();
         List<NgField> selfFields = new ArrayList<>();
-        for (NgField f : fields)
-        {
+        for (NgField f : fields) {
             if (f.onParent()) parentFields.add(f);
             if (f.onSelf()) selfFields.add(f);
         }
@@ -330,8 +306,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentSignals()
-    {
+    void testOnParentSignals() {
         NgSignal[] signals = OnParentDataType.class.getAnnotationsByType(NgSignal.class);
         assertEquals(1, signals.length);
         assertTrue(signals[0].onParent());
@@ -340,8 +315,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentSignalComputed()
-    {
+    void testOnParentSignalComputed() {
         NgSignalComputed[] computeds = OnParentDataType.class.getAnnotationsByType(NgSignalComputed.class);
         assertEquals(1, computeds.length);
         assertTrue(computeds[0].onParent());
@@ -350,8 +324,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentSignalEffect()
-    {
+    void testOnParentSignalEffect() {
         NgSignalEffect[] effects = OnParentDataType.class.getAnnotationsByType(NgSignalEffect.class);
         assertEquals(1, effects.length);
         assertTrue(effects[0].onParent());
@@ -360,13 +333,11 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentMethods()
-    {
+    void testOnParentMethods() {
         NgMethod[] methods = OnParentDataType.class.getAnnotationsByType(NgMethod.class);
         List<NgMethod> parentMethods = new ArrayList<>();
         List<NgMethod> selfMethods = new ArrayList<>();
-        for (NgMethod m : methods)
-        {
+        for (NgMethod m : methods) {
             if (m.onParent()) parentMethods.add(m);
             if (m.onSelf()) selfMethods.add(m);
         }
@@ -377,8 +348,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentInterface()
-    {
+    void testOnParentInterface() {
         NgInterface[] ifaces = OnParentDataType.class.getAnnotationsByType(NgInterface.class);
         assertEquals(1, ifaces.length);
         assertTrue(ifaces[0].onParent());
@@ -387,8 +357,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentInject()
-    {
+    void testOnParentInject() {
         NgInject[] injects = OnParentDataType.class.getAnnotationsByType(NgInject.class);
         assertEquals(1, injects.length);
         assertTrue(injects[0].onParent());
@@ -397,13 +366,11 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentConstructorParameters()
-    {
+    void testOnParentConstructorParameters() {
         NgConstructorParameter[] params = OnParentDataType.class.getAnnotationsByType(NgConstructorParameter.class);
         List<NgConstructorParameter> parentParams = new ArrayList<>();
         List<NgConstructorParameter> selfParams = new ArrayList<>();
-        for (NgConstructorParameter p : params)
-        {
+        for (NgConstructorParameter p : params) {
             if (p.onParent()) parentParams.add(p);
             if (p.onSelf()) selfParams.add(p);
         }
@@ -414,13 +381,11 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentConstructorBodies()
-    {
+    void testOnParentConstructorBodies() {
         NgConstructorBody[] bodies = OnParentDataType.class.getAnnotationsByType(NgConstructorBody.class);
         List<NgConstructorBody> parentBodies = new ArrayList<>();
         List<NgConstructorBody> selfBodies = new ArrayList<>();
-        for (NgConstructorBody b : bodies)
-        {
+        for (NgConstructorBody b : bodies) {
             if (b.onParent()) parentBodies.add(b);
             if (b.onSelf()) selfBodies.add(b);
         }
@@ -431,8 +396,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentLifecycleMethods()
-    {
+    void testOnParentLifecycleMethods() {
         NgOnInit[] inits = OnParentDataType.class.getAnnotationsByType(NgOnInit.class);
         assertEquals(1, inits.length);
         assertTrue(inits[0].onParent());
@@ -461,8 +425,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentImportModule()
-    {
+    void testOnParentImportModule() {
         NgImportModule[] modules = OnParentDataType.class.getAnnotationsByType(NgImportModule.class);
         assertEquals(1, modules.length);
         assertTrue(modules[0].onParent());
@@ -471,8 +434,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentImportProvider()
-    {
+    void testOnParentImportProvider() {
         NgImportProvider[] providers = OnParentDataType.class.getAnnotationsByType(NgImportProvider.class);
         assertEquals(1, providers.length);
         assertTrue(providers[0].onParent());
@@ -481,8 +443,7 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testOnParentGlobalField()
-    {
+    void testOnParentGlobalField() {
         NgGlobalField[] gfields = OnParentDataType.class.getAnnotationsByType(NgGlobalField.class);
         assertEquals(1, gfields.length);
         assertTrue(gfields[0].onParent());
@@ -495,16 +456,14 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testConsumerHasComponentReference()
-    {
+    void testConsumerHasComponentReference() {
         NgComponentReference[] refs = ConsumerOfDataType.class.getAnnotationsByType(NgComponentReference.class);
         assertEquals(1, refs.length);
         assertEquals(OnParentDataType.class, refs[0].value());
     }
 
     @Test
-    void testConsumerPicksUpOnParentAnnotationsFromReference()
-    {
+    void testConsumerPicksUpOnParentAnnotationsFromReference() {
         // When ConsumerOfDataType references OnParentDataType,
         // all annotations with onParent=true should propagate.
         // Verify the referenced class has the expected onParent annotations
@@ -513,7 +472,8 @@ class NgDataTypeRenderingTest
 
         // Check import references with onParent=true
         NgImportReference[] refs = referenced.getAnnotationsByType(NgImportReference.class);
-        long parentImports = Arrays.stream(refs).filter(NgImportReference::onParent).count();
+        long parentImports =
+                Arrays.stream(refs).filter(NgImportReference::onParent).count();
         assertEquals(1, parentImports, "Should have 1 import ref with onParent=true");
 
         // Check fields with onParent=true
@@ -528,12 +488,14 @@ class NgDataTypeRenderingTest
 
         // Check computed with onParent=true
         NgSignalComputed[] computeds = referenced.getAnnotationsByType(NgSignalComputed.class);
-        long parentComputeds = Arrays.stream(computeds).filter(NgSignalComputed::onParent).count();
+        long parentComputeds =
+                Arrays.stream(computeds).filter(NgSignalComputed::onParent).count();
         assertEquals(1, parentComputeds, "Should have 1 computed with onParent=true");
 
         // Check effect with onParent=true
         NgSignalEffect[] effects = referenced.getAnnotationsByType(NgSignalEffect.class);
-        long parentEffects = Arrays.stream(effects).filter(NgSignalEffect::onParent).count();
+        long parentEffects =
+                Arrays.stream(effects).filter(NgSignalEffect::onParent).count();
         assertEquals(1, parentEffects, "Should have 1 effect with onParent=true");
 
         // Check methods with onParent=true
@@ -554,16 +516,14 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @NgDataType(NgDataType.DataTypeClass.Class)
-    static class SimpleStructDataType implements INgDataType<SimpleStructDataType>
-    {
+    static class SimpleStructDataType implements INgDataType<SimpleStructDataType> {
         private String name;
         private int count;
         private boolean active;
     }
 
     @Test
-    void testRenderObjectStructure()
-    {
+    void testRenderObjectStructure() {
         StringBuilder result = INgDataType.renderObjectStructure(SimpleStructDataType.class);
         String str = result.toString();
 
@@ -582,8 +542,7 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testFieldsMethodGeneratesTypeScriptFields()
-    {
+    void testFieldsMethodGeneratesTypeScriptFields() {
         var dt = new ClassDataType();
         List<String> fields = dt.fields();
         assertNotNull(fields);
@@ -597,34 +556,31 @@ class NgDataTypeRenderingTest
     }
 
     @Test
-    void testInjectableDataTypeRendersInjectableDecoratorAndImport()
-    {
+    void testInjectableDataTypeRendersInjectableDecoratorAndImport() {
         var dt = new InjectableClassDataType();
-        String rendered = dt.renderClassTs()
-                            .toString();
+        String rendered = dt.renderClassTs().toString();
 
         assertTrue(rendered.contains("import { Injectable } from '@angular/core';"), "Got:\n" + rendered);
         assertTrue(rendered.contains("@Injectable({\n  providedIn: 'root'\n})"), "Got:\n" + rendered);
         assertTrue(rendered.contains("export class InjectableClassDataType"), "Got:\n" + rendered);
-        assertTrue(rendered.indexOf("import { Injectable } from '@angular/core';")
-                < rendered.indexOf("@Injectable({"), "Import should render before decorator. Got:\n" + rendered);
-        assertTrue(rendered.indexOf("@Injectable({")
-                < rendered.indexOf("export class InjectableClassDataType"), "Decorator should render before class. Got:\n" + rendered);
+        assertTrue(
+                rendered.indexOf("import { Injectable } from '@angular/core';") < rendered.indexOf("@Injectable({"),
+                "Import should render before decorator. Got:\n" + rendered);
+        assertTrue(
+                rendered.indexOf("@Injectable({") < rendered.indexOf("export class InjectableClassDataType"),
+                "Decorator should render before class. Got:\n" + rendered);
     }
 
     @Test
-    void testInjectableDataTypeUsesProvidedInAnnotationValue()
-    {
+    void testInjectableDataTypeUsesProvidedInAnnotationValue() {
         var dt = new AnyScopedInjectableClassDataType();
-        String rendered = dt.renderClassTs()
-                            .toString();
+        String rendered = dt.renderClassTs().toString();
 
         assertTrue(rendered.contains("@Injectable({\n  providedIn: 'any'\n})"), "Got:\n" + rendered);
     }
 
     @Test
-    void testInterfaceFieldsNoPublicPrefix()
-    {
+    void testInterfaceFieldsNoPublicPrefix() {
         var dt = new InterfaceDataType();
         List<String> fields = dt.fields();
         String combined = String.join("\n", fields);
@@ -639,22 +595,15 @@ class NgDataTypeRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testPrimitiveFieldIsRequired() throws NoSuchFieldException
-    {
+    void testPrimitiveFieldIsRequired() throws NoSuchFieldException {
         // Integer (boxed) is not considered required unless @NotNull
         var field = AllFieldTypesDataType.class.getDeclaredField("intField");
         assertTrue(INgDataType.isFieldRequired(field), "Primitive int should be required");
     }
 
     @Test
-    void testObjectFieldIsOptional() throws NoSuchFieldException
-    {
+    void testObjectFieldIsOptional() throws NoSuchFieldException {
         var field = ClassDataType.class.getDeclaredField("name");
         assertFalse(INgDataType.isFieldRequired(field), "String (no @NotNull) should be optional");
     }
 }
-
-
-
-
-

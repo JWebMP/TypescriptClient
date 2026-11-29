@@ -11,15 +11,13 @@ import java.util.List;
 import static com.jwebmp.core.base.angular.client.annotations.typescript.NgSourceDirectoryReference.SourceDirectories.Main;
 
 @NgSourceDirectoryReference(Main)
-public interface INgApp<J extends INgApp<J> & IComponentHierarchyBase<PageChildren, J>> extends IComponent<J>, IPage<J>
-{
-    default NgApp getAnnotation()
-    {
+public interface INgApp<J extends INgApp<J> & IComponentHierarchyBase<PageChildren, J>>
+        extends IComponent<J>, IPage<J> {
+    default NgApp getAnnotation() {
         return getClass().getAnnotation(NgApp.class);
     }
 
-    default String name()
-    {
+    default String name() {
         return getAnnotation().value();
     }
 
@@ -28,19 +26,7 @@ public interface INgApp<J extends INgApp<J> & IComponentHierarchyBase<PageChildr
      *
      * @return
      */
-    default List<String> assets()
-    {
-        return List.of();
-    }
-
-
-    /**
-     * The name of the .ts file for this app
-     *
-     * @return
-     */
-    default List<String> stylesheets()
-    {
+    default List<String> assets() {
         return List.of();
     }
 
@@ -49,8 +35,16 @@ public interface INgApp<J extends INgApp<J> & IComponentHierarchyBase<PageChildr
      *
      * @return
      */
-    default List<String> scripts()
-    {
+    default List<String> stylesheets() {
+        return List.of();
+    }
+
+    /**
+     * The name of the .ts file for this app
+     *
+     * @return
+     */
+    default List<String> scripts() {
         return List.of();
     }
 
@@ -59,11 +53,9 @@ public interface INgApp<J extends INgApp<J> & IComponentHierarchyBase<PageChildr
      *
      * @return
      */
-    default List<String> includePackages()
-    {
+    default List<String> includePackages() {
         return List.of(getClass().getPackageName());
     }
 
     List<IComponentHierarchyBase<?, ?>> getRoutes();
-
 }

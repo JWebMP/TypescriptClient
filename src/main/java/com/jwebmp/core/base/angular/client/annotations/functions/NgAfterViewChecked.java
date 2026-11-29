@@ -9,8 +9,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgAfterViewCheckeds.class)
 @Inherited
-public @interface NgAfterViewChecked
-{
+public @interface NgAfterViewChecked {
     String value();
 
     int sortOrder() default 100;

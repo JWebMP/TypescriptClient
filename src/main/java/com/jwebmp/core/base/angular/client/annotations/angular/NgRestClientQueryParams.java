@@ -11,8 +11,6 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgRestClientQueryParams
-{
+public @interface NgRestClientQueryParams {
     NgRestClientQueryParam[] value();
 }
-

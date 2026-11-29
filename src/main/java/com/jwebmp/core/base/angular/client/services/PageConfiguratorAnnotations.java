@@ -11,7 +11,8 @@ public final class PageConfiguratorAnnotations {
     private static final class Providers {
         private static final List<Class<?>> TYPES = ServiceLoader.load(IPageConfigurator.class).stream()
                 .<Class<?>>map(ServiceLoader.Provider::type)
-                .sorted(Comparator.comparing(Class::getName)).toList();
+                .sorted(Comparator.comparing(Class::getName))
+                .toList();
     }
 
     /** Supplements scan results without instantiating providers or duplicating scanned declarations. */

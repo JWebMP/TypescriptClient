@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgInjects.class)
 @Inherited
-public @interface NgInject
-{
+public @interface NgInject {
     String value();
 
     String referenceName();

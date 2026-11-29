@@ -10,9 +10,8 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgRouteData
-{
-	String dataVariableName();
-	
-	Class<? extends INgDataService<?>> dataVariableType();
+public @interface NgRouteData {
+    String dataVariableName();
+
+    Class<? extends INgDataService<?>> dataVariableType();
 }

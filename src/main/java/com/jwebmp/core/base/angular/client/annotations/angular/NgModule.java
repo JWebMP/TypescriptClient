@@ -11,8 +11,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @NgImportReference(value = "NgModule", reference = "@angular/core")
-public @interface NgModule
-{
+public @interface NgModule {
     /**
      * The name of the .ts file to render
      *

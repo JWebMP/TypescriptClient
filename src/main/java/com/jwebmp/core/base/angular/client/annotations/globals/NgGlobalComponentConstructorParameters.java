@@ -8,12 +8,11 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgGlobalComponentConstructorParameters
-{
-	/**
-	 * The string name of the dev dependency for the given ng app
-	 *
-	 * @return
-	 */
-	NgGlobalComponentConstructorParameter[] value();
+public @interface NgGlobalComponentConstructorParameters {
+    /**
+     * The string name of the dev dependency for the given ng app
+     *
+     * @return
+     */
+    NgGlobalComponentConstructorParameter[] value();
 }

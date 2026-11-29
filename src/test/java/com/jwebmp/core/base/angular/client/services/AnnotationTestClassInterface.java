@@ -5,6 +5,4 @@ import com.jwebmp.core.base.angular.client.annotations.globals.NgGlobalComponent
 
 @NgBootConstructorBody("body")
 @NgGlobalComponentConstructorParameter("global item")
-public interface AnnotationTestClassInterface
-{
-}
+public interface AnnotationTestClassInterface {}

@@ -20,14 +20,12 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportReference(value = "BehaviorSubject", reference = "rxjs")
 @NgImportReference(value = "Observable", reference = "rxjs")
 @NgImportReference(value = "Injectable", reference = "@angular/core")
-
 @NgField("private subscription?: Subscription;")
 @NgField("public additionalData: any = {};")
 @NgOnDestroy("this.subscription?.unsubscribe();")
-
 @NgImportReference(value = "OnDestroy", reference = "@angular/core")
-//@NgImportReference(value = "Output", reference = "@angular/core")
-//@NgImportReference(value = "EventEmitter", reference = "@angular/core")
+// @NgImportReference(value = "Output", reference = "@angular/core")
+// @NgImportReference(value = "EventEmitter", reference = "@angular/core")
 
 @NgMethod("""
         /**
@@ -39,7 +37,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
              */
             private deepMergeInto(target: any, source: any): boolean {
                 if (target === source) return false;
-        
+
                 // Handle null/undefined
                 if (source === null || source === undefined) {
                     if (target !== source) {
@@ -50,7 +48,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                     }
                     return false;
                 }
-        
+
                 // Primitives and functions: replace if different
                 const isObject = (v: any) => v !== null && typeof v === 'object';
                 if (!isObject(source) || Array.isArray(source)) {
@@ -66,7 +64,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         return false;
                     }
                 }
-        
+
                 // Objects
                 let changed = false;
                 // Ensure target is object
@@ -74,13 +72,13 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                     // Caller must replace with a new object
                     return true;
                 }
-        
+
                 // Merge existing keys from source
                 for (const key of Object.keys(source)) {
                     const sVal = source[key];
                     const tHas = Object.prototype.hasOwnProperty.call(target, key);
                     const tVal = tHas ? target[key] : undefined;
-        
+
                     if (Array.isArray(sVal)) {
                         const didChange = this.mergeArraysInPlace(tVal, sVal);
                         if (didChange) {
@@ -104,7 +102,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         }
                     }
                 }
-        
+
                 // Remove properties in target that are not present in source
                 for (const key of Object.keys(target)) {
                     if (!Object.prototype.hasOwnProperty.call(source, key)) {
@@ -112,10 +110,10 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         changed = true;
                     }
                 }
-        
+
                 return changed;
             }
-        
+
             /**
              * Merge arrays in place:
              * - If items are objects with "id", merge by id (update existing, push new). No removals by default.
@@ -124,12 +122,12 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
              */
             private mergeArraysInPlace(targetArr: any, sourceArr: any[]): boolean {
                 if (!Array.isArray(sourceArr)) return false;
-        
+
                 // If target is not an array, caller should assign
                 if (!Array.isArray(targetArr)) {
                     return true;
                 }
-        
+
                 // Heuristic: objects with "id" -> merge by id
                 const itemsAreObjectsWithId =
                     sourceArr.length > 0 &&
@@ -137,7 +135,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                     sourceArr[0] !== null &&
                     !Array.isArray(sourceArr[0]) &&
                     'id' in sourceArr[0];
-        
+
                 if (!itemsAreObjectsWithId) {
                     // For non-id arrays:
                     // - If primitives only, replace if length/content differ
@@ -177,7 +175,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         return false;
                     }
                 }
-        
+
                 // Merge by id
                 const indexById = new Map<any, number>();
                 for (let i = 0; i < targetArr.length; i++) {
@@ -188,10 +186,10 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         }
                     }
                 }
-        
+
                 let changed = false;
                 const seenIds = new Set<any>();
-        
+
                 for (const srcItem of sourceArr) {
                     if (!srcItem || typeof srcItem !== 'object' || Array.isArray(srcItem) || !('id' in srcItem)) {
                         // Non-object or missing id inside an id-array branch: skip to avoid accidental duplicates
@@ -204,7 +202,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         continue;
                     }
                     seenIds.add(id);
-        
+
                     if (!indexById.has(id)) {
                         // New item -> push (preserves existing positions)
                         targetArr.push(srcItem);
@@ -213,7 +211,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                     } else {
                         const idx = indexById.get(id)!;
                         const tgtItem = targetArr[idx];
-        
+
                         // If both are objects, deep merge; otherwise replace
                         if (tgtItem && typeof tgtItem === 'object' && !Array.isArray(tgtItem)) {
                             const nestedChanged = this.deepMergeInto(tgtItem, srcItem);
@@ -225,7 +223,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         }
                     }
                 }
-        
+
                 // Remove items from target whose ids are not present in the source array
                 for (let i = targetArr.length - 1; i >= 0; i--) {
                     const it = targetArr[i];
@@ -237,7 +235,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         }
                     }
                 }
-        
+
                 // Deduplicate target by id while preserving the first occurrence's position.
                 const firstIndexById = new Map<any, number>();
                 for (let i = 0; i < targetArr.length; i++) {
@@ -259,26 +257,23 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                         }
                     }
                 }
-        
+
                 return changed;
             }
-        
-        """)
 
-public interface INgServiceProvider<J extends INgServiceProvider<J>> extends IComponent<J>
-{
-    default NgServiceProvider getAnnotation()
-    {
+        """)
+public interface INgServiceProvider<J extends INgServiceProvider<J>> extends IComponent<J> {
+    default NgServiceProvider getAnnotation() {
         return getClass().getAnnotation(NgServiceProvider.class);
     }
 
     @Override
-    default List<NgImportReference> getAllImportAnnotations()
-    {
+    default List<NgImportReference> getAllImportAnnotations() {
         List<NgImportReference> out = IComponent.super.getAllImportAnnotations();
         NgComponentReference reference = getNgComponentReference(getAnnotation().value());
         out.addAll(putRelativeLinkInMap(getClass(), reference));
-        NgComponentReference reference2 = getNgComponentReference(getAnnotation().dataType());
+        NgComponentReference reference2 =
+                getNgComponentReference(getAnnotation().dataType());
         out.addAll(putRelativeLinkInMap(getClass(), reference2));
 
         var reference3 = AnnotationUtils.getNgImportReference("inject", "@angular/core");
@@ -288,8 +283,7 @@ public interface INgServiceProvider<J extends INgServiceProvider<J>> extends ICo
     }
 
     @Override
-    default List<String> constructorParameters()
-    {
+    default List<String> constructorParameters() {
         List<String> out = IComponent.super.constructorParameters();
         //  out.add("private service : " + getAnnotation().value()
         //          .getSimpleName());
@@ -297,53 +291,46 @@ public interface INgServiceProvider<J extends INgServiceProvider<J>> extends ICo
     }
 
     @Override
-    default List<String> decorators()
-    {
+    default List<String> decorators() {
         List<String> out = IComponent.super.decorators();
-        out.add("@Injectable({\n" +
-                "  providedIn: '" + providedIn() + "'\n" +
-                "})");
+        out.add("@Injectable({\n" + "  providedIn: '" + providedIn() + "'\n" + "})");
         return out;
     }
 
     @Override
-    default List<String> fields()
-    {
+    default List<String> fields() {
         List<String> out = IComponent.super.fields();
         out.add("private _onUpdate = new BehaviorSubject<boolean>(false);");
-        out.add("private readonly service = inject(" + getAnnotation().value()
-                                                                      .getSimpleName() + ");");
+        out.add("private readonly service = inject(" + getAnnotation().value().getSimpleName() + ");");
 
-        if (!getAnnotation().dataArray())
-        {
-            out.add(0, "public " + getAnnotation().variableName() + " : " + getAnnotation().dataType()
-                                                                                           .getSimpleName() + " = " + INgDataType.renderObjectStructure(getAnnotation().dataType()) + ";");
+        if (!getAnnotation().dataArray()) {
+            out.add(
+                    0,
+                    "public " + getAnnotation().variableName() + " : "
+                            + getAnnotation().dataType().getSimpleName() + " = "
+                            + INgDataType.renderObjectStructure(getAnnotation().dataType()) + ";");
 
-
-        }
-        else
-        {
-            out.add(0, "public " + getAnnotation().variableName() + " : " + getAnnotation().dataType()
-                                                                                           .getSimpleName() + "[] = [];");
-
+        } else {
+            out.add(
+                    0,
+                    "public " + getAnnotation().variableName() + " : "
+                            + getAnnotation().dataType().getSimpleName() + "[] = [];");
         }
         return out;
     }
 
     @Override
-    default List<String> constructorBody()
-    {
+    default List<String> constructorBody() {
         List<String> out = IComponent.super.constructorBody();
         //        "                    this." + getAnnotation().variableName() + " = JSON.parse(message as any);\n" +
         /*		     "" +
-		     "" +
-		     "            if (message && observer.out) {\n";
-		s += "                this." + getAnnotation().variableName() + " = message.out[0];\n";
-		s += "                this._onUpdate.next(true);\n" +
-		     "            }\n" +*/
+             "" +
+             "            if (message && observer.out) {\n";
+        s += "                this." + getAnnotation().variableName() + " = message.out[0];\n";
+        s += "                this._onUpdate.next(true);\n" +
+             "            }\n" +*/
 
-        if (getAnnotation().deepMerge())
-        {
+        if (getAnnotation().deepMerge()) {
             String s = """
                     \tthis.subscription = this.service.data
                             %s%s.subscribe(message => {
@@ -354,13 +341,12 @@ public interface INgServiceProvider<J extends INgServiceProvider<J>> extends ICo
                                     this._onUpdate.next(true);
                                 }
                             });
-                    """.formatted(buffer() ? ".pipe(bufferTime(" + bufferTime() + "))" : "",
-                    takeLast() ? ".pipe(takeLast(" + takeLastCount() + "))" : "",
-                    getAnnotation().variableName());
+                    """.formatted(
+                            buffer() ? ".pipe(bufferTime(" + bufferTime() + "))" : "",
+                            takeLast() ? ".pipe(takeLast(" + takeLastCount() + "))" : "",
+                            getAnnotation().variableName());
             out.add(s);
-        }
-        else
-        {
+        } else {
             String s = """
                     \tthis.subscription = this.service.data
                             %s%s.subscribe(message => {
@@ -371,59 +357,47 @@ public interface INgServiceProvider<J extends INgServiceProvider<J>> extends ICo
                                     this._onUpdate.next(true);
                                 }
                             });
-                    """.formatted(buffer() ? ".pipe(bufferTime(" + bufferTime() + "))" : "",
-                    takeLast() ? ".pipe(takeLast(" + takeLastCount() + "))" : "",
-                    getAnnotation().variableName(), getAnnotation().variableName());
+                    """.formatted(
+                            buffer() ? ".pipe(bufferTime(" + bufferTime() + "))" : "",
+                            takeLast() ? ".pipe(takeLast(" + takeLastCount() + "))" : "",
+                            getAnnotation().variableName(),
+                            getAnnotation().variableName());
             out.add(s);
         }
-        //out.add("this.checkData();");
+        // out.add("this.checkData();");
         return out;
     }
 
     @Override
-    default List<String> methods()
-    {
+    default List<String> methods() {
         List<String> out = IComponent.super.methods();
         String sendDataString = "\tpublic sendData(datas : any){\n";
-        sendDataString += "\t\tthis.service.additionalData = this.additionalData;\n" +
-                "\t\tthis.service.sendData(datas);\n" +
-                "\t}";
+        sendDataString += "\t\tthis.service.additionalData = this.additionalData;\n"
+                + "\t\tthis.service.sendData(datas);\n" + "\t}";
 
         out.add(sendDataString);
 
-        out.add("\tget onUpdate(): Observable<boolean> {\n" +
-                "\t\treturn this._onUpdate.asObservable();\n" +
-                "\t}");
-        out.add("\tcheckData()\n" +
-                "\t{\n" +
-                "\t\tthis.service.fetchData();\n" +
-                "\t}");
+        out.add("\tget onUpdate(): Observable<boolean> {\n" + "\t\treturn this._onUpdate.asObservable();\n" + "\t}");
+        out.add("\tcheckData()\n" + "\t{\n" + "\t\tthis.service.fetchData();\n" + "\t}");
 
-        String resetString = "\treset() {\n" +
-                "\t\tthis._onUpdate.next(false);\n" +
-                "\t\tthis.service.additionalData = {};\n" +
-                "\t\tthis.service.additionalData = this.additionalData;\n";
-        if (!getAnnotation().dataArray())
-        {
-            resetString += "\t\tthis." + getAnnotation().variableName() + " = " + INgDataType.renderObjectStructure(getAnnotation().dataType()) + ";";
-        }
-        else
-        {
+        String resetString = "\treset() {\n" + "\t\tthis._onUpdate.next(false);\n"
+                + "\t\tthis.service.additionalData = {};\n"
+                + "\t\tthis.service.additionalData = this.additionalData;\n";
+        if (!getAnnotation().dataArray()) {
+            resetString += "\t\tthis." + getAnnotation().variableName() + " = "
+                    + INgDataType.renderObjectStructure(getAnnotation().dataType()) + ";";
+        } else {
             resetString += "\t\tthis." + getAnnotation().variableName() + " = [];";
-
         }
         resetString += "\t}\n";
         out.add(resetString);
         return out;
     }
 
-    default String providedIn()
-    {
-        if (getClass().isAnnotationPresent(NgServiceProvider.class))
-        {
+    default String providedIn() {
+        if (getClass().isAnnotationPresent(NgServiceProvider.class)) {
             var ng = getClass().getAnnotation(NgServiceProvider.class);
-            if (ng.singleton())
-            {
+            if (ng.singleton()) {
                 return "root";
             }
         }
@@ -431,68 +405,51 @@ public interface INgServiceProvider<J extends INgServiceProvider<J>> extends ICo
     }
 
     @Override
-    default List<String> interfaces()
-    {
+    default List<String> interfaces() {
         List<String> out = IComponent.super.interfaces();
         out.add("OnDestroy");
-        //out.add("OnInit");
+        // out.add("OnInit");
         return out;
     }
 
     @Override
-    default String renderOnDestroyMethod()
-    {
+    default String renderOnDestroyMethod() {
         StringBuilder out = new StringBuilder(IComponent.super.renderOnDestroyMethod());
         out.append("ngOnDestroy() {\n");
-        for (String s : onDestroy())
-        {
-            out.append("\t")
-               .append(s)
-               .append("\n");
+        for (String s : onDestroy()) {
+            out.append("\t").append(s).append("\n");
         }
-        List<NgOnDestroy> fInit = IGuiceContext.get(AnnotationHelper.class)
-                                               .getAnnotationFromClass(getClass(), NgOnDestroy.class);
+        List<NgOnDestroy> fInit =
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgOnDestroy.class);
         fInit.sort(Comparator.comparingInt(NgOnDestroy::sortOrder));
         Set<String> outs = new LinkedHashSet<>();
-        if (!fInit.isEmpty())
-        {
-            for (NgOnDestroy ngField : fInit)
-            {
-                outs.add(ngField.value()
-                                .trim());
+        if (!fInit.isEmpty()) {
+            for (NgOnDestroy ngField : fInit) {
+                outs.add(ngField.value().trim());
             }
         }
         StringBuilder fInitOut = new StringBuilder();
-        for (String s : outs)
-        {
-            fInitOut.append(s)
-                    .append("\n");
+        for (String s : outs) {
+            fInitOut.append(s).append("\n");
         }
-        out.append("\t")
-           .append(fInitOut)
-           .append("\n");
+        out.append("\t").append(fInitOut).append("\n");
         out.append("}\n");
         return out.toString();
     }
 
-
-    default boolean buffer()
-    {
+    default boolean buffer() {
         return false;
     }
 
-    default int bufferTime()
-    {
+    default int bufferTime() {
         return 500;
     }
 
-    default boolean takeLast()
-    {
+    default boolean takeLast() {
         return false;
     }
 
-    default int takeLastCount()
-    {
+    default int takeLastCount() {
         return 100;
     }
 }

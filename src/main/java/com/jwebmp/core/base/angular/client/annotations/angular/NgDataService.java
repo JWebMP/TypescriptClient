@@ -8,8 +8,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgDataService
-{
+public @interface NgDataService {
     /**
      * The signal name
      *

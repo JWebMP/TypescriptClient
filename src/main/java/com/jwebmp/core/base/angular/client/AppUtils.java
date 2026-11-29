@@ -23,7 +23,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.ImportsSta
 @Log4j2
 public class AppUtils {
 
-    //app name to base user directory map
+    // app name to base user directory map
     private static final Map<String, File> baseAppDirectories = new HashMap<>();
     private static final Map<String, File> baseAppSrcDirectories = new HashMap<>();
 
@@ -47,9 +47,7 @@ public class AppUtils {
     public static File baseUserDirectory;
     private static final boolean useOutputDirectoryOverride;
 
-    private AppUtils() {
-
-    }
+    private AppUtils() {}
 
     static {
         String outputDirectory = getSystemPropertyOrEnvironment("jwebmp.outputDirectory", null);
@@ -58,17 +56,19 @@ public class AppUtils {
             baseUserDirectory = new File(outputDirectory.replaceAll("\\\\", "/"));
         } else {
             useOutputDirectoryOverride = false;
-            String userDir = getSystemPropertyOrEnvironment("jwebmp", new File(System.getProperty("user.home"))
-                    .getPath());
+            String userDir =
+                    getSystemPropertyOrEnvironment("jwebmp", new File(System.getProperty("user.home")).getPath());
             // Preserve ClassGraph's first annotated class in scan mode and its name ordering in SPI mode.
             var scan = Discovery.scanResult();
             Class<?> appClass = scan != null
-                    ? ClassLoading.loadClass(scan.getClassesWithAnnotation(NgApp.class).get(0))
+                    ? ClassLoading.loadClass(
+                            scan.getClassesWithAnnotation(NgApp.class).get(0))
                     : Discovery.annotatedClasses(NgApp.class).stream()
                             .min(Comparator.comparing(Class::getName))
                             .orElseThrow(() -> new IndexOutOfBoundsException(
                                     "No @NgApp class is registered for the default output directory"));
-            userDir = userDir + "/.jwebmp/" + appClass.getAnnotation(NgApp.class).value();
+            userDir =
+                    userDir + "/.jwebmp/" + appClass.getAnnotation(NgApp.class).value();
 
             baseUserDirectory = new File(userDir.replaceAll("\\\\", "/"));
         }
@@ -81,11 +81,12 @@ public class AppUtils {
             log.error("Unable to create base directory for creating typescript! - " + baseUserDirectory.getPath());
         }
         if (useOutputDirectoryOverride) {
-            log.info("TypeScript base path is " + baseUserDirectory.getPath() + ". Change with env property \"jwebmp.outputDirectory\"");
+            log.info("TypeScript base path is " + baseUserDirectory.getPath()
+                    + ". Change with env property \"jwebmp.outputDirectory\"");
         } else {
-            log.info("TypeScript base path is " + baseUserDirectory.getPath() + ". Change with env property \"jwebmp\"");
+            log.info(
+                    "TypeScript base path is " + baseUserDirectory.getPath() + ". Change with env property \"jwebmp\"");
         }
-
     }
 
     private static void buildFolderStructure(Class<? extends INgApp<?>> app) {
@@ -94,7 +95,6 @@ public class AppUtils {
 
         getAppSrcPath(app);
         getAppMainTSPath(app, false);
-
 
         getAppAssetsPath(app);
 
@@ -133,7 +133,6 @@ public class AppUtils {
         }
         return false;
     }
-
 
     private static boolean hasTSConfigAppFile(Class<? extends INgApp<?>> app) {
         String appName = getAppName(app);
@@ -535,11 +534,10 @@ public class AppUtils {
         return baseAppAssetsDirectories.get(appName);
     }
 
-    public static String getFileReferenceSrcAppFile(Class<? extends INgApp<?>> app, Class<?> clazz, String... extension) {
+    public static String getFileReferenceSrcAppFile(
+            Class<? extends INgApp<?>> app, Class<?> clazz, String... extension) {
         String classLocationDirectory = getClassLocationDirectory(clazz);
-        classLocationDirectory = classLocationDirectory
-                .replaceAll("\\\\", "/")
-                .replace('.', '/');
+        classLocationDirectory = classLocationDirectory.replaceAll("\\\\", "/").replace('.', '/');
 
         String baseLocation = null;
         try {
@@ -551,8 +549,11 @@ public class AppUtils {
         baseLocation = baseLocation.replaceAll("\\\\", "/");
         baseLocation += "/src/app/";
 
-        classLocationDirectory = baseLocation + classLocationDirectory + getTsFilename(clazz) + (extension.length > 0 ? extension[0] : "");
-        //classLocationDirectory = classLocationDirectory.replace('.', '/');
+        classLocationDirectory = baseLocation
+                + classLocationDirectory
+                + getTsFilename(clazz)
+                + (extension.length > 0 ? extension[0] : "");
+        // classLocationDirectory = classLocationDirectory.replace('.', '/');
         return classLocationDirectory;
     }
 
@@ -582,13 +583,13 @@ public class AppUtils {
         return baseLocation;
     }
 
-
     public static File getFile(Class<? extends INgApp<?>> app, Class<?> clazz, String... extension) {
         String baseDir = getFileReferenceSrcAppFile(app, clazz, extension);
         return new File(baseDir);
     }
 
-    public static void saveAssetToBaseDir(Class<? extends INgApp<?>> app, InputStream inputStream, String fileName, boolean includeDist) {
+    public static void saveAssetToBaseDir(
+            Class<? extends INgApp<?>> app, InputStream inputStream, String fileName, boolean includeDist) {
         File appAssetsPath = getAppAssetsPath(app).getParentFile();
         byte[] data;
         try {
@@ -616,9 +617,7 @@ public class AppUtils {
         if (!appAssets.containsKey(app)) {
             appAssets.put(app, new ArrayList<>());
         }
-        appAssets
-                .get(app)
-                .add("public/" + fileName);
+        appAssets.get(app).add("public/" + fileName);
 
         if (includeDist) {
             try {
@@ -657,7 +656,8 @@ public class AppUtils {
         }
     }
 
-    public static void saveAsset(Class<? extends INgApp<?>> app, InputStream inputStream, String fileName, boolean includeDist) {
+    public static void saveAsset(
+            Class<? extends INgApp<?>> app, InputStream inputStream, String fileName, boolean includeDist) {
         File appAssetsPath = getAppAssetsPath(app);
         byte[] data;
         try {
@@ -685,9 +685,7 @@ public class AppUtils {
         if (!appAssets.containsKey(app)) {
             appAssets.put(app, new ArrayList<>());
         }
-        appAssets
-                .get(app)
-                .add("public/" + fileName);
+        appAssets.get(app).add("public/" + fileName);
 
         if (includeDist) {
             try {
@@ -721,7 +719,7 @@ public class AppUtils {
             // Re-writing large/identical assets is expensive and needlessly triggers
             // file-watcher rebuilds, so only touch the file when the bytes differ.
             if (isFileContentIdentical(assetFile, fileBytes)) {
-                //log.finest("Skipping unchanged file: " + assetFilePath);
+                // log.finest("Skipping unchanged file: " + assetFilePath);
                 return;
             }
             try (FileOutputStream fos = new FileOutputStream(assetFile)) {
@@ -785,14 +783,13 @@ public class AppUtils {
         writeFile(new ByteArrayInputStream(data), assetFilePath);
     }
 
-
     public static Set<Class<?>> getAllValidClasses(ClassInfo a) {
-        ScanResult scan = IGuiceContext
-                .instance()
-                .getScanResult();
+        ScanResult scan = IGuiceContext.instance().getScanResult();
         Set<Class<?>> classes = new HashSet<>();
         if (a.isInterface() || a.isAbstract()) {
-            for (ClassInfo subclass : !a.isInterface() ? scan.getAllSubclasses(ClassLoading.loadClass(a)) : scan.getAllClassesImplementing(ClassLoading.loadClass(a))) {
+            for (ClassInfo subclass : !a.isInterface()
+                    ? scan.getAllSubclasses(ClassLoading.loadClass(a))
+                    : scan.getAllClassesImplementing(ClassLoading.loadClass(a))) {
                 if (!subclass.isAbstract() && !subclass.isInterface()) {
                     classes.add(ClassLoading.loadClass(subclass));
                 }

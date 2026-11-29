@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgGlobalFields.class)
 @Inherited
-public @interface NgGlobalField
-{
+public @interface NgGlobalField {
     String value();
 
     boolean onParent() default false;

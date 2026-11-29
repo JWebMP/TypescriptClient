@@ -12,96 +12,75 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class AbstractNgConfigurationTest
-{
+class AbstractNgConfigurationTest {
     @Test
-    void splitComponentReferencesAddsNewFieldForDataTypeClass()
-    {
+    void splitComponentReferencesAddsNewFieldForDataTypeClass() {
         TestConfiguration configuration = new TestConfiguration();
 
-        configuration.getComponentReferences()
-                     .add(AnnotationUtils.getNgComponentReference(PlainDataType.class));
+        configuration.getComponentReferences().add(AnnotationUtils.getNgComponentReference(PlainDataType.class));
 
         configuration.splitComponentReferences();
 
-        assertTrue(configuration.renderFields()
-                                .toString()
-                                .contains("plainDataType = new PlainDataType();"));
-        assertTrue(configuration.getImportReferences()
-                                .stream()
-                                .anyMatch(ref -> ref.value().equals("PlainDataType") && ref.reference().equals("./PlainDataType")));
+        assertTrue(configuration.renderFields().toString().contains("plainDataType = new PlainDataType();"));
+        assertTrue(configuration.getImportReferences().stream()
+                .anyMatch(ref ->
+                        ref.value().equals("PlainDataType") && ref.reference().equals("./PlainDataType")));
     }
 
     @Test
-    void splitComponentReferencesAddsInjectFieldForInjectableDataType()
-    {
+    void splitComponentReferencesAddsInjectFieldForInjectableDataType() {
         TestConfiguration configuration = new TestConfiguration();
 
-        configuration.getComponentReferences()
-                     .add(AnnotationUtils.getNgComponentReference(InjectableDataType.class));
+        configuration.getComponentReferences().add(AnnotationUtils.getNgComponentReference(InjectableDataType.class));
 
         configuration.splitComponentReferences();
 
-        String fields = configuration.renderFields()
-                                     .toString();
+        String fields = configuration.renderFields().toString();
         assertTrue(fields.contains("readonly injectableDataType = inject(InjectableDataType);"), "Got:\n" + fields);
-        assertFalse(fields.contains("new InjectableDataType()"), "Injectable datatypes should not be manually constructed. Got:\n" + fields);
-        assertTrue(configuration.getImportReferences()
-                                .stream()
-                                .anyMatch(ref -> ref.value().equals("inject") && ref.reference().equals("@angular/core")));
-        assertTrue(configuration.getImportReferences()
-                                .stream()
-                                .anyMatch(ref -> ref.value().equals("InjectableDataType") && ref.reference().equals("./InjectableDataType")));
+        assertFalse(
+                fields.contains("new InjectableDataType()"),
+                "Injectable datatypes should not be manually constructed. Got:\n" + fields);
+        assertTrue(configuration.getImportReferences().stream()
+                .anyMatch(ref -> ref.value().equals("inject") && ref.reference().equals("@angular/core")));
+        assertTrue(configuration.getImportReferences().stream()
+                .anyMatch(ref -> ref.value().equals("InjectableDataType")
+                        && ref.reference().equals("./InjectableDataType")));
     }
 
     @Test
-    void splitComponentReferencesDoesNotAddFieldForDataTypeInterface()
-    {
+    void splitComponentReferencesDoesNotAddFieldForDataTypeInterface() {
         TestConfiguration configuration = new TestConfiguration();
 
-        configuration.getComponentReferences()
-                     .add(AnnotationUtils.getNgComponentReference(InterfaceDataType.class));
+        configuration.getComponentReferences().add(AnnotationUtils.getNgComponentReference(InterfaceDataType.class));
 
         configuration.splitComponentReferences();
 
-        assertEquals("", configuration.renderFields()
-                                      .toString());
+        assertEquals("", configuration.renderFields().toString());
     }
 
-    static class TestConfiguration extends AbstractNgConfiguration<TestRoot>
-    {
+    static class TestConfiguration extends AbstractNgConfiguration<TestRoot> {
         private final TestRoot rootComponent = new TestRoot();
 
         @Override
-        public TestRoot getRootComponent()
-        {
+        public TestRoot getRootComponent() {
             return rootComponent;
         }
 
         @Override
-        protected List<NgImportReference> retrieveRelativePathForReference(NgComponentReference importReference)
-        {
+        protected List<NgImportReference> retrieveRelativePathForReference(NgComponentReference importReference) {
             String tsName = AnnotationUtils.getTsFilename(importReference.value());
             return List.of(AnnotationUtils.getNgImportReference(tsName, "./" + tsName));
         }
     }
 
-    static class TestRoot implements IComponent<TestRoot>
-    {
-    }
+    static class TestRoot implements IComponent<TestRoot> {}
 
     @NgDataType(NgDataType.DataTypeClass.Class)
-    static class PlainDataType implements INgDataType<PlainDataType>
-    {
-    }
+    static class PlainDataType implements INgDataType<PlainDataType> {}
 
     @NgDataType(value = NgDataType.DataTypeClass.Class, injectable = true)
-    static class InjectableDataType implements INgDataType<InjectableDataType>
-    {
-    }
+    static class InjectableDataType implements INgDataType<InjectableDataType> {}
 
     @NgDataType(NgDataType.DataTypeClass.Interface)
-    static class InterfaceDataType implements INgDataType<InterfaceDataType>
-    {
-    }
+    static class InterfaceDataType implements INgDataType<InterfaceDataType> {}
 }

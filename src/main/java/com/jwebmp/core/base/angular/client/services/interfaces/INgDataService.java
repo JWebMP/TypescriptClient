@@ -26,10 +26,8 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportReference(value = "BehaviorSubject, Observable, Subject, Subscription", reference = "rxjs")
 @NgImportReference(value = "bufferTime", reference = "rxjs")
 @NgImportReference(value = "v4 as uuidv4", reference = "uuid")
-
 @NgDataTypeReference(value = DynamicData.class, primary = false)
 @NgComponentReference(EventBusService.class)
-
 @NgOnDestroy("""
         \t
                 console.log(`Cleaning up listener for: ${this.listenerName} with handler ID: ${this.handlerId}`);
@@ -42,7 +40,6 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
         get data(): Observable<DynamicData | undefined> {
                 return this.dataListener;
             }""")
-
 @NgMethod("""
         \t
             private generateHandlerId(): string {
@@ -53,16 +50,13 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
         \t
                 // Generate a unique handler ID
                 this.handlerId = this.generateHandlerId();
-        
-        """)
 
+        """)
 @NgConstructorBody("""
         this.dataListener = this.eventBusService.listen(this.listenerName, this.handlerId);
         """)
-
 @NgField("private readonly dataListener :  Observable<DynamicData | undefined>;")
 @NgField("private readonly handlerId: string; // A unique handler ID for this listener")
-
 @NgConstructorBody("""
         \t
                 this.subscription = this.dataListener.subscribe(
@@ -70,7 +64,6 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                     (error) => console.error(` Error listening on ${this.listenerName}:`, error)
                 );
         """)
-
 @NgMethod("""
         \t
             private handleIncomingData(data: DynamicData | undefined): void {
@@ -82,38 +75,30 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
                     console.warn(`Received empty data for ${this.listenerName}`);
                 }
             }
-        
-        """)
 
+        """)
 @NgImportReference(value = "OnDestroy", reference = "@angular/core")
-public interface INgDataService<J extends INgDataService<J>> extends IComponent<J>
-{
+public interface INgDataService<J extends INgDataService<J>> extends IComponent<J> {
     DynamicData getData(AjaxCall<?> call, AjaxResponse<?> response);
 
-    default void receiveData(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-    }
+    default void receiveData(AjaxCall<?> call, AjaxResponse<?> response) {}
 
     @Override
-    default List<String> interfaces()
-    {
+    default List<String> interfaces() {
         List<String> out = IComponent.super.interfaces();
         out.add("OnDestroy");
         //	out.add("OnInit");
         return out;
     }
 
-    default boolean checkDataIsArray()
-    {
+    default boolean checkDataIsArray() {
         return false;
     }
 
     @Override
-    default List<String> methods()
-    {
+    default List<String> methods() {
         List<String> methods = IComponent.super.methods();
-        if (methods == null)
-        {
+        if (methods == null) {
             methods = new ArrayList<>();
         }
 
@@ -151,38 +136,34 @@ public interface INgDataService<J extends INgDataService<J>> extends IComponent<
                      }
                 """);
 
-
         return methods;
     }
 
     @Override
-    default List<NgConstructorParameter> getAllConstructorParameters()
-    {
+    default List<NgConstructorParameter> getAllConstructorParameters() {
         var s = IComponent.super.getAllConstructorParameters();
         AnnotationHelper ah = IGuiceContext.get(AnnotationHelper.class);
         var compRefs = ah.getAnnotationFromClass(getClass(), NgComponentReference.class);
-        for (NgComponentReference compRef : compRefs)
-        {
+        for (NgComponentReference compRef : compRefs) {
             var reference = compRef.value();
-            if (reference.isAnnotationPresent(NgProvider.class))
-            {
-                s.add(AnnotationUtils.getNgConstructorParameter("public " + AnnotationUtils.getTsVarName(reference) + " : " + AnnotationUtils.getTsFilename(reference),
-																																																																compRef.onParent(),compRef.onSelf(),compRef.onParent())
-																);
+            if (reference.isAnnotationPresent(NgProvider.class)) {
+                s.add(AnnotationUtils.getNgConstructorParameter(
+                        "public " + AnnotationUtils.getTsVarName(reference) + " : "
+                                + AnnotationUtils.getTsFilename(reference),
+                        compRef.onParent(),
+                        compRef.onSelf(),
+                        compRef.onParent()));
             }
         }
         return s;
     }
 
     @Override
-    default List<String> constructorBody()
-    {
+    default List<String> constructorBody() {
         List<String> strings = IComponent.super.constructorBody();
-        if (getClass().isAnnotationPresent(NgDataService.class))
-        {
+        if (getClass().isAnnotationPresent(NgDataService.class)) {
             NgDataService dataService = getClass().getAnnotation(NgDataService.class);
-            if (dataService.fetchOnCreate())
-            {
+            if (dataService.fetchOnCreate()) {
                 strings.add("this.fetchData();\n");
             }
         }
@@ -190,37 +171,31 @@ public interface INgDataService<J extends INgDataService<J>> extends IComponent<
     }
 
     @Override
-    default List<String> fields()
-    {
+    default List<String> fields() {
         List<String> fields = IComponent.super.fields();
         NgDataService dService = IGuiceContext.get(AnnotationHelper.class)
-                                              .getAnnotationFromClass(getClass(), NgDataService.class)
-                                              .get(0);
+                .getAnnotationFromClass(getClass(), NgDataService.class)
+                .get(0);
 
-        var dtReferences = IGuiceContext.get(AnnotationHelper.class)
-                                        .getAnnotationFromClass(getClass(), NgDataTypeReference.class);
-        if (dtReferences.isEmpty())
-        {
+        var dtReferences =
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgDataTypeReference.class);
+        if (dtReferences.isEmpty()) {
             fields.add("readonly dataSubject : BehaviorSubject<any> = new BehaviorSubject<any>(undefined);");
-        }
-        else
-        {
+        } else {
             var firstReference = dtReferences.stream()
-                                             .filter(NgDataTypeReference::primary)
-                                             .findFirst()
-                                             .orElse(null);
+                    .filter(NgDataTypeReference::primary)
+                    .findFirst()
+                    .orElse(null);
 
-            if (firstReference == null || firstReference.value() == null || firstReference.value()
-                                                                                          .getSimpleName() == null)
-            {
+            if (firstReference == null
+                    || firstReference.value() == null
+                    || firstReference.value().getSimpleName() == null) {
                 fields.add("readonly dataSubject : BehaviorSubject<any> = new BehaviorSubject<any>(undefined);");
-            }
-            else
-            {
-                var name = firstReference.value()
-                                         .getSimpleName();
+            } else {
+                var name = firstReference.value().getSimpleName();
 
-                fields.add("readonly dataSubject : BehaviorSubject<" + name + " | undefined> = new BehaviorSubject<" + name + " | undefined>(undefined);");
+                fields.add("readonly dataSubject : BehaviorSubject<" + name + " | undefined> = new BehaviorSubject<"
+                        + name + " | undefined>(undefined);");
             }
         }
 
@@ -231,75 +206,55 @@ public interface INgDataService<J extends INgDataService<J>> extends IComponent<
         return fields;
     }
 
-    default boolean buffer()
-    {
+    default boolean buffer() {
         return false;
     }
 
-    default int bufferTime()
-    {
+    default int bufferTime() {
         return 100;
     }
 
-    default boolean takeLast()
-    {
+    default boolean takeLast() {
         return false;
     }
 
-    default int takeLastCount()
-    {
+    default int takeLastCount() {
         return 100;
     }
 
-    default String providedIn()
-    {
+    default String providedIn() {
         return "any";
     }
 
     @Override
-    default List<String> decorators()
-    {
+    default List<String> decorators() {
         List<String> out = IComponent.super.decorators();
-        out.add("@Injectable({\n" +
-                "  providedIn: '" + providedIn() + "'\n" +
-                "})");
+        out.add("@Injectable({\n" + "  providedIn: '" + providedIn() + "'\n" + "})");
         return out;
     }
 
     @Override
-    default String renderOnDestroyMethod()
-    {
+    default String renderOnDestroyMethod() {
         StringBuilder out = new StringBuilder(IComponent.super.renderOnDestroyMethod());
         out.append("ngOnDestroy() {\n");
-        for (String s : onDestroy())
-        {
-            out.append("\t")
-               .append(s)
-               .append("\n");
+        for (String s : onDestroy()) {
+            out.append("\t").append(s).append("\n");
         }
-        List<NgOnDestroy> fInit = IGuiceContext.get(AnnotationHelper.class)
-                                               .getAnnotationFromClass(getClass(), NgOnDestroy.class);
+        List<NgOnDestroy> fInit =
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgOnDestroy.class);
         fInit.sort(Comparator.comparingInt(NgOnDestroy::sortOrder));
         Set<String> outs = new LinkedHashSet<>();
-        if (!fInit.isEmpty())
-        {
-            for (NgOnDestroy ngField : fInit)
-            {
-                outs.add(ngField.value()
-                                .trim());
+        if (!fInit.isEmpty()) {
+            for (NgOnDestroy ngField : fInit) {
+                outs.add(ngField.value().trim());
             }
         }
         StringBuilder fInitOut = new StringBuilder();
-        for (String s : outs)
-        {
-            fInitOut.append(s)
-                    .append("\n");
+        for (String s : outs) {
+            fInitOut.append(s).append("\n");
         }
-        out.append("\t")
-           .append(fInitOut)
-           .append("\n");
+        out.append("\t").append(fInitOut).append("\n");
         out.append("}\n");
         return out.toString();
     }
-
 }

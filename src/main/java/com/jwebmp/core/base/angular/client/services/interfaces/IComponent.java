@@ -72,20 +72,18 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
 
     default List<NgField> getAllFields() {
         List<NgField> out = new ArrayList<>();
-        for (NgField annotation : IGuiceContext.get(AnnotationHelper.class)
-                                               .getAnnotationFromClass(getClass(), NgField.class)) {
+        for (NgField annotation :
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgField.class)) {
             if (annotation.onSelf()) {
                 out.add(annotation);
             }
         }
 
-
         for (NgComponentReference annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                            .getAnnotationFromClass(getClass(),
-                                                                                    NgComponentReference.class)) {
+                .getAnnotationFromClass(getClass(), NgComponentReference.class)) {
             Class<?> reference = annotation.value();
-            for (NgField ngField : IGuiceContext.get(AnnotationHelper.class)
-                                                .getAnnotationFromClass(reference, NgField.class)) {
+            for (NgField ngField :
+                    IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(reference, NgField.class)) {
                 if (ngField.onParent()) {
                     out.add(ngField);
                 }
@@ -106,30 +104,27 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
     default List<NgConstructorParameter> getAllConstructorParameters() {
         List<NgConstructorParameter> out = new ArrayList<>();
 
-        for (NgConstructorParameter annotation : IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(
-                getClass(),
-                NgConstructorParameter.class)) {
+        for (NgConstructorParameter annotation : IGuiceContext.get(AnnotationHelper.class)
+                .getAnnotationFromClass(getClass(), NgConstructorParameter.class)) {
             if (annotation.onSelf()) {
                 out.add(annotation);
             }
         }
 
-        //check references for constructor parameters with onParent
+        // check references for constructor parameters with onParent
         for (NgComponentReference annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                            .getAnnotationFromClass(getClass(),
-                                                                                    NgComponentReference.class)) {
+                .getAnnotationFromClass(getClass(), NgComponentReference.class)) {
             Class<?> reference = annotation.value();
-            for (NgConstructorParameter ngParam : IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(
-                    reference,
-                    NgConstructorParameter.class)) {
+            for (NgConstructorParameter ngParam : IGuiceContext.get(AnnotationHelper.class)
+                    .getAnnotationFromClass(reference, NgConstructorParameter.class)) {
                 if (ngParam.onParent()) {
                     out.add(ngParam);
                 }
             }
         }
 
-        List<NgGlobalConstructorParameter> allGlobals = IGuiceContext.get(AnnotationHelper.class)
-                                                                     .getGlobalAnnotations(NgGlobalConstructorParameter.class);
+        List<NgGlobalConstructorParameter> allGlobals =
+                IGuiceContext.get(AnnotationHelper.class).getGlobalAnnotations(NgGlobalConstructorParameter.class);
         for (NgGlobalConstructorParameter global : allGlobals) {
             NgConstructorParameter param = getNgConstructorParameter(global.value(), false, true, false);
             out.add(param);
@@ -139,8 +134,8 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
             out.add(getNgConstructorParameter(constructorParameter, false, true, false));
         }
 
-        Set<OnGetAllConstructorParameters> interceptors = IGuiceContext.loaderToSet(ServiceLoader.load(
-                OnGetAllConstructorParameters.class));
+        Set<OnGetAllConstructorParameters> interceptors =
+                IGuiceContext.loaderToSet(ServiceLoader.load(OnGetAllConstructorParameters.class));
         for (OnGetAllConstructorParameters interceptor : interceptors) {
             interceptor.perform(out, this);
         }
@@ -150,21 +145,19 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
 
     default List<NgConstructorBody> getAllConstructorBodies() {
         List<NgConstructorBody> out = new ArrayList<>();
-        for (NgConstructorBody annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                         .getAnnotationFromClass(getClass(), NgConstructorBody.class)) {
+        for (NgConstructorBody annotation :
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgConstructorBody.class)) {
             if (annotation.onSelf()) {
                 out.add(annotation);
             }
         }
 
-        //check references for constructors needed
+        // check references for constructors needed
         for (NgComponentReference annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                            .getAnnotationFromClass(getClass(),
-                                                                                    NgComponentReference.class)) {
+                .getAnnotationFromClass(getClass(), NgComponentReference.class)) {
             Class<?> clazz = annotation.value();
-            for (NgConstructorBody ngConstructorBody : IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(
-                    clazz,
-                    NgConstructorBody.class)) {
+            for (NgConstructorBody ngConstructorBody :
+                    IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(clazz, NgConstructorBody.class)) {
                 if (ngConstructorBody.onParent()) {
                     out.add(ngConstructorBody);
                 }
@@ -175,8 +168,8 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
             out.add(getNgConstructorBody(body, false, true));
         }
 
-        Set<OnGetAllConstructorBodies> interceptors = IGuiceContext.loaderToSet(ServiceLoader.load(
-                OnGetAllConstructorBodies.class));
+        Set<OnGetAllConstructorBodies> interceptors =
+                IGuiceContext.loaderToSet(ServiceLoader.load(OnGetAllConstructorBodies.class));
         for (OnGetAllConstructorBodies interceptor : interceptors) {
             interceptor.perform(out, this);
         }
@@ -186,18 +179,17 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
 
     default List<NgSignal> getAllSignals() {
         List<NgSignal> out = new ArrayList<>();
-        for (NgSignal annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                .getAnnotationFromClass(getClass(), NgSignal.class)) {
+        for (NgSignal annotation :
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgSignal.class)) {
             if (annotation.onSelf()) {
                 out.add(annotation);
             }
         }
         for (NgComponentReference annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                            .getAnnotationFromClass(getClass(),
-                                                                                    NgComponentReference.class)) {
+                .getAnnotationFromClass(getClass(), NgComponentReference.class)) {
             Class<?> reference = annotation.value();
-            for (NgSignal ngField : IGuiceContext.get(AnnotationHelper.class)
-                                                 .getAnnotationFromClass(reference, NgSignal.class)) {
+            for (NgSignal ngField :
+                    IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(reference, NgSignal.class)) {
                 if (ngField.onParent()) {
                     out.add(ngField);
                 }
@@ -206,25 +198,24 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
         return out;
     }
 
-    //***************************************************************************************
-    //***************************************************************************************
+    // ***************************************************************************************
+    // ***************************************************************************************
     // Renderers
-    //***************************************************************************************
+    // ***************************************************************************************
 
     default List<NgMethod> renderAllMethods() {
         List<NgMethod> out = new ArrayList<>();
-        for (NgMethod annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                .getAnnotationFromClass(getClass(), NgMethod.class)) {
+        for (NgMethod annotation :
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgMethod.class)) {
             if (annotation.onSelf()) {
                 out.add(annotation);
             }
         }
         for (NgComponentReference annotation : IGuiceContext.get(AnnotationHelper.class)
-                                                            .getAnnotationFromClass(getClass(),
-                                                                                    NgComponentReference.class)) {
+                .getAnnotationFromClass(getClass(), NgComponentReference.class)) {
             Class<?> reference = annotation.value();
-            for (NgMethod ngMethod : IGuiceContext.get(AnnotationHelper.class)
-                                                  .getAnnotationFromClass(reference, NgMethod.class)) {
+            for (NgMethod ngMethod :
+                    IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(reference, NgMethod.class)) {
                 if (ngMethod.onParent()) {
                     out.add(ngMethod);
                 }
@@ -254,7 +245,7 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
         refs = clean(refs);
         refs.forEach((ref) -> {
             String refString = ref.reference();
-            //refString = ImportsStatementsComponent.removeFirstParentDirectoryAsString(refString.replace('\\', '/'));
+            // refString = ImportsStatementsComponent.removeFirstParentDirectoryAsString(refString.replace('\\', '/'));
             if (ref.direct()) {
                 sb.append(String.format(importDirectString, ref.value()));
             } else if (!ref.value().startsWith("!")) {
@@ -269,7 +260,8 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
     default StringBuilder renderClassTs() {
         StringBuilder out = new StringBuilder();
         out.append(renderImports());
-        @SuppressWarnings("unchecked") J component = (J) this;
+        @SuppressWarnings("unchecked")
+        J component = (J) this;
 
         if (!Strings.isNullOrEmpty(component.renderBeforeClass())) {
             out.append(component.renderBeforeClass());
@@ -296,8 +288,8 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
         StringBuilder out = new StringBuilder();
         out.append(exportsClass() ? "export " : "");
 
-        List<NgDataType> cType = IGuiceContext.get(AnnotationHelper.class)
-                                              .getAnnotationFromClass(getClass(), NgDataType.class);
+        List<NgDataType> cType =
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgDataType.class);
         if (!cType.isEmpty()) {
             out.append(cType.getFirst().value().description()).append(" ");
             String functionName = cType.getFirst().name();
@@ -356,8 +348,8 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
     default StringBuilder renderInterfaces() {
         StringBuilder out = new StringBuilder();
         Set<String> ints = new HashSet<>(interfaces());
-        List<NgInterface> interfacs = IGuiceContext.get(AnnotationHelper.class)
-                                                   .getAnnotationFromClass(getClass(), NgInterface.class);
+        List<NgInterface> interfacs =
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgInterface.class);
         for (NgInterface interfac : interfacs) {
             if (interfac.onSelf()) {
                 ints.add(interfac.value());
@@ -404,7 +396,7 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
             out.append("\t").append(field).append("\n");
         }
 
-        //check for any fields on the component references
+        // check for any fields on the component references
         var refs = AnnotationUtils.getAnnotation(getClass(), NgComponentReference.class);
         if (refs != null) {
             for (NgComponentReference ref : refs) {
@@ -412,19 +404,16 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
                 if (INgProvider.class.isAssignableFrom(refClass)) {
                     var fields = AnnotationUtils.getAnnotation(refClass, NgField.class);
                     for (NgField field : fields) {
-                        if (field.onParent()) {
-
-                        }
+                        if (field.onParent()) {}
                     }
 
-                    //check for fields with onParent
+                    // check for fields with onParent
 
                 }
             }
-
         }
 
-        //ng output event emitter
+        // ng output event emitter
         return out;
     }
 
@@ -451,8 +440,9 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
                 continue;
             }
             String existing = byName.get(name);
-            if (existing == null || AnnotationUtils.constructorParameterVisibilityRank(value) > AnnotationUtils.constructorParameterVisibilityRank(
-                    existing)) {
+            if (existing == null
+                    || AnnotationUtils.constructorParameterVisibilityRank(value)
+                            > AnnotationUtils.constructorParameterVisibilityRank(existing)) {
                 byName.put(name, value);
             }
         }
@@ -488,7 +478,6 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
             out.append("\t").append(constructorBody).append("\n");
         }
 
-
         return out;
     }
 
@@ -498,8 +487,8 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
         String constructorParametersString = renderConstructorParameters().toString();
         String constructorBodyString = renderConstructorBody().toString();
 
-        if (!Strings.isNullOrEmpty(constructorParametersString.toString()) || !Strings.isNullOrEmpty(
-                constructorBodyString)) {
+        if (!Strings.isNullOrEmpty(constructorParametersString.toString())
+                || !Strings.isNullOrEmpty(constructorBodyString)) {
             out.append("\tconstructor( ");
             out.append(constructorParametersString);
             out.append(")\n");
@@ -550,7 +539,6 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
         return list;
     }
 
-
     default String renderOnInitMethod() {
         StringBuilder out = new StringBuilder();
         return out.toString();
@@ -561,9 +549,9 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
         return out.toString();
     }
 
-    //***********************************************************
+    // ***********************************************************
     // The lifecycle of angular objects
-    //***********************************************************
+    // ***********************************************************
 
     default List<String> onInit() {
         return new ArrayList<>();
@@ -605,5 +593,4 @@ public interface IComponent<J extends IComponent<J>> extends IDefaultService<J>,
         }
         return list;
     }
-
 }

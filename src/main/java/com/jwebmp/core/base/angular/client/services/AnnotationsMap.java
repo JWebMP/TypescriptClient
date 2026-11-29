@@ -24,52 +24,44 @@ import java.lang.annotation.Annotation;
 import java.util.*;
 
 @Log
-public class AnnotationsMap
-{
-/*
-    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngConfigs
-            = Map.of(
-            NgAsset.class, NgAssets.class,
-            NgScript.class, NgScripts.class,
-            NgStyleSheet.class, NgStyleSheets.class,
-            NgPolyfill.class, NgPolyfills.class
-    );
-*/
+public class AnnotationsMap {
+    /*
+        private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngConfigs
+                = Map.of(
+                NgAsset.class, NgAssets.class,
+                NgScript.class, NgScripts.class,
+                NgStyleSheet.class, NgStyleSheets.class,
+                NgPolyfill.class, NgPolyfills.class
+        );
+    */
 
-    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngLifeCycleEvent
-            = Map.of(
+    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngLifeCycleEvent = Map.of(
             NgOnDestroy.class, NgOnDestroys.class,
             NgOnInit.class, NgOnInits.class,
             NgAfterViewInit.class, NgAfterViewInits.class,
             NgAfterViewChecked.class, NgAfterViewCheckeds.class,
             NgAfterContentInit.class, NgAfterContentInits.class,
-            NgAfterContentChecked.class, NgAfterContentCheckeds.class
-    );
+            NgAfterContentChecked.class, NgAfterContentCheckeds.class);
 
-    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngComponents
-            = Map.of(
+    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngComponents = Map.of(
             NgInput.class, NgInputs.class,
             NgComponentTagAttribute.class, NgComponentTagAttributes.class,
             NgOutput.class, NgOutputs.class,
             NgGlobalComponentConstructorParameter.class, NgGlobalComponentConstructorParameters.class,
             NgGlobalConstructorParameter.class, NgGlobalConstructorParameters.class,
             NgGlobalComponentImportReference.class, NgGlobalComponentImportReferences.class,
-            NgRestClient.class, NgRestClients.class
-    );
+            NgRestClient.class, NgRestClients.class);
 
-    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngGlobals
-            = Map.of(
+    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngGlobals = Map.of(
             NgGlobalComponentConstructorParameter.class, NgGlobalComponentConstructorParameters.class,
             NgGlobalConstructorParameter.class, NgGlobalConstructorParameters.class,
             NgGlobalComponentImportReference.class, NgGlobalComponentImportReferences.class,
             NgAsset.class, NgAssets.class,
             NgScript.class, NgScripts.class,
             NgStyleSheet.class, NgStyleSheets.class,
-            NgPolyfill.class, NgPolyfills.class
-    );
+            NgPolyfill.class, NgPolyfills.class);
 
-    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngBootConfigs
-            = Map.of(
+    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngBootConfigs = Map.of(
             NgBootDeclaration.class, NgBootDeclarations.class,
             NgBootModuleImport.class, NgBootModuleImports.class,
             NgBootImportReference.class, NgBootImportReferences.class,
@@ -79,11 +71,9 @@ public class AnnotationsMap
             NgBootConstructorBody.class, NgBootConstructorBodys.class,
             NgBootConstructorParameter.class, NgBootConstructorParameters.class,
             NgBootGlobalField.class, NgBootGlobalFields.class,
-            NgBootModuleSchema.class, NgBootModuleSchemas.class
-    );
+            NgBootModuleSchema.class, NgBootModuleSchemas.class);
 
-    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngReferences
-            = Map.of(
+    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngReferences = Map.of(
             NgComponentReference.class, NgComponentReferences.class,
             NgImportProvider.class, NgImportProviders.class,
             NgImportModule.class, NgImportModules.class,
@@ -91,10 +81,8 @@ public class AnnotationsMap
             NgDataTypeReference.class, NgDataTypeReferences.class,
             NgComponentTagAttribute.class, NgComponentTagAttributes.class,
             NgSignalComputed.class, NgSignalComputeds.class,
-            NgSignalEffect.class, NgSignalEffects.class
-    );
-    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngClassStructures
-            = Map.of(
+            NgSignalEffect.class, NgSignalEffects.class);
+    private static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngClassStructures = Map.of(
             NgConstructorBody.class, NgConstructorBodys.class,
             NgConstructorParameter.class, NgConstructorParameters.class,
             NgField.class, NgFields.class,
@@ -104,14 +92,12 @@ public class AnnotationsMap
             NgValidator.class, NgValidators.class,
             NgInject.class, NgInjects.class,
             NgModel.class, NgModels.class,
-            NgSignal.class, NgSignals.class
-    );
+            NgSignal.class, NgSignals.class);
 
     public static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngAllMultiples = new HashMap<>();
     public static final Map<Class<? extends Annotation>, Class<? extends Annotation>> ngAllGlobals = new HashMap<>();
 
-    static
-    {
+    static {
         //   ngAllMultiples.putAll(ngConfigs);
         ngAllMultiples.putAll(ngLifeCycleEvent);
         ngAllMultiples.putAll(ngReferences);
@@ -123,8 +109,7 @@ public class AnnotationsMap
         ngAllGlobals.putAll(ngBootConfigs);
     }
 
-    public static final List<Class<? extends Annotation>> annotations
-            = List.of(
+    public static final List<Class<? extends Annotation>> annotations = List.of(
             NgAsset.class,
             NgScript.class,
             NgStyleSheet.class,
@@ -162,67 +147,49 @@ public class AnnotationsMap
             NgRoutable.class,
             NgRouteData.class,
             NgRestClient.class,
-
             NgOnInit.class,
             NgOnDestroy.class,
             NgAfterViewInit.class,
             NgAfterViewChecked.class,
             NgAfterContentInit.class,
             NgAfterContentChecked.class,
-
             NgInput.class,
             NgComponentTagAttribute.class,
             NgOutput.class,
-
             NgGlobalConstructorParameter.class,
             NgGlobalComponentConstructorParameter.class,
             NgGlobalComponentImportReference.class,
-
             NgValidator.class,
-
             NgInject.class,
             NgModel.class,
-
             NgSignal.class,
             NgSignalComputed.class,
-            NgSignalEffect.class
-    );
+            NgSignalEffect.class);
 
-
-    public static Set<Class<?>> loadAllClasses()
-    {
+    public static Set<Class<?>> loadAllClasses() {
         Set<Class<?>> allAffectedClasses = new HashSet<>();
         ScanResult scanResult = Discovery.scanResult();
-        if (scanResult == null)
-        {
+        if (scanResult == null) {
             Set<Class<? extends Annotation>> relevantAnnotations = new HashSet<>(annotations);
             relevantAnnotations.addAll(ngAllMultiples.values());
-            for (Class<?> type : Discovery.registeredClasses())
-            {
-                if (Arrays.stream(type.getAnnotations()).anyMatch(a -> relevantAnnotations.contains(a.annotationType())))
-                {
+            for (Class<?> type : Discovery.registeredClasses()) {
+                if (Arrays.stream(type.getAnnotations())
+                        .anyMatch(a -> relevantAnnotations.contains(a.annotationType()))) {
                     allAffectedClasses.add(type);
                 }
             }
             return allAffectedClasses;
         }
-        for (Class<? extends Annotation> annotation : annotations)
-        {
-            for (ClassInfo allClass : scanResult
-                    .getClassesWithAnnotation(annotation))
-            {
+        for (Class<? extends Annotation> annotation : annotations) {
+            for (ClassInfo allClass : scanResult.getClassesWithAnnotation(annotation)) {
                 allAffectedClasses.add(ClassLoading.loadClass(allClass));
             }
         }
-        for (Class<? extends Annotation> annotation : ngAllMultiples.values())
-        {
-            for (ClassInfo allClass : scanResult
-                    .getClassesWithAnnotation(annotation))
-            {
+        for (Class<? extends Annotation> annotation : ngAllMultiples.values()) {
+            for (ClassInfo allClass : scanResult.getClassesWithAnnotation(annotation)) {
                 allAffectedClasses.add(ClassLoading.loadClass(allClass));
             }
         }
         return allAffectedClasses;
     }
-
 }

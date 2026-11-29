@@ -34,11 +34,9 @@ import java.util.List;
             this.currentLocale.set(this.defaultLocale);
         }
         """)
-public class LocaleService implements INgProvider<LocaleService>
-{
+public class LocaleService implements INgProvider<LocaleService> {
     @Override
-    public List<String> decorators()
-    {
+    public List<String> decorators() {
         List<String> out = INgProvider.super.decorators();
         out.add("@Injectable({providedIn: 'root'})");
         return out;

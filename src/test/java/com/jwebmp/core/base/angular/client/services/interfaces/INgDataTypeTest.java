@@ -11,7 +11,8 @@ public class INgDataTypeTest {
     static class TestClass implements INgDataType<TestClass> {
         public List<String> simpleList;
         public List<com.jwebmp.core.base.angular.client.services.interfaces.INgDataTypeTest.NestedClass<?>> nestedList;
-        public List<com.jwebmp.core.base.angular.client.services.interfaces.INgDataTypeTest.NestedClass<String>> nestedListWithString;
+        public List<com.jwebmp.core.base.angular.client.services.interfaces.INgDataTypeTest.NestedClass<String>>
+                nestedListWithString;
     }
 
     static class NestedClass<T> {}
@@ -62,7 +63,7 @@ public class INgDataTypeTest {
     @Test
     public void testGetGenericTypeForField() throws NoSuchFieldException {
         TestClass testObj = new TestClass();
-        
+
         Field simpleField = TestClass.class.getField("simpleList");
         Class simpleType = testObj.getGenericTypeForField(simpleField);
         assertEquals(String.class, simpleType);

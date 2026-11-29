@@ -13,8 +13,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgApp
-{
+public @interface NgApp {
     /**
      * The boot module to call from the angular app
      *
@@ -36,5 +35,4 @@ public @interface NgApp
      * Overrides for angular.json's build.configurations.development.
      */
     NgBuildConfiguration development() default @NgBuildConfiguration;
-
 }

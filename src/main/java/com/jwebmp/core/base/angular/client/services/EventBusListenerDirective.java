@@ -13,21 +13,18 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgDirective;
 import java.util.List;
 
 @NgDirective(value = "[appEventBusListener]", standalone = true)
-
 @NgImportReference(value = "Injectable", reference = "@angular/core")
 @NgImportReference(value = "Input", reference = "@angular/core")
 @NgImportReference(value = "inject", reference = "@angular/core", onParent = true)
-
 @NgField("""
           @Input() appEventBusListener!: string | string[]; // The EventBus address(es) to listen on.
           @Input() appEventHandler?: (message: any, address: string) => void; // Optional: Custom handler for incoming messages.
-        
-          private registeredAddresses: string[] = [] // Tracks addresses managed by this directive.
-        
-          private registeredHandlers: { address: string; handlerId: string }[] = []; // Tracks registered handler IDs
-        
-        """)
 
+          private registeredAddresses: string[] = [] // Tracks addresses managed by this directive.
+
+          private registeredHandlers: { address: string; handlerId: string }[] = []; // Tracks registered handler IDs
+
+        """)
 @NgOnInit("""
               // Validate and normalize `appEventBusListener` input.
               const addresses = this.parseAddresses(this.appEventBusListener);
@@ -35,17 +32,17 @@ import java.util.List;
                   console.warn('[EventBusListenerDirective] No valid addresses provided to appEventBusListener.');
                   return;
               }
-        
+
               // Register listeners for all addresses
               addresses.forEach((address) => {
                   // Generate a unique handler ID for the current address
                   const handlerId = Math.random().toString(36).substr(2, 9);
-        
+
                   // Register the listener on the EventBus and handle messages
                   this.eventBusService.listen(address, handlerId).subscribe((message) => {
                       this.processMessage(address, message);
                   });
-        
+
                   // Keep track of the address and handler ID for cleanup
                   this.registeredHandlers.push({ address, handlerId });
               });
@@ -61,7 +58,7 @@ import java.util.List;
                         // If input is already an array, return it (filter out empty or invalid values).
                         return input.filter((address) => address && address.trim() !== '');
                     }
-        
+
                     if (typeof input === 'string') {
                         // Handle stringified array format: "['String1', 'String2']"
                         if (input.startsWith("[") && input.endsWith("]")) {
@@ -74,7 +71,7 @@ import java.util.List;
                                 console.warn(`[parseAddresses] Failed to parse stringified array: "${input}". Falling back.`);
                             }
                         }
-        
+
                         // Handle comma-separated values: "SingleListenerAddress,SecondAddress"
                         if (input.includes(',')) {
                             return input
@@ -82,16 +79,15 @@ import java.util.List;
                                 .map((address) => address.trim()) // Remove extra spaces.
                                 .filter((address) => address !== ''); // Filter empty values.
                         }
-        
+
                         // Otherwise, treat it as a single string address.
                         return [input.trim()];
                     }
-        
+
                     // Unsupported input type, return an empty array.
                     return [];
                 }
         """)
-
 @NgOnDestroy("""
         // Unregister all handlers tracked by this directive
             this.registeredHandlers.forEach(({ address, handlerId }) => {
@@ -99,9 +95,8 @@ import java.util.List;
                 this.eventBusService.unregisterListener(address, handlerId);
             });
             this.registeredHandlers = [];
-        
-        """)
 
+        """)
 @NgMethod("""
             /**
              * Process incoming EventBus messages.
@@ -117,9 +112,8 @@ import java.util.List;
                 this.appEventHandler(message.data, address);
               }
             }
-        
-        """)
 
+        """)
 @NgMethod("""
         processResult(response: any) {
                if (response.localStorage) {
@@ -146,11 +140,8 @@ import java.util.List;
                    }
                }
            }""")
-
 @NgComponentReference(EventBusService.class)
 @NgComponentReference(value = ContextIdService.class)
 @NgConstructorParameter("private router: Router")
 @NgImportReference(value = "RouterModule, ParamMap,Router", reference = "@angular/router")
-public class EventBusListenerDirective implements INgDirective<EventBusListenerDirective> {
-
-}
+public class EventBusListenerDirective implements INgDirective<EventBusListenerDirective> {}

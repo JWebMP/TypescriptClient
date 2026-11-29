@@ -9,7 +9,6 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgGlobalComponentConstructorParameters.class)
 @Inherited
-public @interface NgGlobalComponentConstructorParameter
-{
-	String value();
+public @interface NgGlobalComponentConstructorParameter {
+    String value();
 }

@@ -6,7 +6,6 @@ import com.jwebmp.core.base.angular.client.annotations.structures.*;
 import java.util.*;
 
 @FunctionalInterface
-public interface OnGetAllFields extends IDefaultService<OnGetAllFields>
-{
-	void perform(List<NgField> allParameters, Object instance);
+public interface OnGetAllFields extends IDefaultService<OnGetAllFields> {
+    void perform(List<NgField> allParameters, Object instance);
 }

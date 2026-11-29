@@ -12,8 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Retention(RUNTIME)
 @Repeatable(NgConstructorParameters.class)
 @Inherited
-public @interface NgConstructorParameter
-{
+public @interface NgConstructorParameter {
     String value();
 
     boolean onParent() default false;

@@ -10,8 +10,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  */
 @Target({})
 @Retention(RUNTIME)
-public @interface NgBuildConfiguration
-{
+public @interface NgBuildConfiguration {
     /**
      * Replaces matching budgets (type and name), appending new ones.
      */
@@ -37,13 +36,17 @@ public @interface NgBuildConfiguration
      */
     String optionsJson() default "{}";
 
-    enum BooleanOption
-    {
-        DEFAULT, TRUE, FALSE
+    enum BooleanOption {
+        DEFAULT,
+        TRUE,
+        FALSE
     }
 
-    enum OutputHashing
-    {
-        DEFAULT, NONE, ALL, MEDIA, BUNDLES
+    enum OutputHashing {
+        DEFAULT,
+        NONE,
+        ALL,
+        MEDIA,
+        BUNDLES
     }
 }

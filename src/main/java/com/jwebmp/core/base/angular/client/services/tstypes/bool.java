@@ -6,6 +6,4 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgDataType;
 
 @NgIgnoreImportReference
 @NgDataType(name = "boolean")
-public class bool implements INgDataType<bool>
-{
-}
+public class bool implements INgDataType<bool> {}

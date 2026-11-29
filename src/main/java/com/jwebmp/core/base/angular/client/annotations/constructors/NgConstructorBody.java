@@ -9,10 +9,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgConstructorBodys.class)
 @Inherited
-public @interface NgConstructorBody
-{
-	String value();
-	
-	boolean onParent() default false;
-	boolean onSelf() default true;
+public @interface NgConstructorBody {
+    String value();
+
+    boolean onParent() default false;
+
+    boolean onSelf() default true;
 }

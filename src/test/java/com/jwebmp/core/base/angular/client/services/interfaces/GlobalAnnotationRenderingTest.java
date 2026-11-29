@@ -11,49 +11,39 @@ import static org.junit.jupiter.api.Assertions.*;
  * Tests that NgGlobal* annotations are correctly declared and their values accessible.
  * These annotations are global — they apply to ALL components without onParent/onSelf.
  */
-class GlobalAnnotationRenderingTest
-{
+class GlobalAnnotationRenderingTest {
     @NgGlobalConstructorParameter("private globalService: GlobalService")
     @NgGlobalConstructorParameter("private anotherGlobal: AnotherService")
-    static class GlobalConstructorParamProvider
-    {
-    }
+    static class GlobalConstructorParamProvider {}
 
     @NgGlobalComponentConstructorParameter("private componentGlobal: ComponentGlobalService")
-    static class GlobalComponentConstructorParamProvider
-    {
-    }
+    static class GlobalComponentConstructorParamProvider {}
 
     @NgGlobalComponentImportReference(value = "GlobalUtil", reference = "@app/utils")
     @NgGlobalComponentImportReference(value = "SharedModule", reference = "@app/shared")
-    static class GlobalImportRefProvider
-    {
-    }
+    static class GlobalImportRefProvider {}
 
     // ═══════════════════════════════════════════════════════════════════════════
     // NgGlobalConstructorParameter tests
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testGlobalConstructorParameterDiscovery()
-    {
-        NgGlobalConstructorParameter[] params = GlobalConstructorParamProvider.class
-                .getAnnotationsByType(NgGlobalConstructorParameter.class);
+    void testGlobalConstructorParameterDiscovery() {
+        NgGlobalConstructorParameter[] params =
+                GlobalConstructorParamProvider.class.getAnnotationsByType(NgGlobalConstructorParameter.class);
         assertEquals(2, params.length);
         assertEquals("private globalService: GlobalService", params[0].value());
         assertEquals("private anotherGlobal: AnotherService", params[1].value());
     }
 
     @Test
-    void testGlobalConstructorParameterRendersAsConstructorParam()
-    {
-        NgGlobalConstructorParameter[] params = GlobalConstructorParamProvider.class
-                .getAnnotationsByType(NgGlobalConstructorParameter.class);
+    void testGlobalConstructorParameterRendersAsConstructorParam() {
+        NgGlobalConstructorParameter[] params =
+                GlobalConstructorParamProvider.class.getAnnotationsByType(NgGlobalConstructorParameter.class);
 
         // Simulates how IComponent.getAllConstructorParameters() converts globals
         StringBuilder constructorOutput = new StringBuilder("constructor(");
-        for (int i = 0; i < params.length; i++)
-        {
+        for (int i = 0; i < params.length; i++) {
             if (i > 0) constructorOutput.append(", ");
             constructorOutput.append(params[i].value());
         }
@@ -71,19 +61,19 @@ class GlobalAnnotationRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testGlobalComponentConstructorParameterDiscovery()
-    {
-        NgGlobalComponentConstructorParameter[] params = GlobalComponentConstructorParamProvider.class
-                .getAnnotationsByType(NgGlobalComponentConstructorParameter.class);
+    void testGlobalComponentConstructorParameterDiscovery() {
+        NgGlobalComponentConstructorParameter[] params =
+                GlobalComponentConstructorParamProvider.class.getAnnotationsByType(
+                        NgGlobalComponentConstructorParameter.class);
         assertEquals(1, params.length);
         assertEquals("private componentGlobal: ComponentGlobalService", params[0].value());
     }
 
     @Test
-    void testGlobalComponentConstructorParameterRendersAsConstructorParam()
-    {
-        NgGlobalComponentConstructorParameter[] params = GlobalComponentConstructorParamProvider.class
-                .getAnnotationsByType(NgGlobalComponentConstructorParameter.class);
+    void testGlobalComponentConstructorParameterRendersAsConstructorParam() {
+        NgGlobalComponentConstructorParameter[] params =
+                GlobalComponentConstructorParamProvider.class.getAnnotationsByType(
+                        NgGlobalComponentConstructorParameter.class);
 
         StringBuilder constructorOutput = new StringBuilder("constructor(");
         constructorOutput.append(params[0].value());
@@ -98,10 +88,9 @@ class GlobalAnnotationRenderingTest
     // ═══════════════════════════════════════════════════════════════════════════
 
     @Test
-    void testGlobalComponentImportReferenceDiscovery()
-    {
-        NgGlobalComponentImportReference[] refs = GlobalImportRefProvider.class
-                .getAnnotationsByType(NgGlobalComponentImportReference.class);
+    void testGlobalComponentImportReferenceDiscovery() {
+        NgGlobalComponentImportReference[] refs =
+                GlobalImportRefProvider.class.getAnnotationsByType(NgGlobalComponentImportReference.class);
         assertEquals(2, refs.length);
         assertEquals("GlobalUtil", refs[0].value());
         assertEquals("@app/utils", refs[0].reference());
@@ -110,19 +99,18 @@ class GlobalAnnotationRenderingTest
     }
 
     @Test
-    void testGlobalComponentImportReferenceRendersAsImport()
-    {
-        NgGlobalComponentImportReference[] refs = GlobalImportRefProvider.class
-                .getAnnotationsByType(NgGlobalComponentImportReference.class);
+    void testGlobalComponentImportReferenceRendersAsImport() {
+        NgGlobalComponentImportReference[] refs =
+                GlobalImportRefProvider.class.getAnnotationsByType(NgGlobalComponentImportReference.class);
 
         StringBuilder importOutput = new StringBuilder();
-        for (NgGlobalComponentImportReference ref : refs)
-        {
-            importOutput.append("import {")
-                        .append(ref.value())
-                        .append("} from '")
-                        .append(ref.reference())
-                        .append("';\n");
+        for (NgGlobalComponentImportReference ref : refs) {
+            importOutput
+                    .append("import {")
+                    .append(ref.value())
+                    .append("} from '")
+                    .append(ref.reference())
+                    .append("';\n");
         }
 
         String result = importOutput.toString();
@@ -131,39 +119,28 @@ class GlobalAnnotationRenderingTest
     }
 
     @Test
-    void testGlobalAnnotationsHaveNoOnParentOnSelf()
-    {
+    void testGlobalAnnotationsHaveNoOnParentOnSelf() {
         // Verify these annotations do NOT have onParent/onSelf methods
         // (they're truly global - applied to all components unconditionally)
-        try
-        {
+        try {
             NgGlobalConstructorParameter.class.getDeclaredMethod("onParent");
             fail("NgGlobalConstructorParameter should NOT have onParent");
-        }
-        catch (NoSuchMethodException e)
-        {
+        } catch (NoSuchMethodException e) {
             // expected
         }
 
-        try
-        {
+        try {
             NgGlobalComponentConstructorParameter.class.getDeclaredMethod("onParent");
             fail("NgGlobalComponentConstructorParameter should NOT have onParent");
-        }
-        catch (NoSuchMethodException e)
-        {
+        } catch (NoSuchMethodException e) {
             // expected
         }
 
-        try
-        {
+        try {
             NgGlobalComponentImportReference.class.getDeclaredMethod("onParent");
             fail("NgGlobalComponentImportReference should NOT have onParent");
-        }
-        catch (NoSuchMethodException e)
-        {
+        } catch (NoSuchMethodException e) {
             // expected
         }
     }
 }
-

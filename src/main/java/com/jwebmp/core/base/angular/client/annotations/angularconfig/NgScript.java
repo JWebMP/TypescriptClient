@@ -9,11 +9,12 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgScripts.class)
-public @interface NgScript
-{
-	String value();
-	
-	String name() default "";
-	String[] replaces() default {};
-	int sortOrder() default 100;
+public @interface NgScript {
+    String value();
+
+    String name() default "";
+
+    String[] replaces() default {};
+
+    int sortOrder() default 100;
 }

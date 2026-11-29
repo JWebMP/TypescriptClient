@@ -11,8 +11,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  */
 @Target({})
 @Retention(RUNTIME)
-public @interface NgBudget
-{
+public @interface NgBudget {
     Type type();
 
     /** Required for BUNDLE budgets. */
@@ -32,8 +31,7 @@ public @interface NgBudget
 
     String error() default "";
 
-    enum Type
-    {
+    enum Type {
         ALL("all"),
         ALL_SCRIPT("allScript"),
         ANY("any"),
@@ -44,13 +42,11 @@ public @interface NgBudget
 
         private final String value;
 
-        Type(String value)
-        {
+        Type(String value) {
             this.value = value;
         }
 
-        public String value()
-        {
+        public String value() {
             return value;
         }
     }

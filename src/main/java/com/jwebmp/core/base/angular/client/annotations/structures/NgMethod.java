@@ -9,10 +9,10 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Repeatable(NgMethods.class)
 @Inherited
-public @interface NgMethod
-{
-	String value();
-	
-	boolean onParent() default false;
-	boolean onSelf() default true;
+public @interface NgMethod {
+    String value();
+
+    boolean onParent() default false;
+
+    boolean onSelf() default true;
 }

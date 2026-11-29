@@ -11,7 +11,6 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgValidators.class)
-public @interface NgValidator
-{
-	Class<? extends INgFormControlValidatorFunction<?>> value();
+public @interface NgValidator {
+    Class<? extends INgFormControlValidatorFunction<?>> value();
 }
