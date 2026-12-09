@@ -19,9 +19,9 @@
     <artifactId>typescript-client</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>Angular Type Script Client</name>
+    <name>JWebMP Angular TypeScript Client</name>
     <url>https://github.com/JWebMP/TypescriptClient</url>
-    <description>Provides Angular TS Client Annotations for JWebMP</description>
+    <description>Annotations, service interfaces and the shared Angular 22 toolchain versions (@angular/build 22.3.0, TypeScript ~6.0) used by JWebMP to generate Angular TypeScript</description>
 
     <properties>
         <project.scm.nameUrl>/JWebMP/TypescriptClient</project.scm.nameUrl>
