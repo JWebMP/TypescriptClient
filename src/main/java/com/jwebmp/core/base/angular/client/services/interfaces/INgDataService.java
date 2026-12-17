@@ -163,6 +163,9 @@ public interface INgDataService<J extends INgDataService<J>> extends IComponent<
         List<String> strings = IComponent.super.constructorBody();
         if (getClass().isAnnotationPresent(NgDataService.class)) {
             NgDataService dataService = getClass().getAnnotation(NgDataService.class);
+            if (dataService.fetchOnReconnect()) {
+                strings.add("this.subscription?.add(this.eventBusService.subscriptionsRestored().subscribe(() => this.fetchData()));\n");
+            }
             if (dataService.fetchOnCreate()) {
                 strings.add("this.fetchData();\n");
             }

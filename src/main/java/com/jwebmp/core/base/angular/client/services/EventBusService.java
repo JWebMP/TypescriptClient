@@ -47,6 +47,8 @@ import java.util.List;
           private stompSubscriptions: Map<string, StompSubscription> = new Map();
 
           private destroy$ = new Subject<void>();
+          private readonly restored$ = new Subject<void>();
+          private connectedBefore = false;
           private messageSubjects: Map<string, Map<string, Subject<any>>> = new Map();
           private messageQueue: Array<{ action: string; data: object; eventType: string; event?: any; component?: ElementRef<any> }> = [];
           private guid: string
@@ -254,6 +256,11 @@ import java.util.List;
                       this.serverConnectionId = frame.headers['session'] || null;
                       this.pendingListeners = [];
                       this.connectionState$.next(true);
+                      // The synchronous state observer has restored subscriptions and flushed queued sends.
+                      if (this.connectedBefore) {
+                          this.restored$.next();
+                      }
+                      this.connectedBefore = true;
                   },
                   onWebSocketClose: () => {
                       // onDisconnect only covers a graceful STOMP DISCONNECT receipt.
@@ -279,6 +286,10 @@ import java.util.List;
 
           public connectionId(): string | null {
               return this.stompClient?.connected ? this.serverConnectionId : null;
+          }
+
+          public subscriptionsRestored(): Observable<void> {
+              return this.restored$.asObservable();
           }
 
           public connectionChanges(): Observable<boolean> {
@@ -520,6 +531,7 @@ import java.util.List;
                   return;
               }
               this.disconnected = true;
+              this.restored$.complete();
               this.connectionState$.next(false);
               // Deactivate even during connection attempts or reconnect backoff.
               void this.stompClient?.deactivate({ force: true });

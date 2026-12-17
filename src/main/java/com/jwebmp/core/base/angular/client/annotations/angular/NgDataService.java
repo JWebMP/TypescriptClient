@@ -31,4 +31,7 @@ public @interface NgDataService {
     boolean singleton() default true;
 
     boolean fetchOnCreate() default true;
+
+    /** Request a fresh read-only snapshot after subscriptions are restored. */
+    boolean fetchOnReconnect() default false;
 }

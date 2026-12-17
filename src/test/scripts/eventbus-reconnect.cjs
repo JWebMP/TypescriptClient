@@ -150,6 +150,37 @@ test('raw socket closes restore public/private channels and queued data through 
     assert.equal(f.clients.length, 1, 'one client owns every retry');
 });
 
+test('recover a missed terminal snapshot once after resubscribe without polling', async t => {
+    const f = await fixture(t);
+    const values = [];
+    const listener = f.service.listen('all-tasks', 'header').subscribe(value => values.push(value));
+    listener.add(f.service.subscriptionsRestored().subscribe(() =>
+        f.service.send('data', { dataService: 'all-tasks' }, 'all-tasks')));
+    const sends = () => f.latest().frames.filter(frame => frame.command === 'SEND');
+    await until(() => f.ready() && f.latest().subscriptions.size === 10, 'initial task listener');
+    assert.equal(sends().length, 0);
+    f.publish('all-tasks', 8);
+    await until(() => values.length === 1, 'first update');
+    for (const progress of [70, 100]) {
+        const old = f.latest();
+        old.socket.terminate();
+        await until(() => f.latest() !== old && f.ready() && sends().length === 1, 'snapshot request');
+        const commands = f.latest().frames.map(frame => frame.command);
+        assert.ok(commands.indexOf('SEND') > commands.lastIndexOf('SUBSCRIBE'));
+        f.publish('all-tasks', progress);
+        await until(() => values.at(-1) === progress, 'recovered progress');
+        await pause(100);
+        assert.equal(sends().length, 1);
+    }
+    assert.deepEqual(values, [8, 70, 100]);
+    listener.unsubscribe();
+    const old = f.latest();
+    old.socket.terminate();
+    await until(() => f.latest() !== old && f.ready(), 'reconnected after teardown');
+    await pause(100);
+    assert.equal(sends().length, 0);
+});
+
 test('connection timeouts retry using the same client', async t => {
     const f = await fixture(t, { ignoreFirstConnect: true });
     await until(f.ready, 'recovery after missing CONNECTED frame');
