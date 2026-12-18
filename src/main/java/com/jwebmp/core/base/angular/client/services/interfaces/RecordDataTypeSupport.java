@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.lang.reflect.*;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.nio.file.Path;
+import java.io.File;
 import java.time.*;
 import java.util.*;
 
@@ -200,14 +200,14 @@ final class RecordDataTypeSupport {
         List<NgComponentReference> references = new ArrayList<>();
         for (RecordComponent component : owner.getRecordComponents())
             references(references, component.getGenericType());
-        Path source = Path.of(ImportsStatementsComponent.getClassLocationDirectory(owner));
+        File source = new File(ImportsStatementsComponent.getClassLocationDirectory(owner));
         for (NgComponentReference reference : references) {
             Class<?> target = reference.value();
             if (target == owner) continue;
             String name = getTsFilename(target);
             imports.removeIf(ref -> ref.value().equals(name));
-            String path = source.relativize(Path.of(ImportsStatementsComponent.getClassLocationDirectory(target), name))
-                    .toString()
+            String path = ImportsStatementsComponent.getRelativePath(
+                            source, new File(ImportsStatementsComponent.getClassLocationDirectory(target), name), null)
                     .replace('\\', '/');
             if (!path.startsWith(".")) path = "./" + path;
             imports.add(getNgImportReference(name, path));
