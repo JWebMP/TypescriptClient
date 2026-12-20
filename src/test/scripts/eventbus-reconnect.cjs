@@ -1,4 +1,4 @@
-// Run: node src/test/scripts/eventbus-reconnect.cjs <Angular app with node_modules> [EventBusService.java]
+// Run: node src/test/scripts/eventbus-reconnect.cjs <Angular app with node_modules> [rendered service directory]
 // Exercises the Java-authored TypeScript against real RxJS, StompJS and a local WebSocket broker.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -12,43 +12,26 @@ const ts = appRequire('typescript');
 const stomp = appRequire('@stomp/stompjs');
 const rx = appRequire('rxjs');
 const { WebSocket, WebSocketServer } = appRequire('ws');
-const sourcePath = process.argv[3] || path.resolve(__dirname, '../../main/java/com/jwebmp/core/base/angular/client/services/EventBusService.java');
-const java = fs.readFileSync(sourcePath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-const decode = value => value.replace(/\\([\\"nrt])/g, (_, c) => ({ '\\': '\\', '"': '"', n: '\n', r: '\r', t: '\t' }[c]));
-const blocks = name => [...java.matchAll(new RegExp('@' + name + '\\("""([\\s\\S]*?)"""\\)', 'g'))].map(m => decode(m[1])).join('\n');
-const constructorBodies = [...java.matchAll(/@NgConstructorBody\(("""[\s\S]*?"""|"(?:\\.|[^"\\])*"(?:\s*\+\s*"(?:\\.|[^"\\])*")*)\)/g)]
-    .map(m => m[1].startsWith('"""') ? decode(m[1].slice(3, -3)) : [...m[1].matchAll(/"((?:\\.|[^"\\])*)"/g)].map(s => decode(s[1])).join('')).join('\n');
-const source = `
-import { Client, StompSubscription, ReconnectionTimeMode, TickerStrategy } from '@stomp/stompjs';
-import { BehaviorSubject, Subject, Observable, takeUntil, filter, take, timer } from 'rxjs';
-type ElementRef<T> = { nativeElement: T };
-type Location = { path(): string; getState(): object };
-type Router = { navigateByUrl(url: string): void };
-type ActivatedRoute = object;
-type ContextIdService = { setContextId(id: string): void; contextId(): string; getContextIdObservable(): Observable<string> };
-export class EventBusService {
-${blocks('NgField')}
-constructor(private routeLocation: Location, private router: Router, private route: ActivatedRoute, private contextIdService: ContextIdService) {
-${constructorBodies}
-}
-${blocks('NgMethod')}
-ngOnDestroy() { ${blocks('NgOnDestroy')} }
-}`;
-
-// Type-check the actual annotation bodies against the installed STOMP/RxJS declarations.
-const virtualFile = path.join(app, 'eventbus-reconnect-check.ts');
+// Use the exact Java renderer output, resolving imports in the consumer's dependency tree.
+const rendered = process.argv[3] || path.resolve(__dirname, '../../../target/eventbus-runtime');
+const virtualFile = path.join(app, 'EventBusService', 'EventBusService.ts');
+const sources = new Map([virtualFile, path.join(app, 'ContextIdService', 'ContextIdService.ts')]
+    .map(file => [file, fs.readFileSync(path.join(rendered, path.basename(file)), 'utf8')]));
+const source = sources.get(virtualFile);
+assert.equal(source.match(/\bngOnDestroy\s*\(/g)?.length, 1, 'Expected exactly one generated cleanup method');
 const options = { noEmit: true, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler, skipLibCheck: true, strict: true, strictPropertyInitialization: false };
+    moduleResolution: ts.ModuleResolutionKind.Bundler, skipLibCheck: true, strict: true,
+    experimentalDecorators: true, strictPropertyInitialization: false };
 const host = ts.createCompilerHost(options);
 const originalGet = host.getSourceFile.bind(host);
-host.getSourceFile = (file, language, ...rest) => path.resolve(file) === virtualFile
-    ? ts.createSourceFile(file, source, language, true) : originalGet(file, language, ...rest);
+const directories = new Set([...sources.keys()].map(file => path.dirname(file)));
+host.directoryExists = dir => directories.has(path.resolve(dir)) || ts.sys.directoryExists(dir);
+host.fileExists = file => sources.has(path.resolve(file)) || ts.sys.fileExists(file);
+host.getSourceFile = (file, language, ...rest) => sources.has(path.resolve(file))
+    ? ts.createSourceFile(file, sources.get(path.resolve(file)), language, true) : originalGet(file, language, ...rest);
 const diagnostics = ts.getPreEmitDiagnostics(ts.createProgram([virtualFile], options, host));
-// Optional only for reproducing runtime failures in historical sources with unrelated TS errors.
-if (!process.env.EVENTBUS_SKIP_TYPECHECK) {
-    assert.equal(diagnostics.length, 0, ts.formatDiagnosticsWithColorAndContext(diagnostics, host));
-}
-const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
+assert.equal(diagnostics.length, 0, ts.formatDiagnosticsWithColorAndContext(diagnostics, host));
+const js = ts.transpileModule(source, { compilerOptions: { ...options, noEmit: false, module: ts.ModuleKind.CommonJS } }).outputText;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(predicate, label) {
     const deadline = Date.now() + 4000;
@@ -65,9 +48,10 @@ async function fixture(t, { ignoreFirstConnect = false } = {}) {
     let allowConnect = true;
     let heartbeats = true;
     server.on('connection', socket => {
-        const connection = { socket, subscriptions: new Map(), frames: [], connected: false };
+        const connection = { socket, subscriptions: new Map(), frames: [], pings: 0, connected: false };
         connections.push(connection);
         socket.on('message', bytes => {
+            if (bytes.toString() === '\n') connection.pings++;
             for (const raw of bytes.toString().split('\0')) {
                 const frame = raw.replace(/^\n+/, '');
                 if (!frame) continue;
@@ -77,7 +61,7 @@ async function fixture(t, { ignoreFirstConnect = false } = {}) {
                 connection.frames.push({ command, headers, body });
                 if (command === 'CONNECT' && allowConnect && !(ignoreFirstConnect && connections.length === 1)) {
                     connection.connected = true;
-                    socket.send('CONNECTED\nversion:1.2\nheart-beat:20,20\n\n\0');
+                    socket.send('CONNECTED\nsession:test-' + connections.length + '\nversion:1.2\nheart-beat:20,20\n\n\0');
                 }
                 if (command === 'SUBSCRIBE') connection.subscriptions.set(headers.id, headers.destination);
                 if (command === 'UNSUBSCRIBE') connection.subscriptions.delete(headers.id);
@@ -223,4 +207,34 @@ test('shutdown during reconnect cancels future attempts', async t => {
     assert.equal(f.connections.length, count);
     assert.equal(f.clients[0].active, false);
     assert.equal(f.service.messageSubjects.size, 0);
+});
+
+test('heartbeats run without blob workers and reconnect drops secure capabilities', async t => {
+    const original = globalThis.Worker;
+    let attempts = 0;
+    globalThis.Worker = class { constructor() { attempts++; } terminate() {} };
+    t.after(() => {
+        if (original === undefined) delete globalThis.Worker;
+        else globalThis.Worker = original;
+    });
+    const f = await fixture(t);
+    await until(() => f.ready() && f.latest().pings >= 2, 'outgoing STOMP heartbeats');
+    const old = f.service.connectionId();
+    f.service.subscribeSecure('/private', { ticket: 'test-only' }, () => {});
+    await until(() => [...f.latest().subscriptions.values()].includes('/private'), 'secure subscription');
+    f.latest().socket.terminate();
+    await until(() => f.ready() && f.service.connectionId() !== old && f.latest().pings >= 2, 'new session pings');
+    assert.ok(![...f.latest().subscriptions.values()].includes('/private'));
+    assert.equal(attempts, 0);
+});
+
+test('offline queue rejects command 257', async t => {
+    const f = await fixture(t);
+    await until(f.ready, 'connected');
+    f.setAllowConnect(false);
+    f.latest().socket.terminate();
+    await until(() => !f.service.connectionState$.value, 'offline');
+    for (let i=0; i<256; i++) f.service.send('data', { i }, 'updates');
+    assert.throws(() => f.service.send('data', {}, 'updates'), /queue capacity/);
+    assert.equal(f.service.messageQueue.length, 256);
 });

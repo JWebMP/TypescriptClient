@@ -238,6 +238,35 @@ IGuiceContext.instance()
 
 > **Important:** Generated TypeScript is read-only. Change Java annotations and rerun the build — never edit the output files directly.
 
+## STOMP heartbeats under a restrictive worker policy
+
+The generated EventBusService uses StompJS's interval ticker for negotiated
+protocol heartbeats. The worker ticker constructs a blob URL. When CSP blocks
+that worker, a connected client may receive messages while its outgoing
+heartbeats never start. A broker can then close the idle connection. Keep the
+application's worker policy and broker deadlines intact. The ticker sends no
+application reads. Background timer throttling or network loss can still
+interrupt a connection. A reconnect needs fresh secure subscriptions.
+Angular destruction calls disconnect to stop retries and clear queued state.
+
+Regenerate the consumer and rebuild its browser bundle after updating the
+generator. To reproduce the local checks, run Maven 4 verify with JDK 25+
+and supply an Angular consumer with TypeScript, RxJS, StompJS and ws
+available to Node. Set NODE_PATH to a test dependency directory if ws is
+installed separately. The optional second script argument selects a directory
+with both rendered service files.
+
+```sh
+mvn -B verify
+node src/test/scripts/eventbus-reconnect.cjs /path/to/angular-app
+```
+
+The harness type-checks the rendered EventBusService and ContextIdService.
+It uses a local WebSocket broker, accelerated heartbeat intervals and a
+nonfunctional worker to test outgoing pings, reconnection ordering, secure
+subscription retirement, queue capacity and shutdown. A consuming application
+still needs a browser check with its actual policy and server timeout.
+
 ## Runtime translations
 
 Use `@NgTranslations` on `@NgApp` or its boot component and add

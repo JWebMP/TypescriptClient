@@ -4,7 +4,6 @@ import com.jwebmp.core.base.angular.client.annotations.angular.NgProvider;
 import com.jwebmp.core.base.angular.client.annotations.boot.NgBootEntryComponent;
 import com.jwebmp.core.base.angular.client.annotations.constructors.NgConstructorBody;
 import com.jwebmp.core.base.angular.client.annotations.constructors.NgConstructorParameter;
-import com.jwebmp.core.base.angular.client.annotations.functions.NgOnDestroy;
 import com.jwebmp.core.base.angular.client.annotations.references.NgComponentReference;
 import com.jwebmp.core.base.angular.client.annotations.references.NgImportReference;
 import com.jwebmp.core.base.angular.client.annotations.structures.NgField;
@@ -135,8 +134,10 @@ import java.util.List;
 @NgImportReference(value = "RouterModule, ParamMap,Router", reference = "@angular/router")
 @NgImportReference(value = "ActivatedRoute", reference = "@angular/router")
 @NgComponentReference(value = ContextIdService.class)
-@NgOnDestroy("""
-        this.disconnect();
+@NgMethod("""
+        ngOnDestroy(): void {
+            this.disconnect();
+        }
         """)
 @NgMethod("""
         \tprivate processPendingListeners(): void {
@@ -244,7 +245,8 @@ import java.util.List;
                   maxReconnectDelay: this.maxReconnectDelay,
                   heartbeatIncoming: 10000,
                   heartbeatOutgoing: 10000,
-                  heartbeatStrategy: TickerStrategy.Worker,
+                  // The STOMP worker ticker needs a blob URL, which strict worker-src policies reject.
+                  heartbeatStrategy: TickerStrategy.Interval,
                   discardWebsocketOnCommFailure: true,
                   onConnect: (frame) => {
                       if (this.disconnected) {
@@ -725,17 +727,6 @@ import java.util.List;
 @NgProvider(singleton = true)
 @NgInject(value = "EventBusService", referenceName = "eventBusService", onParent = true, onSelf = false)
 public class EventBusService<J extends EventBusService<J>> implements INgProvider<J> {
-
-    @Override
-    public List<String> onDestroy() {
-        var s = INgProvider.super.onDestroy();
-        s.add("""
-                console.log('Cleaning up EventBusService...');
-                    this.disconnect();
-
-                """);
-        return s;
-    }
 
     @Override
     public List<String> decorators() {

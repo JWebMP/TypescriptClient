@@ -26,6 +26,11 @@ class EventBusSecureSubscriptionRenderingTest {
             globals.addAll(saved);
             directory.set(previous);
         }
+        assertTrue(output.contains("heartbeatStrategy: TickerStrategy.Interval,"));
+        assertFalse(output.contains("TickerStrategy.Worker"));
+        assertTrue(output.contains("ngOnDestroy(): void"));
+        assertTrue(output.contains("heartbeatIncoming: 10000,"));
+        assertTrue(output.contains("heartbeatOutgoing: 10000,"));
         assertTrue(output.contains("public connectionId(): string | null"));
         assertTrue(output.contains("public connectionChanges(): Observable<boolean>"));
         assertTrue(output.contains("this.serverConnectionId = frame.headers['session'] || null"));
